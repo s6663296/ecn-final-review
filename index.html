@@ -836,17 +836,17 @@ Router 三步驟 routing decision（ch8 p34–51）
 
 <!-- 802.1X -->
 <article class="card" id="dot1x" data-tier="n">
-<div class="card-h"><h3>802.1X Port-Based Access Control</h3><div class="strip"></div></div>
+<div class="card-h"><h3>Ethernet 安全：802.1X 與 ARP poisoning</h3><div class="strip"></div></div>
 <div class="card-b">
 <div class="ans">
 <h4>問題與解法（ch5 p46）</h4>
 <p>任何人走進大樓，把電腦插上 switch 或牆上 RJ-45 孔，通常就<b>不必經過防火牆</b>進入網路。解法：在 <b>switch port</b> 做存取控制。802.1X 由 <b>802.1 WG</b>（制定安全等通用標準）制定，不是 802.3 WG。</p>
 <h4>三個角色</h4>
-<div class="flow"><span>Supplicant（client）</span><i>─ EAP ─</i><span>Authenticator（switch／AP）</span><i>─ RADIUS ─</i><span>Central authentication server</span></div>
+<div class="flow"><span>Supplicant（peer）</span><i>─ EAP ─</i><span>Authenticator（switch／AP）</span><i>─ RADIUS ─</i><span>Central authentication server</span></div>
 <ol>
-<li>Supplicant 接上 port，送出 credentials；此時 port 只放行認證訊息。</li>
+<li>Supplicant 接上的 port 是 <b>controlled port</b>，先處於 unauthorized 狀態，supplicant 必須先認證自己才能使用。</li>
 <li>Authenticator 不自己判斷，把訊息轉給<b>中央認證伺服器</b>。</li>
-<li>伺服器比對帳號資料庫，通知 authenticator 開啟或拒絕該 port。</li>
+<li>認證資料存在中央伺服器的 authentication database；比對通過後，port 變成 authorized。</li>
 </ol>
 <h4>中央認證伺服器的四個好處（ch5 p49）</h4>
 <table>
@@ -857,11 +857,23 @@ Router 三步驟 routing decision（ch8 p34–51）
 <tr><td>Reduced management cost</td><td>只要維護<b>一個</b>認證資料庫</td></tr>
 </table>
 <h4>有線 vs 無線（ch7 p25–27）</h4>
-<p>802.1X 用 <b>EAP</b>（Extensible Authentication Protocol）傳認證訊息。有線 UTP 不易竊聽，EAP 不加保護沒問題；無線任何人都收得到，所以 802.11i 的 802.1X mode 先在 client 與 AP 之間建 <b>SSL/TLS</b> 保護後續 EAP 交換，最常用的標準是 <b>PEAP</b>。</p>
+<p>802.1X 用 <b>EAP</b>（Extensible Authentication Protocol）傳認證訊息。802.1X 需要 client 與 authenticator 之間是機密的連線：有線 UTP 不成問題；無線任何人都收得到，所以 802.11i 的 802.1X mode 先在 client 與 AP 之間建 <b>SSL/TLS</b> 保護後續 EAP 交換，最常用的標準是 <b>PEAP</b>。無線時 authenticator 是 <b>AP</b>，AP 後面的 Ethernet switch 不是 authenticator（ch7 p22–24）。</p>
+</div>
+<div class="ans">
+<h4>ARP poisoning 中間人攻擊（ch5 p50–54）</h4>
+<p>前提：ARP request 用<b>廣播</b>、ARP reply 用 <b>unicast</b>；host 把 IP／EUI-48 對存進 <b>ARP cache</b>，之後照表把 frame 送出，不會再確認。</p>
+<ol>
+<li><b>ARP poisoning</b>：攻擊者（EUI-48 = FF-FF-FF-DD-DD-DD）送假的 ARP 訊息給受害者：「IP 1.2.3.4（default router）的 EUI-48 是 FF-FF-FF-DD-DD-DD」。</li>
+<li>受害者的 ARP cache 被毒化：1.2.3.4 → 攻擊者的 MAC。</li>
+<li>受害者送往 default router 的封包，frame 目的位址填成攻擊者的 MAC。</li>
+<li>Switch 依 MAC 轉送，封包<b>實際送到攻擊者</b>，而不是 router（AA-BB-CC-DD-EE）。攻擊者可讀取、竄改後再轉給 router，形成中間人。</li>
+</ol>
+<p>弱點在於 ARP <b>沒有認證</b>，host 會相信收到的 ARP 回覆；攻擊者必須在<b>同一個 LAN</b> 內才能做。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
 <li>是非題 110：802.1X 可防止任何人直接插 switch port 就進入組織網路 → O（前提是 port 有啟用 802.1X）。</li>
+<li>ARP poisoning 的防禦（課本外補充）：switch 的 Dynamic ARP Inspection、靜態 ARP 項目、加密通訊讓中間人讀不到內容。</li>
 <li>Wi-Fi Alliance 稱 802.1X mode 為 <b>enterprise mode</b>，不是 corporate mode。</li>
 <li>嚴格說 TLS 通道的另一端是後端認證伺服器，AP 只轉送；考試照 PPT 答「client 與 AP 之間」。</li>
 </ul>
@@ -1247,11 +1259,12 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li>子網路：2<sup>N</sup> − 2；20 位 network＋4 subnet → 14 subnets、254 hosts</li>
 <li>SNMP 用 UDP；Set 危險常關閉；v1 community string、v3 每對不同密碼</li>
 </ul></section>
-<section><h3><span class="pill n">未出過</span>802.1X</h3><ul>
+<section><h3><span class="pill n">未出過</span>802.1X・ARP poisoning</h3><ul>
 <li>問題：插 switch port 就繞過防火牆 → port 存取控制；802.1 WG 制定</li>
 <li>Supplicant → Authenticator（switch／AP）→ 中央認證伺服器（RADIUS）</li>
 <li>四好處：Consistency、Rapid changes、Switch cost、Reduced management cost</li>
 <li>EAP；無線要先建 SSL/TLS（PEAP）保護</li>
+<li>ARP poisoning：假 ARP 讓「router IP → 攻擊者 MAC」，封包送到攻擊者，形成中間人</li>
 </ul></section>
 <section><h3><span class="pill n">未出過</span>無線安全</h3><ul>
 <li>TJX：一台弱保護 AP → 總部；war driver 合法、drive-by hacker 違法</li>
@@ -1308,7 +1321,7 @@ const TOPICS={
  triple:{t:"Triple play",hit:[98],rel:[]},
  pstn:{t:"PSTN",hit:[95],rel:[],mid:[97,100]},
  wifidirect:{t:"Wi-Fi Direct",hit:[104],rel:[106]},
- dot1x:{t:"802.1X",hit:[],rel:[106,110]},
+ dot1x:{t:"802.1X／ARP poisoning",hit:[],rel:[106,110]},
  wlansec:{t:"802.11i／Evil twin",hit:[],rel:[106,110]},
  radio:{t:"頻段與 Shannon",hit:[],rel:[110]},
  wifiop:{t:"802.11 運作與標準",hit:[],rel:[106,110]},
