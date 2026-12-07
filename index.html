@@ -7,7 +7,7 @@
 <style>
 :root{
   --bg:#f6f5f2; --paper:#fff; --ink:#1d1d1f; --ink2:#55565b; --ink3:#6b6c72; --line:#e4e2dc;
-  --s:#c8361d; --s-bg:#fbeae6; --a:#c77a00; --a-bg:#fdf3e1; --b:#2563a8; --b-bg:#e8f0fa; --c:#6b6f76; --c-bg:#efefef;
+  --s:#c8361d; --s-bg:#fbeae6; --a:#975c00; --a-bg:#fdf3e1; --b:#2563a8; --b-bg:#e8f0fa; --c:#6b6f76; --c-bg:#efefef; --n:#6a3fa0; --n-bg:#f1ebf8;
   --ok:#1f8a4c; --ok-bg:#e4f4ea; --ng:#c8361d; --ng-bg:#fbeae6; --warn:#8a5a00; --warn-bg:#fff6dc;
   --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
 }
@@ -50,9 +50,9 @@ button{font:inherit;cursor:pointer}
 .tier-h{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid currentColor}
 .tier-h h2{margin:0;font-size:24px}
 .tier-h span{font-size:14px;font-weight:600}
-.t-s{color:var(--s)}.t-a{color:var(--a)}.t-b{color:var(--b)}.t-c{color:var(--c)}
+.t-s{color:var(--s)}.t-a{color:var(--a)}.t-b{color:var(--b)}.t-c{color:var(--c)}.t-n{color:var(--n)}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
-.pill.s{background:var(--s-bg);color:var(--s)}.pill.a{background:var(--a-bg);color:var(--a)}.pill.b{background:var(--b-bg);color:var(--b)}.pill.c{background:var(--c-bg);color:var(--c)}
+.pill.s{background:var(--s-bg);color:var(--s)}.pill.a{background:var(--a-bg);color:var(--a)}.pill.b{background:var(--b-bg);color:var(--b)}.pill.c{background:var(--c-bg);color:var(--c)}.pill.n{background:var(--n-bg);color:var(--n)}
 
 /* card */
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:0 0 18px;overflow:hidden}
@@ -266,6 +266,26 @@ svg text{font-family:inherit}
 
 <h4>④ 與 routing protocol 的關係</h4>
 <p>Router 的 routing table 是靠 router 之間<b>持續交換路由資訊</b>建立的，這種溝通由 <b>dynamic routing protocol</b> 標準化（ch9 p67）。組織內部用 interior protocol（<b>OSPF、EIGRP</b>），border router 之間用 exterior protocol（<b>BGP</b>）（ch9 p70–72）。</p>
+<table>
+<tr><th>協定</th><th>Interior／Exterior</th><th>重點</th></tr>
+<tr><td>OSPF</td><td>Interior</td><td>大型、只跑 TCP/IP 的 autonomous system</td></tr>
+<tr><td>EIGRP</td><td>Interior</td><td>Cisco 專屬；不只 TCP/IP，也處理 IPX/SPX、SNA</td></tr>
+<tr><td>BGP</td><td>Exterior</td><td>組織<b>不能自己選</b>外部路由協定</td></tr>
+</table>
+<p>「Routing」在 TCP/IP 有兩個意思：轉送單一封包，以及用 dynamic routing protocol 交換路由表資訊（ch9 p68）。</p>
+</div>
+
+<div class="ans">
+<h4>⑦ 投影片練習題（ch8 p40–57）</h4>
+<table>
+<tr><th>題目</th><th>答案</th></tr>
+<tr><td>127,976 列，只有第 2、7 列符合：先看哪列？要看幾列？</td><td>從第 1 列開始；<b>全部 127,976 列</b>都要看</td></tr>
+<tr><td>符合：220 /24 speed 40、345 /18 speed 50、682 /8 speed 40</td><td><b>220</b>：最長 match 優先，不看 metric</td></tr>
+<tr><td>符合：107 /12、220 /14、345 /18 speed 50、682 /18 speed 40</td><td><b>345</b>：/18 平手，speed 取大</td></tr>
+<tr><td>同上但改 cost：345 /18 cost 50、682 /18 cost 40</td><td><b>682</b>：cost 取小</td></tr>
+<tr><td>3.143.12.12 對 255.248.0.0（不在 8-bit 邊界）</td><td>第二組 10001111 AND 11111000 = 10001000 = 136 → <span class="m">3.136.0.0</span>，與該列 destination 相同就是 match</td></tr>
+</table>
+<p>Mask 不在 8-bit 邊界時要<b>換成二進位</b>逐位 AND：mask 位元 1 保留原位元、0 一律變 0（ch8 p21、p55–57）。</p>
 </div>
 
 <div class="ans">
@@ -348,15 +368,15 @@ svg text{font-family:inherit}
 <table>
 <tr><th>印象最深（挑兩個）</th><th>收穫／進步（挑兩個）</th></tr>
 <tr><td>
-Target breach（ch3 p3–8）：一個廠商帳號讓整家公司失守<br>
 TJX breach（ch7 p3–4）：一台弱保護的 AP<br>
+802.1X：插上 switch port 就繞過防火牆（ch5 p46–49）<br>
 Evil twin 中間人攻擊與 VPN 防禦（ch7 p29–35）<br>
 Router 三步驟 routing decision（ch8 p34–51）
 </td><td>
 會用 mask 判斷 routing table 哪列符合（ch8）<br>
 會算子網路與主機數 2<sup>N</sup> − 2（ch9 p6–12）<br>
 理解 Shannon 公式與頻寬（ch6 p25–27）<br>
-會用風險分析判斷防護值不值得做（ch4 p40–44）<br>
+會算 dB、dBm 與 inverse square（ch6 p13–14、ch7 p45–49）<br>
 會用 ping、traceroute 診斷（ch9 p74–78）
 </td></tr>
 </table>
@@ -381,7 +401,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li><span class="y">111</span>是非題 35 題（題目未記錄）。</li>
 </ul>
 <div class="ans">
-<p>106 與 110 有 <b>13 題幾乎相同</b>，老師會重複用題庫。合併後共 53 題，全部在「是非題庫」分頁可直接作答。</p>
+<p>106 與 110 有 <b>13 題幾乎相同</b>，老師會重複用題庫。已排除期中範圍，全部在「是非題庫」分頁可直接作答。</p>
 <p><a class="tbtn on" href="#tf" style="text-decoration:none;display:inline-block">開始作答 →</a></p>
 </div>
 <details class="more"><summary>最常被改一個字的陷阱</summary><div>
@@ -393,7 +413,6 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li>減少 router 工作的是 <b>cache</b>，不是 proxy。</li>
 <li>ICMP 不是路由協定；<b>ping 是 ICMP</b>。</li>
 <li>X.25、Frame Relay 是 <b>PSDN</b>，不是 PSTN。</li>
-<li>WAN optimization 沒有 <b>encryption</b>。</li>
 <li>P2P：transient presence 是缺點，<b>end user freedom 是優點</b>。</li>
 <li>SSL/TLS 只保護 SSL/TLS-aware 應用，<b>不能保護所有應用</b>；IPsec 可以。</li>
 </ul>
@@ -546,58 +565,8 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 </article>
 
-<!-- SECURITY PLANNING -->
-<article class="card" id="secplan" data-tier="a">
-<div class="card-h"><h3>Security planning：Plan-Protect-Respond、規劃原則、AAA</h3><div class="strip"></div></div>
-<div class="card-b">
-<ul class="ask">
-<li><span class="y">95</span>請詳細說明 plan-protect-response cycle。</li>
-<li><span class="y">98</span>Security planning 的四個原則？詳述其內容。<span class="p">20%</span></li>
-<li><span class="y">99</span>Access Control Planning 中的 "AAA protection"，請詳細說明 AAA 的意義。<span class="p">10%</span></li>
-<li><span class="y mid">期中 100・101</span>請說明 Security Planning 的四項原則並解釋各項意義。<span class="p">20%</span></li>
-<li><span class="y mid">期中 102・104・106・107・110</span>（畫圖）詳盡說明並舉例 threat environment、plan、protect、respond 之間的關係。<span class="p">20%</span></li>
-</ul>
-<div class="ans">
-<h4>Plan-Protect-Respond 循環（95）</h4>
-<div class="flow"><span>Threat environment</span><i>→</i><span>Plan</span><i>→</i><span>Protect</span><i>→</i><span>Respond</span><i>↺</i></div>
-<ul>
-<li><b>Plan</b>：循環從規劃開始；安全是<b>管理問題</b>而非技術問題（ch4 p38），依規劃原則進行。</li>
-<li><b>Protect</b>：大部分心力在這裡，每天執行防護：加密、電子簽章、認證、防火牆、防毒。</li>
-<li><b>Respond</b>：規劃與防護再好，事件仍會發生，必須有<b>演練過</b>的回應計畫。</li>
-<li>回應經驗與威脅環境變化回饋到下一輪規劃。</li>
-</ul>
-<h4>安全規劃原則（98 問四個，PPT 有六個）</h4>
-<ol>
-<li><b>Risk analysis</b>：平衡威脅損失與防護成本，不是消除所有風險。例：A 每年花 $20,000 使預期損失由 $200,000 降到 $100,000 → 淨省 $80,000，採用；B 花 $60,000 只降到 $150,000 → 淨多花 $10,000，不採用。</li>
-<li><b>Comprehensive security</b>：攻擊者只要找到一個漏洞就成功，必須<b>關閉所有攻擊途徑</b>。</li>
-<li><b>Defense in depth</b>：多層防護依序排列，任一層擋下就成功（邊界防火牆失效，主機防火牆仍可擋）。</li>
-<li><b>Least permissions</b>：只給完成工作所需的最少權限。</li>
-<li>Weakest link analysis：一項防護的所有元件都要正常，否則攻擊會成功。</li>
-<li>Single points of takeover：例如防火牆控制伺服器被攻陷就控制所有防火牆，要特別保護。</li>
-</ol>
-<h4>AAA（99）</h4>
-<ul>
-<li><b>Authentication</b>：證明身分。supplicant 把 credentials 交給 verifier：密碼、門禁卡、生物辨識、數位憑證（最強）、雙因子；網路上用 802.1X 搭配中央認證伺服器。</li>
-<li><b>Authorization</b>：通過認證不代表什麼都能做，依最小權限給予權限（可建檔不可刪、可讀不可寫）。</li>
-<li><b>Auditing</b>：記錄存取行為並定期檢查 log，以追查異常（駭客入侵後會刪 log 隱藏行蹤）。</li>
-</ul>
-</div>
-<details class="more"><summary>延伸與陷阱</summary><div>
-<ul>
-<li>第三個 A：資安教材多寫 <b>Auditing</b>，網路設備與 RADIUS 語境常寫 <b>Accounting</b>（記錄使用量、可計費）。作答時兩者都提最保險。</li>
-<li>期中也考過：Defense in depth ≠「關閉所有攻擊途徑」（那是 comprehensive security）。</li>
-</ul>
-</div></details>
-</div>
-</article>
-</div>
-
-<!-- ======== B ======== -->
-<div class="tier" id="tier-b">
-<div class="tier-h t-b"><h2>中頻</h2><span>2 年</span></div>
-
 <!-- PROPAGATION -->
-<article class="card" id="prop" data-tier="b">
+<article class="card" id="prop" data-tier="a">
 <div class="card-h"><h3>Wireless propagation problems</h3><div class="strip"></div></div>
 <div class="card-b">
 <ul class="ask">
@@ -628,12 +597,18 @@ Router 三步驟 routing decision（ch8 p34–51）
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
 <li>展頻在 WLAN 中<b>不是</b>用來做安全保護（ch6 p36），別寫「不易被竊聽」當優點。</li>
-<li>期中 111、113、114 連續考這題；期中考過的那年期末通常不會再考（110 期中沒考、期末考；111 期中考、期末沒考）。</li>
+<li>期中 111、113、114 連續考這題；期中考過的那年期末通常不會再考（110 期中沒考、期末考；111 期中考、期末沒考）。<b>今年期中只考到 ch5 VLAN，ch6 沒考</b>，期末出這題的機會很高。</li>
 <li>是非題：5 GHz 頻寬較多但死角較嚴重 → O。</li>
 </ul>
 </div></details>
 </div>
 </article>
+</div>
+
+<!-- ======== B ======== -->
+<div class="tier" id="tier-b">
+<div class="tier-h t-b"><h2>中頻</h2><span>2 年</span></div>
+
 
 <!-- P2P -->
 <article class="card" id="p2p" data-tier="b">
@@ -686,7 +661,16 @@ Router 三步驟 routing decision（ch8 p34–51）
 </table>
 <h4>查詢流程</h4>
 <div class="flow"><span>① Host 問 local DNS server</span><i>→</i><span>② 沒資料就問 authoritative DNS server</span><i>→</i><span>③ 回傳 IP</span><i>→</i><span>④ local DNS server 回給 host</span></div>
-<p class="src">課本例：PC 查 dakine.pukanui.com → hawaii.edu 的 DNS server → 權威 DNS server → 回傳。</p>
+<p class="src">課本例：PC 查 dakine.pukanui.com → hawaii.edu 的 DNS server → 權威 DNS server → 回傳。權威伺服器回給 local DNS server，不直接回 client；永遠由 <b>local DNS server</b> 回覆 host（ch9 p25–28）。</p>
+<h4>網域階層（ch9 p29–35）</h4>
+<div class="flow"><span>Root（13 個 root server）</span><i>→</i><span>TLD</span><i>→</i><span>Second-level（microsoft.com）</span><i>→</i><span>Subdomain／subnet</span><i>→</i><span>Host</span></div>
+<ul>
+<li><b>Domain</b>：組織控制下的一群資源（router、網路、host），例如 www.ncu.edu.tw。</li>
+<li>TLD 兩種：<b>generic</b>（.com、.edu、.gov，表示組織類型）與 <b>country</b>（.au、.ie、.ch）。gTLD 以前數量受嚴格限制，2012 起任何人或公司都能申請管理新的 gTLD。</li>
+<li>公司都想要 second-level 網域名稱，競爭激烈。</li>
+</ul>
+<h4>CDN 與 DNS（ch9 p36–38）</h4>
+<p>CDN（如 Akamai）替每個內容供應者建立新網域（a128.g.akamai.net），CDN 的 DNS server 是這些網域的<b>權威伺服器</b>；內容供應者把網頁內嵌的 URL 改指向新網域（Akamaize）。使用者查詢時由 CDN 的 DNS 回覆較近的快取伺服器位址。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
@@ -738,6 +722,22 @@ Router 三步驟 routing decision（ch8 p34–51）
 </table>
 <p><b>兩者關係</b>：先用 mask 判斷是不是同網段，不是才交給預設閘道。</p>
 </div>
+<div class="ans">
+<h4>子網路規劃計算（ch9 p5–12）</h4>
+<p>IPv4 = network＋subnet＋host 共 32 bits。Network part 由 ISP 或號碼管理機構給；剩下的 bits 由公司分成 subnet 與 host：subnet 越多、每個 subnet 的 host 越少，反之亦然。光看位址看不出各部分多長，所以需要 mask（ch8 p18）。</p>
+<p>N bits 可表示 <b>2<sup>N</sup> − 2</b> 個 subnet 或 host：減 2 是因為不能全 0 或全 1。</p>
+<table>
+<tr><th>Network</th><th>公司可分配</th><th>Subnet／Host</th><th>Subnets</th><th>Hosts／subnet</th></tr>
+<tr><td>16</td><td>16</td><td>8／8</td><td>254</td><td>254</td></tr>
+<tr><td>16</td><td>16</td><td>6／10</td><td>62</td><td>1,022</td></tr>
+<tr><td>8</td><td>24</td><td>12／12</td><td>4,094</td><td>4,094</td></tr>
+<tr><td>8</td><td>24</td><td>8／16</td><td>254</td><td>65,534</td></tr>
+<tr><td>20</td><td>12</td><td><b>4／8</b></td><td><b>14</b></td><td><b>254</b></td></tr>
+<tr><td>20</td><td>12</td><td><b>6／6</b></td><td><b>62</b></td><td><b>62</b></td></tr>
+</table>
+<p class="src">粗體兩列是投影片練習題（p11–12）的答案。</p>
+<p>分割子網路後就有 <b>border router</b>（連不同網路）與 <b>internal router</b>（連子網路），也能減少廣播與封包被 sniff 的範圍（ch8 p16）。</p>
+</div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul><li>主機數 = 2<sup>host bits</sup> − 2；遮罩 24 個 1 → 2⁸ − 2 = <b>254</b>。</li><li>私有 IP：10.x.x.x、172.16–31.x.x、192.168.x.x。</li></ul>
 </div></details>
@@ -746,7 +746,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 
 <!-- NETTOOLS -->
 <article class="card" id="nettools" data-tier="b">
-<div class="card-h"><h3>網路管理／偵錯工具</h3><div class="strip"></div></div>
+<div class="card-h"><h3>網路管理：SNMP、ICMP、偵錯工具</h3><div class="strip"></div></div>
 <div class="card-b">
 <ul class="ask">
 <li><span class="y">95</span>任舉三種網路管理的工具（含網路偵錯），並扼要說明其功能。</li>
@@ -757,10 +757,30 @@ Router 三步驟 routing decision（ch8 p34–51）
 <ul>
 <li><b>ping</b>：用 ICMP echo request／echo reply；有回應可確認對方可達，並估計往返延遲。</li>
 <li><b>traceroute（tracert）</b>：利用 ICMP 錯誤訊息，列出沿途有回應的每個跳點，判斷問題出在哪一段。</li>
-<li><b>SNMP 網管軟體</b>：manager 對各設備上的 agent 送 Get／Set、接收回應，agent 出問題主動送 <b>trap</b>，資料存在 <b>MIB</b>；視覺化程式描繪網路、做故障排除。</li>
+<li><b>SNMP 網管軟體</b>：manager 對各設備上的 agent 送 Get／Set、接收回應，agent 出問題主動送 <b>trap</b>，資料存在 <b>MIB</b>；視覺化程式描繪網路、做故障排除（細節見下）。</li>
 <li><b>WhatsUp Gold Visual TraceRoute</b>：把路由追蹤畫成拓樸圖，可用 ICMP、UDP、TCP 追蹤，找出錯區段與頻寬瓶頸。</li>
 <li><b>Cisco Network Assistant</b>：設定 switch port（VLAN、ACL、Spanning Tree、Port Security、QoS），監控頻寬、錯誤數、溫度、PoE、CPU 與記憶體。</li>
 </ul>
+</div>
+<div class="ans">
+<h4>SNMP（ch9 p40–48）</h4>
+<div class="flow"><span>Manager</span><i>─ Get／Set ─▸</i><span>Agent（在 managed device 上）</span><i>─ Response／Trap ─▸</i><span>Manager → MIB</span></div>
+<table>
+<tr><th>元素</th><th>說明</th></tr>
+<tr><td>Manager</td><td>收集資料，放進 MIB</td></tr>
+<tr><td>Managed device／Agent</td><td>Agent 代表設備與 manager 溝通</td></tr>
+<tr><td>MIB</td><td>存放收集來的資訊；可指 manager 上的資料庫，也可指資料庫 schema</td></tr>
+<tr><td>Objects</td><td>關於設備的<b>特定資料</b>（routing table 列數、因資源不足丟棄的封包數），<b>不是</b>設備本身；分 system、IP/TCP/UDP/ICMP、interface 三類</td></tr>
+</table>
+<ul>
+<li>訊息：<b>Get</b>（取資料）、<b>Set</b>（改設備運作）、<b>Response</b>、<b>Trap</b>（agent 主動告警）。</li>
+<li>用 <b>UDP</b>，減少網路負擔。</li>
+<li><b>Set 很危險</b>：被攻擊者利用就能改設定，很多公司關掉 Set，代價是不能遠端管理。</li>
+<li>SNMPv1 所有設備共用一個 <b>community string</b>（差）；SNMPv3 每對 manager–agent 有不同密碼（好）。</li>
+<li>報表、診斷工具不在標準內，由視覺化程式廠商加上，是挑選網管產品的關鍵。</li>
+</ul>
+<h4>ICMP（ch9 p73–78）</h4>
+<p>處理不同主機或 router 的 internet 層程序之間的<b>監督訊息</b>：ping 用 echo request／reply，知道對方在線與往返延遲；error advisement 訊息幫助診斷，但<b>不帶來可靠性</b>；traceroute 利用 TTL 逾時的 ICMP 訊息列出沿途 router。</p>
 </div>
 </div>
 </article>
@@ -770,26 +790,6 @@ Router 三步驟 routing decision（ch8 p34–51）
 <div class="tier" id="tier-c">
 <div class="tier-h t-c"><h2>低頻</h2><span>1 年</span></div>
 
-<article class="card" id="shaping" data-tier="c">
-<div class="card-h"><h3>Traffic shaping／WAN optimization</h3><div class="strip"></div></div>
-<div class="card-b">
-<ul class="ask"><li><span class="y">98</span>Traffic shaping 是什麼？跟網管有什麼關係？除了 compression 之外還有哪些 traffic shaping 的方式？<span class="p">10%</span></li>
-<li><span class="y mid">期中 100・101</span>名詞比較：Momentary traffic peaks vs. Congestion prevention。</li></ul>
-<div class="ans">
-<p><b>Traffic shaping</b>：限制進入網路的流量以<b>預防壅塞</b>。有些流量直接禁止、過濾掉；有正當也有不正當用途的流量（如 YouTube、BitTorrent）限制在總流量的某個比例。可大幅降低網路成本並確保 QoS。</p>
-<table>
-<tr><th>類別</th><th>方法</th></tr>
-<tr><td>壅塞發生時處理</td><td>Overprovisioning、Priority（語音先走）、QoS reservation</td></tr>
-<tr><td>Traffic shaping</td><td><b>Filtering</b>（過濾）、<b>Limiting</b>（限比例）</td></tr>
-<tr><td>長期流量超過容量</td><td><b>Compression</b>（兩端要相容設備）</td></tr>
-<tr><td>課本 WAN optimization（ch10）</td><td>Compression（最重要，例 10:1 讓 8 Gbps 塞進 1 Gbps 線路）、<b>Caching</b>（傳過的大檔只送「從快取取出」的短訊息）、<b>Traffic shaping</b>、Acceleration（調整 TCP 等協定）</td></tr>
-</table>
-<p><b>與網管的關係</b>：都是網管用來控制成本、確保 QoS 的手段。</p>
-<p><b>Momentary traffic peaks vs. Congestion prevention（期中）</b>：前者是流量瞬間超過容量，用 overprovisioning、priority、reservation <b>事後處理</b>；後者是用 traffic shaping 過濾或限制不要的流量，<b>事前預防</b>。</p>
-</div>
-<details class="more"><summary>延伸與陷阱</summary><div><ul><li>是非題 106、110 都考：Compression, caching and <b>encryption</b> are WAN optimization → X。</li></ul></div></details>
-</div>
-</article>
 
 <article class="card" id="triple" data-tier="c">
 <div class="card-h"><h3>Triple play 與 backhaul</h3><div class="strip"></div></div>
@@ -826,6 +826,349 @@ Router 三步驟 routing decision（ch8 p34–51）
 <div class="ans">
 <p>兩台 802.11 設備<b>不經過任何 access point</b> 直接溝通。速度與距離接近一般 Wi-Fi，常用於手機傳檔、投影、無線列印。對照藍牙：也是 device-to-device，但約 3 Mbps、10 m，是 PAN 的 cable replacement，不是 Wi-Fi 標準。</p>
 </div>
+</div>
+</article>
+</div>
+
+<!-- ======== N ======== -->
+<div class="tier" id="tier-n">
+<div class="tier-h t-n"><h2>期末範圍・問答沒出過</h2><span>ch5 末–ch9</span></div>
+
+<!-- 802.1X -->
+<article class="card" id="dot1x" data-tier="n">
+<div class="card-h"><h3>802.1X Port-Based Access Control</h3><div class="strip"></div></div>
+<div class="card-b">
+<div class="ans">
+<h4>問題與解法（ch5 p46）</h4>
+<p>任何人走進大樓，把電腦插上 switch 或牆上 RJ-45 孔，通常就<b>不必經過防火牆</b>進入網路。解法：在 <b>switch port</b> 做存取控制。802.1X 由 <b>802.1 WG</b>（制定安全等通用標準）制定，不是 802.3 WG。</p>
+<h4>三個角色</h4>
+<div class="flow"><span>Supplicant（client）</span><i>─ EAP ─</i><span>Authenticator（switch／AP）</span><i>─ RADIUS ─</i><span>Central authentication server</span></div>
+<ol>
+<li>Supplicant 接上 port，送出 credentials；此時 port 只放行認證訊息。</li>
+<li>Authenticator 不自己判斷，把訊息轉給<b>中央認證伺服器</b>。</li>
+<li>伺服器比對帳號資料庫，通知 authenticator 開啟或拒絕該 port。</li>
+</ol>
+<h4>中央認證伺服器的四個好處（ch5 p49）</h4>
+<table>
+<tr><th>好處</th><th>說明</th></tr>
+<tr><td>Consistency</td><td>規則集中一處，攻擊者找不到<b>設定錯誤的 switch</b></td></tr>
+<tr><td>Rapid changes</td><td>員工離職、新進、改密碼，改一次全網生效</td></tr>
+<tr><td>Switch cost</td><td>重活由伺服器做，switch 不必很貴</td></tr>
+<tr><td>Reduced management cost</td><td>只要維護<b>一個</b>認證資料庫</td></tr>
+</table>
+<h4>有線 vs 無線（ch7 p25–27）</h4>
+<p>802.1X 用 <b>EAP</b>（Extensible Authentication Protocol）傳認證訊息。有線 UTP 不易竊聽，EAP 不加保護沒問題；無線任何人都收得到，所以 802.11i 的 802.1X mode 先在 client 與 AP 之間建 <b>SSL/TLS</b> 保護後續 EAP 交換，最常用的標準是 <b>PEAP</b>。</p>
+</div>
+<details class="more"><summary>延伸與陷阱</summary><div>
+<ul>
+<li>是非題 110：802.1X 可防止任何人直接插 switch port 就進入組織網路 → O（前提是 port 有啟用 802.1X）。</li>
+<li>Wi-Fi Alliance 稱 802.1X mode 為 <b>enterprise mode</b>，不是 corporate mode。</li>
+<li>嚴格說 TLS 通道的另一端是後端認證伺服器，AP 只轉送；考試照 PPT 答「client 與 AP 之間」。</li>
+</ul>
+</div></details>
+</div>
+</article>
+
+<!-- WLAN SECURITY -->
+<article class="card" id="wlansec" data-tier="n">
+<div class="card-h"><h3>無線網路安全：802.11i、PSK、Rogue AP／Evil twin</h3><div class="strip"></div></div>
+<div class="card-b">
+<div class="ans">
+<h4>TJX breach（ch7 p3–4）</h4>
+<p>攻擊者透過佛州一家 TJ Maxx 門市<b>弱保護的 AP</b>進入，再從門市打進總部，下載數百萬筆信用卡資料。若用 802.11i 就不可能。教訓：保護端點。</p>
+<h4>War driver vs Drive-by hacker（ch7 p6–7）</h4>
+<table>
+<tr><th></th><th>War driver</th><th>Drive-by hacker</th></tr>
+<tr><td>做什麼</td><td>在建築外收集 AP 資料（SSID、訊號強度、安全設定），可能公開</td><td>同樣收集，還<b>讀取訊息</b>、送出<b>繞過防火牆</b>的攻擊</td></tr>
+<tr><td>合法性</td><td>合法</td><td>違法</td></tr>
+</table>
+<h4>核心安全協定演進（ch7 p11–17）</h4>
+<table>
+<tr><th>標準</th><th>重點</th></tr>
+<tr><td>WEP（1997，802.11 WG）</td><td>大家共用同一把金鑰、無法自動更換；現在 3–10 分鐘可破。<b>絕對不要選</b></td></tr>
+<tr><td>WPA（Wi-Fi Alliance）</td><td>802.11i 的子集，讓舊網卡、舊 AP 能升級；已部分破解</td></tr>
+<tr><td>802.11i（WPA2）</td><td>現在的首選，用 <b>AES</b>，極強</td></tr>
+</table>
+<p>這些核心協定<b>只保護 client 到 AP</b> 這段無線通訊（ch7 p9–10）。</p>
+<h4>PSK mode vs 802.1X mode（ch7 p18）</h4>
+<table>
+<tr><th></th><th>PSK mode</th><th>802.1X（enterprise）mode</th></tr>
+<tr><td>環境</td><td>家庭、只有<b>一台 AP</b> 的小公司</td><td>有<b>多台 AP</b> 的公司</td></tr>
+<tr><td>中央認證伺服器</td><td>無</td><td>有</td></tr>
+<tr><td>認證方式</td><td>知道 pre-shared key</td><td>認證伺服器上的 credentials</td></tr>
+<tr><td>技術安全</td><td>Strong</td><td>Very strong</td></tr>
+<tr><td>人為安全</td><td><b>Vulnerable</b></td><td>Very strong</td></tr>
+</table>
+<p><b>PSK 流程</b>：所有裝置先用同一把 PSK 認證，之後 AP 與每台 client 各用一把<b>不共用的 session key</b> 加密。<b>PSK 的問題</b>（p21）：不像秘密，員工會分享出去；passphrase 至少 <b>20 個字元</b>；<b>WPS</b>（8 位數 PIN）很容易破解，應關閉。</p>
+<h4>802.11i 不夠：Rogue AP 與 Evil twin（ch7 p29–35）</h4>
+<table>
+<tr><th></th><th>Rogue AP</th><th>Evil twin AP</th></tr>
+<tr><td>是什麼</td><td>員工或部門<b>私自架設</b>的未授權 AP，常沒開安全設定</td><td>攻擊者電腦<b>偽裝成合法 AP</b>，訊號比合法 AP 強，client 連上它</td></tr>
+<tr><td>攻擊方式</td><td>成為外人進入內網的後門</td><td><b>中間人攻擊</b>：client 和 evil twin 建一把金鑰、evil twin 和合法 AP 建另一把，解密、讀取、再加密轉送</td></tr>
+<tr><td>防禦</td><td>無線管理系統偵測、通報</td><td>Client 到伺服器的 <b>VPN</b>：先用 VPN 金鑰加密，evil twin 只能解開外層，讀不到內容</td></tr>
+</table>
+<h4>WLAN 管理（ch7 p37–42）</h4>
+<ul>
+<li><b>AP 擺放</b>：在平面圖上畫約 10 公尺重疊圓；考慮厚牆、檔案櫃；多樓層要三維規劃；裝好後做 <b>site survey</b> 量訊號，持續調整位置與功率。</li>
+<li><b>遠端集中管理</b>：AP 多時人工管理成本極高，自動化是關鍵。網路管理：故障立即通知、持續監控品質、遠端調整功率、推送軟體更新；安全管理：通報 rogue AP、evil twin、安全設定錯誤的 AP。</li>
+</ul>
+</div>
+<details class="more"><summary>延伸與陷阱</summary><div>
+<ul>
+<li>是非題 106：evil twin 是員工私設的 AP → X（那是 rogue AP）；用 site-to-site VPN 防 evil twin → X。</li>
+<li>是非題 106、110：WEP、WPA 加密跟 802.11i 一樣強 → X。</li>
+<li>VPN 防 evil twin 的關鍵：VPN 金鑰在 client 與伺服器之間建立，<b>從不經過 evil twin</b>。</li>
+</ul>
+</div></details>
+</div>
+</article>
+
+<!-- RADIO -->
+<article class="card" id="radio" data-tier="n">
+<div class="card-h"><h3>無線電頻段、頻寬與 Shannon</h3><div class="strip"></div></div>
+<div class="card-b">
+<div class="ans">
+<h4>天線（ch6 p9–10）</h4>
+<p><b>Omnidirectional</b>：向所有方向收發，不必對準，手機用這種，因為使用者會移動。<b>Dish（directional）</b>：把訊號聚焦到一個方向，傳得遠但必須對準。</p>
+<h4>Channel bandwidth 與 Shannon（ch6 p24–28）</h4>
+<ul>
+<li>Channel bandwidth = 最高頻率 − 最低頻率；88.0–88.2 MHz → 0.2 MHz（200 kHz）。</li>
+<li><b>C = B log₂(1 + S/N)</b>：C 是最大可能速率（bps），B 是頻寬（Hz），S/N 是訊雜比。</li>
+<li><span class="hl">頻寬加倍 → 最大速率加倍</span>；寬頻寬是高速的關鍵，提高 S/N 幫助有限、通常也做不到。</li>
+<li>Broadband：寬頻道、高速（傳統以 200 kbps 為界）；一般人把任何快的系統都叫 broadband。</li>
+</ul>
+<h4>2.4 GHz vs 5 GHz（ch6 p30–34）</h4>
+<table>
+<tr><th></th><th>2.4 GHz</th><th>5 GHz</th></tr>
+<tr><td>主要優點</td><td>各國頻率相同（2.400–2.485 GHz）→ <b>radio 便宜</b>；傳播特性好</td><td><b>總頻寬多</b>，相鄰 AP 可用不重疊 channel</td></tr>
+<tr><td>缺點</td><td>微波爐、無線電話干擾；20 MHz channel 只有 <b>1、6、11</b> 三個不重疊 → 相鄰 AP 同頻干擾</td><td>各國頻率不同 → radio 較貴；傳得較短、死角較嚴重</td></tr>
+</table>
+<h4>展頻（ch6 p36–38）</h4>
+<p>法律<b>規定</b> 2.4 與 5 GHz 必須用展頻。把訊號放到比需要寬得多的 channel，浪費頻寬，但能減少傳播問題（特別是 multipath）。WLAN 的展頻<b>不是</b>為了安全。</p>
+</div>
+<details class="more"><summary>延伸與陷阱</summary><div>
+<ul>
+<li>是非題 110：把頻寬加倍傳送速度就加倍 → O；dish antenna 可向所有方向收發 → X。</li>
+<li>Golden zone、propagation problems 見高頻的 Wireless propagation 卡。</li>
+</ul>
+</div></details>
+</div>
+</article>
+
+<!-- 802.11 -->
+<article class="card" id="wifiop" data-tier="n">
+<div class="card-h"><h3>802.11 運作與傳輸標準</h3><div class="strip"></div></div>
+<div class="card-b">
+<div class="ans">
+<h4>AP 的角色（ch6 p5–6、p41–47）</h4>
+<div class="flow"><span>Client 把 packet 包進 802.11 frame</span><i>→</i><span>AP 拆掉 802.11 frame</span><i>→</i><span>AP 包進 802.3 frame</span><i>→</i><span>經 switch 到 server</span></div>
+<ul>
+<li>AP 把無線 client 接到有線 Ethernet，client 才能用到 server 與 Internet router；有線網路稱為 <b>distribution system</b>。</li>
+<li><b>IP packet 走完全程，802.11 frame 不會</b>：frame 只在一個網路內，802.3 switch 不認得 802.11 格式。</li>
+<li><b>BSS</b>：一台 AP 與它的 client，名稱叫 <b>SSID</b>；<b>ESS</b>：多台相同 SSID 的 AP，可在其間漫遊。</li>
+<li>Wi-Fi Alliance：設備商聯盟，從 802.11 選出 profile 做互通測試，通過才能貼 Wi-Fi logo；也自訂 WPA、WPS。</li>
+</ul>
+<h4>媒體存取控制（ch6 p50–58）</h4>
+<table>
+<tr><th></th><th>CSMA/CA + ACK</th><th>RTS/CTS</th></tr>
+<tr><td>地位</td><td><b>Mandatory</b>，預設方法</td><td>通常 <b>optional</b></td></tr>
+<tr><td>做法</td><td>先聽（carrier sense），有人在傳就等；對方停後各等<b>隨機時間</b>再送（collision avoidance）；收方立刻回 ACK，沒收到 ACK 就重送</td><td>先送 Request to Send，AP 回 Clear to Send，其他站就不傳</td></tr>
+<tr><td>用途</td><td>無線傳輸不可靠，所以做成<b>可靠協定</b>（有線很少這樣做）；缺點是大量等待、效率差</td><td>兩台 client <b>彼此聽不到</b>時，避免同時傳送</td></tr>
+</table>
+<h4>傳輸標準（ch6 p60–73）</h4>
+<table>
+<tr><th>標準</th><th>Rated speed</th><th>頻段</th><th>Channel</th><th>MIMO／streams</th><th>MU-MIMO</th></tr>
+<tr><td>802.11g</td><td>54 Mbps</td><td>2.4 GHz</td><td>20 MHz</td><td>無</td><td>無</td></tr>
+<tr><td>802.11a</td><td>54 Mbps</td><td>5 GHz</td><td>20 MHz</td><td>無</td><td>無</td></tr>
+<tr><td>802.11n</td><td>100–600 Mbps</td><td>2.4／5 GHz</td><td>40 MHz（受干擾退回 20）</td><td>有／4</td><td>無</td></tr>
+<tr><td>802.11ac（Wi-Fi 5）</td><td>433 Mbps–6.93 Gbps</td><td>5 GHz</td><td>80／160 MHz</td><td>有／8</td><td>有</td></tr>
+</table>
+<p>Channel 越寬，可用 channel 越少。802.11n 是目前安裝量最大，802.11ac 銷售量最大；之後是 802.11ax（Wi-Fi 6）、802.11be（Wi-Fi 7）。</p>
+<ul>
+<li><b>MIMO</b>：同一 channel 用多根天線送多條 <b>spatial stream</b>，靠抵達時間差分開；好處是<b>更快</b>、<b>傳更遠</b>，不必增加頻寬。</li>
+<li><b>Beamforming</b>：AP 把發送與接收聚焦到特定方向。</li>
+<li><b>MU-MIMO</b>：讓兩台 host 同時傳；802.11ac 才有單一標準。</li>
+</ul>
+<h4>實際速度（ch6 p74–76）</h4>
+<ul>
+<li><b>Throughput</b> 遠低於 rated speed，有時少 50%；AP 的 throughput 是<b>所有裝置共用</b>的總量。</li>
+<li>離 AP 越遠訊號越弱，要改用較慢但可靠的編碼 → 個別速度下降。</li>
+<li><b>Backward compatibility</b>：802.11ac 裝置遇到 802.11n 裝置，會退回 802.11n、2.4 GHz，只有 802.11n 速度。</li>
+</ul>
+<h4>Wireless mesh（ch6 p78–79）</h4>
+<p>沒有有線 distribution system，frame 由 AP 與 wireless host 彼此轉送；標準是 <b>802.11s</b>，尚未成熟。</p>
+</div>
+<details class="more"><summary>延伸與陷阱</summary><div>
+<ul>
+<li>是非題：MIMO 不增加頻寬就提高速度 → O；離 AP 越近速度越快 → O；RTS/CTS 是必要標準 → X。</li>
+<li>PPT p85 標題寫 CSMA/CD?：802.11 用的是 CSMA/<b>CA</b>，CD 是早期有線 Ethernet。</li>
+</ul>
+</div></details>
+</div>
+</article>
+
+<!-- DECIBEL -->
+<article class="card" id="db" data-tier="n">
+<div class="card-h"><h3>Decibel 與訊號強度計算</h3><div class="strip"></div></div>
+<div class="card-b">
+<div class="ans">
+<h4>公式（ch7 p45–49）</h4>
+<p><b>dB = 10 × log₁₀(P₂／P₁)</b>，P₁ 是初始功率、P₂ 是最後功率。衰減得<b>負值</b>，放大得<b>正值</b>。</p>
+<table>
+<tr><th>例子</th><th>計算</th><th>結果</th></tr>
+<tr><td>30 mW → 10 mW</td><td>10 log(1/3)</td><td>−4.77 dB</td></tr>
+<tr><td>40 mW → 10 mW</td><td>10 log(0.25)</td><td>−6.02 dB</td></tr>
+<tr><td>10 mW → 30 mW</td><td>10 log(3)</td><td>+4.77 dB</td></tr>
+</table>
+<h4>速算</h4>
+<table>
+<tr><th>功率比</th><th>dB</th><th>功率比</th><th>dB</th></tr>
+<tr><td>2／4／8</td><td>3／6／9</td><td>10／100／1,000</td><td>10／20／30</td></tr>
+<tr><td>16／32</td><td><b>12／15</b></td><td>10,000／100,000</td><td><b>40／50</b></td></tr>
+<tr><td>1/2／1/4／1/8</td><td>−3／−6／<b>−9</b></td><td>1/10／1/100／1/1,000</td><td>−10／−20／<b>−30</b></td></tr>
+</table>
+<p>加倍 ≈ +3 dB；乘 10 = +10 dB。</p>
+<h4>dBm</h4>
+<p>P₁ 固定為 <b>1 mW</b>，用來比較不同 radio 的功率：4 mW = 6 dBm、10 mW = 10 dBm、10 W = 40 dBm、0.5 mW = −3 dBm。4 mW 與 10 mW 的 radio 相差 10 − 6 = <b>4 dB</b>。</p>
+<h4>Inverse square law（ch6 p13–14）</h4>
+<p>S₂ = S₁ × (r₁／r₂)²。10 m 處 9 mW → 30 m：9 × (1/3)² = <b>1 mW</b>。投影片練習：5 m 處 48 mW → 20 m：48 × (5/20)² = 48／16 = <b>3 mW</b>。</p>
+</div>
+</div>
+</article>
+
+<!-- BLUETOOTH -->
+<article class="card" id="bt" data-tier="n">
+<div class="card-h"><h3>Bluetooth 與其他近距無線技術</h3><div class="strip"></div></div>
+<div class="card-b">
+<div class="ans">
+<h4>Bluetooth（ch7 p51–59）</h4>
+<ul>
+<li>用於 <b>PAN</b>：身上與桌邊的裝置；是 <b>cable replacement</b> 技術，不是完整 WLAN，不用 AP，裝置直接互連。</li>
+<li>Classic：約 <b>3 Mbps、10 m</b>、低耗電長續航；High-speed（3.0）可切換用 802.11 radio：約 24 Mbps、30 m、耗電高、偶爾才用。</li>
+<li><b>Master／slave</b>：一台裝置可以同時是 master 和 slave。</li>
+<li><b>Profiles</b>：規定裝置在不同應用如何配合（Synchronization、Hands-Free、Human Interface Device 等），不用每對裝置各自設定；802.11 沒有這種東西。</li>
+<li><b>Bluetooth Smart</b>（LE）：讓沒有完整作業系統的裝置互動，為 IoT 設計。</li>
+</ul>
+<h4>其他技術（ch7 p61–63）</h4>
+<table>
+<tr><th>技術</th><th>重點</th></tr>
+<tr><td>NFC</td><td>極短距（最多約 <b>4 cm</b>，不必接觸）、最高 424 kbps、耗電很低、13.56 MHz 專用頻段；例：行動支付、讀取標籤</td></tr>
+<tr><td>Passive RFID</td><td>目標是取代條碼；<b>沒有電源</b>，靠讀取器掃描的能量回覆；便宜，只能傳少量資料，<b>不能加密</b></td></tr>
+<tr><td>ZigBee</td><td><b>almost-always-off</b> 的感測器網路，低速（最高 250 kbps），電池壽命很長</td></tr>
+<tr><td>Software-defined radio</td><td>一個 radio 以軟體實作多種無線協定，降低多協定裝置成本</td></tr>
+</table>
+<h4>安全問題（ch7 p64–66）</h4>
+<ul>
+<li>威脅：竊聽、竄改資料、冒充身分。</li>
+<li>有些<b>完全沒有加密</b>（如 NFC 讀 passive RFID），只靠距離短；但指向性天線與放大器能在遠超標準的距離讀到。</li>
+<li>有些安全不錯（如 Bluetooth），但仍不如 802.11i。</li>
+<li>BYOD 時代<b>裝置遺失或被竊</b>很嚴重，多半只有短 PIN 保護；技術也還不成熟。</li>
+</ul>
+</div>
+<details class="more"><summary>延伸與陷阱</summary><div>
+<ul>
+<li>是非題：Bluetooth 是一種 Wi-Fi 標準 → X；ZigBee almost-always-off、電池壽命長 → O；RFID 是 NFC 的應用 → 依課本 O。</li>
+<li>投影片把 NFC 頻段寫成 13.56 kHz，正確是 <b>13.56 MHz</b>。</li>
+</ul>
+</div></details>
+</div>
+</article>
+
+<!-- IP / TCP -->
+<article class="card" id="ipv6" data-tier="n">
+<div class="card-h"><h3>IPv4／IPv6 header 與 TCP／UDP</h3><div class="strip"></div></div>
+<div class="card-b">
+<div class="ans">
+<h4>三個核心協定（ch8 p9–12）</h4>
+<table>
+<tr><th></th><th>層</th><th>連線</th><th>可靠</th><th>負擔</th></tr>
+<tr><td>TCP</td><td>4 Transport</td><td>Connection-oriented</td><td>Reliable</td><td>Heavyweight</td></tr>
+<tr><td>UDP</td><td>4 Transport</td><td>Connectionless</td><td>Unreliable</td><td>Lightweight</td></tr>
+<tr><td>IP</td><td>3 Internet</td><td>Connectionless</td><td>Unreliable</td><td>Lightweight</td></tr>
+</table>
+<p>L1、L2 用 OSI 標準；L3、L4 主要是 IETF 的 TCP/IP 標準，文件叫 RFC。Internet 層還有 ICMP、ARP；應用層有 HTTP、SMTP，也有 DNS、dynamic routing protocol 等 supervisory 標準。</p>
+<h4>IPv4 header（ch8 p65–70）</h4>
+<table>
+<tr><th>欄位</th><th>作用</th></tr>
+<tr><td>Version（4 bits）</td><td>值為 4（0100）</td></tr>
+<tr><td>Header Length、Total Length</td><td>封包大小</td></tr>
+<tr><td>DSCP（Diff-Serv）</td><td>QoS 標記</td></tr>
+<tr><td>Identification、Flags、Fragment Offset</td><td>重組分段封包（很少發生）</td></tr>
+<tr><td><b>Time to Live</b></td><td>傳送端設定（常為 64–128），每台 router 減 1，到 0 就丟棄，可能回 ICMP 錯誤訊息</td></tr>
+<tr><td><b>Protocol</b></td><td>Data field 裝什麼：1 = ICMP、6 = TCP、17 = UDP</td></tr>
+<tr><td>Header Checksum</td><td>發現錯誤就丟棄、<b>不重送</b>，所以 internet 層仍不可靠</td></tr>
+<tr><td>Source／Destination（各 32 bits）</td><td>位址</td></tr>
+<tr><td>Options</td><td>很少見，可能代表惡意封包</td></tr>
+</table>
+<h4>IPv6 header（ch8 p78–91）</h4>
+<ul>
+<li>Version = 6；<b>Traffic Class</b>（Diffserv 6 bits + 壅塞通知 2 bits）；<b>Flow Label</b>（20 bits，標記屬於某個 flow、照流開始時的約定處理）；Payload Length；<b>Next Header</b>；<b>Hop Limit</b>（= TTL）；位址各 128 bits。</li>
+<li>Main header 固定 <b>40 octets</b>。</li>
+<li><b>沒有 fragmentation</b>：封包太大就丟，傳送端先找出路徑 MTU。</li>
+<li><b>沒有 header checksum</b>：錯誤交給 transport 層，router 省下逐跳檢查的時間與成本。</li>
+<li><b>Extension headers</b> 以 Next Header 串接：Hop-by-hop 0、Routing 43、Fragmentation 44、AH 51、ESP 50、Destination options 60、Mobility 135、No next 59；上層 TCP 6、UDP 17、ICMPv6 58。Router 通常只看 hop-by-hop，處理更快。</li>
+</ul>
+<h4>IPv6 位址縮寫（ch8 p72–77）</h4>
+<ol>
+<li>每 4 bits 換成一個 hex（小寫），4 個一段，段間用冒號。</li>
+<li>每段去掉前導 0。</li>
+<li>連續全 0 的段只壓縮<b>一組</b>成 <code>::</code>：選<b>最長</b>的，平手選<b>第一個</b>。</li>
+</ol>
+<table>
+<tr><th>原始</th><th>縮寫</th></tr>
+<tr><td class="m">2001:0027:fe56:0000:0000:0000:cd3f:0fca</td><td class="m">2001:27:fe56::cd3f:fca</td></tr>
+<tr><td class="m">2001:0000:0000:dfca:0000:0000:0000:cd3f</td><td class="m">2001:0:0:dfca::cd3f</td></tr>
+<tr><td class="m">2001:0000:0000:dfca:0000:0000:abcd:cd3f</td><td class="m">2001::dfca:0:0:abcd:cd3f</td></tr>
+</table>
+<p class="src">投影片把全 0 段寫成空白（如 2001:::dfca::cd3f），標準寫法保留單一 0。</p>
+<h4>位址數量（ch8 p71、p84）</h4>
+<p>IPv4 32 bits，2³² 約 43 億；IANA 整塊發放，實際只用約 14%，卻已無位址可分給新組織。IPv6 128 bits，2¹²⁸ 個，成長會在 IPv6，但目前流量仍很少。</p>
+<h4>TCP vs UDP（ch8 p95–100）</h4>
+<table>
+<tr><th></th><th>TCP</th><th>UDP</th></tr>
+<tr><td>分段</td><td>把應用訊息切成 <b>segments</b>，每段一個 IP packet</td><td>不分段，整個訊息要塞進一個 datagram（最大約 65,536 octets）</td></tr>
+<tr><td>可靠</td><td><b>Sequence number</b> 重組；收到正確 segment 回 <b>ACK</b></td><td>沒有序號、沒有 ACK，簡單</td></tr>
+<tr><td>開啟</td><td><b>3-way handshake</b>：SYN → SYN/ACK → ACK</td><td>不需要</td></tr>
+<tr><td>關閉</td><td>正常：雙方各送 FIN、各回 ACK；突然：<b>RST</b> 立即關閉，對方不回 ACK</td><td>不需要</td></tr>
+</table>
+</div>
+<details class="more"><summary>延伸與陷阱</summary><div>
+<ul>
+<li>是非題：IPv6 拿掉 TTL → X（Hop Limit）；TTL 由 host 設定、每台 router 減 1 → O；Protocol field 說明 data field 內容 → O。</li>
+<li>DSCP 6 bits + ECN 2 bits = 舊版投影片的 Diff-Serv 8 bits。</li>
+</ul>
+</div></details>
+</div>
+</article>
+
+<!-- NAT -->
+<article class="card" id="nat" data-tier="n">
+<div class="card-h"><h3>NAT 與私有 IP</h3><div class="strip"></div></div>
+<div class="card-b">
+<div class="ans">
+<h4>運作（ch9 p14–18）</h4>
+<ol>
+<li>內部 client 送出封包，NAT firewall 把<b>真實</b>來源 IP 與 port 記進轉換表。</li>
+<li>把來源 IP、port 換成<b>假的外部</b> IP 與 port 再送出。</li>
+<li>回應進來時查表，反向換回內部 IP 與 port。</li>
+</ol>
+<h4>特性與用途（ch9 p19–20）</h4>
+<ul>
+<li><b>Transparent</b>：內外主機都不知道有 NAT，主機不必改，全由 NAT firewall 處理。</li>
+<li><b>安全</b>：外部攻擊者用 sniffer 只能看到假的外部 IP，打不到內部主機。</li>
+<li><b>擴充位址</b>：每個外部 IP 約有 4,000 個 ephemeral port，可對應約 4,000 條外部連線；254 個 IP × 4,000 ≈ 一百萬條。</li>
+</ul>
+<h4>私有 IP（ch9 p21）</h4>
+<p>只能在公司內部使用，不能上 Internet：<code>10.x.x.x</code>、<code>172.16.x.x–172.31.x.x</code>、<code>192.168.x.x</code>（最常見）。</p>
+<h4>問題（ch9 p22）</h4>
+<p>IPsec、VoIP 等協定在 NAT 下可能難以實作，選產品時要仔細評估 work-around。</p>
+</div>
+<details class="more"><summary>延伸與陷阱</summary><div>
+<ul>
+<li>是非題 106：NAT is non-transparent → X；110：NAT is transparent → O。</li>
+<li>投影片寫 248 個 IP，算式卻用 254，作答寫算式與「約一百萬」即可。</li>
+</ul>
+</div></details>
 </div>
 </article>
 </div>
@@ -882,12 +1225,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li>有線：ADSL、Cable modem、FTTH</li>
 <li>無線：Cellular（5G）、WiMAX、衛星／熱點</li>
 </ul></section>
-<section><h3><span class="pill a">高頻</span>Security planning</h3><ul>
-<li>Plan → Protect → Respond 循環；安全是管理問題</li>
-<li>原則：Risk analysis、Comprehensive、Defense in depth、Weakest link、Single point of takeover、Least permissions</li>
-<li>AAA：Authentication、Authorization、Auditing（Accounting）</li>
-</ul></section>
-<section><h3><span class="pill b">中頻</span>Propagation</h3><ul>
+<section><h3><span class="pill a">高頻</span>Propagation</h3><ul>
 <li>Inverse square（20 mW → 2 倍距離 → 5 mW）</li>
 <li>Absorptive、Shadow zone（頻率越高越糟）</li>
 <li>Multipath（WLAN 最嚴重）、EMI</li>
@@ -906,6 +1244,44 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li>PSDN：一條線到 POP；專線 n(n−1)/2；成長最快 Metro Ethernet</li>
 <li>Mask 判同網段，不同才交 gateway</li>
 <li>ping、traceroute、SNMP（manager、agent、MIB、trap）</li>
+<li>子網路：2<sup>N</sup> − 2；20 位 network＋4 subnet → 14 subnets、254 hosts</li>
+<li>SNMP 用 UDP；Set 危險常關閉；v1 community string、v3 每對不同密碼</li>
+</ul></section>
+<section><h3><span class="pill n">未出過</span>802.1X</h3><ul>
+<li>問題：插 switch port 就繞過防火牆 → port 存取控制；802.1 WG 制定</li>
+<li>Supplicant → Authenticator（switch／AP）→ 中央認證伺服器（RADIUS）</li>
+<li>四好處：Consistency、Rapid changes、Switch cost、Reduced management cost</li>
+<li>EAP；無線要先建 SSL/TLS（PEAP）保護</li>
+</ul></section>
+<section><h3><span class="pill n">未出過</span>無線安全</h3><ul>
+<li>TJX：一台弱保護 AP → 總部；war driver 合法、drive-by hacker 違法</li>
+<li>WEP 共用金鑰幾分鐘破；WPA 部分破解；802.11i（WPA2）AES</li>
+<li>PSK：單 AP、人為安全弱、passphrase ≥ 20 字、關 WPS；802.1X：多 AP、中央伺服器</li>
+<li>Rogue AP 私設；Evil twin 中間人 → client 到 server 的 VPN</li>
+<li>AP 規劃 10 m 圓、site survey、集中遠端管理</li>
+</ul></section>
+<section><h3><span class="pill n">未出過</span>無線電與 802.11</h3><ul>
+<li>C = B log₂(1+S/N)：頻寬加倍速率加倍</li>
+<li>2.4 GHz 便宜、1/6/11；5 GHz 頻寬多、貴、距離短、死角多</li>
+<li>展頻法律規定、減 multipath、非安全用途</li>
+<li>AP 拆 802.11 frame 包 802.3；packet 走全程、frame 不會</li>
+<li>CSMA/CA+ACK 必要、可靠但沒效率；RTS/CTS 選用、站台互相聽不到時</li>
+<li>n：2.4/5、40 MHz、4 streams；ac：5 GHz、80/160 MHz、8 streams、MU-MIMO</li>
+<li>Throughput 遠低於 rated、共用；向下相容；mesh 802.11s</li>
+</ul></section>
+<section><h3><span class="pill n">未出過</span>dB・藍牙・NFC</h3><ul>
+<li>dB = 10 log(P₂/P₁)；×2 = 3 dB、×10 = 10 dB；dBm 的 P₁ = 1 mW</li>
+<li>48 mW @5 m → 20 m = 3 mW</li>
+<li>Bluetooth：PAN、cable replacement、3 Mbps、10 m、profiles、LE 給 IoT</li>
+<li>NFC 4 cm、424 kbps；passive RFID 無電源不加密；ZigBee 250 kbps 省電</li>
+</ul></section>
+<section><h3><span class="pill n">未出過</span>IP・TCP・NAT</h3><ul>
+<li>TTL 每跳減 1；Protocol 1 ICMP、6 TCP、17 UDP；checksum 錯就丟不重送</li>
+<li>IPv6：40 octets、無分段、無 checksum、Flow Label、Hop Limit、extension headers</li>
+<li>縮寫：去前導 0；只壓最長（平手取第一）一組為 ::</li>
+<li>TCP 分段、序號、ACK、SYN／SYN-ACK／ACK、RST；UDP 不分段無 ACK</li>
+<li>NAT：換 IP＋port、transparent、安全、每 IP 約 4,000 連線；IPsec／VoIP 有問題</li>
+<li>Routing protocol：OSPF、EIGRP（Cisco）interior；BGP exterior</li>
 </ul></section>
 </div>
 </section>
@@ -923,19 +1299,25 @@ const TOPICS={
  wancore:{t:"WAN core／MPLS",hit:[98,104,106,107],rel:[110],h:1,mid:[102]},
  vpn:{t:"VPN／IPsec",hit:[100,104,106],rel:[99,110],h:1},
  lastmile:{t:"Last mile",hit:[95,99,107],rel:[106],h:1,mid:[102]},
- secplan:{t:"Security planning",hit:[95,98,99],rel:[],mid:[100,101,102,104,106,107,110]},
  prop:{t:"Propagation problems",hit:[100,110],rel:[106],mid:[97,99,103,107,111,113,114]},
  p2p:{t:"P2P／Skype",hit:[104,111],rel:[106,110],h:1},
  dns:{t:"DNS",hit:[95,110],rel:[106],h:1},
  psdn:{t:"PSDN",hit:[99,100],rel:[106]},
  subnet:{t:"遮罩與閘道",hit:[95,98],rel:[106]},
- nettools:{t:"網管工具",hit:[95,99],rel:[106,110],mid:[104]},
- shaping:{t:"Traffic shaping",hit:[98],rel:[106,110],mid:[100,101]},
+ nettools:{t:"SNMP／ICMP／網管工具",hit:[95,99],rel:[106,110],mid:[104]},
  triple:{t:"Triple play",hit:[98],rel:[]},
  pstn:{t:"PSTN",hit:[95],rel:[],mid:[97,100]},
- wifidirect:{t:"Wi-Fi Direct",hit:[104],rel:[106]}
+ wifidirect:{t:"Wi-Fi Direct",hit:[104],rel:[106]},
+ dot1x:{t:"802.1X",hit:[],rel:[106,110]},
+ wlansec:{t:"802.11i／Evil twin",hit:[],rel:[106,110]},
+ radio:{t:"頻段與 Shannon",hit:[],rel:[110]},
+ wifiop:{t:"802.11 運作與標準",hit:[],rel:[106,110]},
+ db:{t:"Decibel",hit:[],rel:[]},
+ bt:{t:"Bluetooth／NFC",hit:[],rel:[106,110]},
+ ipv6:{t:"IPv4／IPv6／TCP",hit:[],rel:[106,110]},
+ nat:{t:"NAT",hit:[],rel:[106,110]}
 };
-const TIERS=[["s","必考"],["a","高頻"],["b","中頻"],["c","低頻"]];
+const TIERS=[["s","必考"],["a","高頻"],["b","中頻"],["c","低頻"],["n","未出過"]];
 const LS={get:(k,d)=>{try{const v=localStorage.getItem("ecn-final:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem("ecn-final:"+k,JSON.stringify(v))}catch(e){}}};
 
 /* strips + mastery checkboxes */
@@ -1004,11 +1386,6 @@ const TF=[
  [["110-21"],"5GHz 的 Wi-Fi 訊號有更高頻寬但更容易出現死角？","","O","5 GHz 總頻寬較多，但頻率高、shadow zone 比 2.4 GHz 嚴重。（ch6 p33）"],
  [["110-22"],"RTS/CTS 是必須要達成的標準以防止無線訊號傳輸的問題？","","X","CSMA/CA + ACK 是 mandatory；RTS/CTS 是 optional。（ch6 p50、p58）"]
 ]],
-["LAN 與管理",[
- [["110-10"],"Switches implementing PoE Plus can provide up to 25 watts of power over UTP to hosts?","","O","依 PPT 的 PoE Plus 數值。（ch5 p42）"],
- [["110-29"],"在 Ethernet switched network 裡有多個 point of failure，RSTP 會自動偵測到並啟動（備援）？","","O","階層式網路有許多單點失效；有 backup link 時，RSTP 會在故障時自動啟用備援。（ch5 p38–40）","條件"],
- [["110-5"],"SDN 中決定要把流量往哪送的角色叫做 SDN Controller？","","O","SDN Controller 以 OpenFlow commands 控制各 switch、router、AP。（ch4 p67）"]
-]],
 ["路由與 IP",[
  [["106-14","110-9"],"A border router's main job is to connect different networks while internal routers connect different subnets.","110：Interior router 負責子網路之間，Exterior 負責區域網路之間？","O","分割子網路後就有 border router 與 internal router。（ch8 p16–17）"],
  [["106-15"],"Companies are given network parts by their ISP or an Internet number authority and then the companies divide the remaining bits between a subnet part and a host part.","","O","PPT 原文。（ch9 p5）"],
@@ -1037,7 +1414,6 @@ const TF=[
 ["WAN 與應用（課本 ch10–11）",[
  [["106-25"],"ADSL is in-expensive for there is no need to run a new line to the subscriber.","","O","ADSL 用既有電話線。"],
  [["106-31"],"X.25 and Frame relay are historical PSTN technologies.","","X","是 PSDN 技術，不是 PSTN。"],
- [["106-32","110-6"],"Compression, caching and encryption are common technologies for WAN optimization.","","X","Encryption 不是 WAN optimization；應為 compression、caching、acceleration、traffic shaping。（ch4 p27–31）"],
  [["110-27"],"Three carrier WAN components are ADSL, Carrier Ethernet and MPLS?","","X","課本 Figure 10-3：三個組成是 customer premises（CPE）、access links、network core；WAN core 替代方案才是 leased line、Carrier Ethernet、MPLS。ADSL 都不在內。","字面"],
  [["106-33"],"Transient present and end user freedom are disadvantages of P2P applications.","","X","Transient presence 是缺點，end user freedom 是優點。"],
  [["106-35"],"Skype is not a P2P application because its login server is a central controlled server.","","X","只有登入集中，搜尋與通話都是 P2P（混合架構）。"],
@@ -1096,12 +1472,12 @@ const PAPERS=[
  ["106 上","107.1.9 考試・120 分鐘",[["是非題 35 題","35%","tfcard"],["以例子說明 router 運作（畫表＋畫圖）","15%","router"],["VPN 功能與類型、tunnel vs transport mode","15%","vpn"],["WAN core：leased line、carrier Ethernet、MPLS 比較","15%","wancore"],["二個分組題目","20%","report"]]],
  ["104 上","",[["名詞：Wi-Fi Direct、Carrier Ethernet","","wifidirect"],["Router 工作原理＋routing protocol","","router"],["Client/server vs P2P、Skype","","p2p"],["MPLS：介紹、優點、實例","","wancore"],["IPsec transport mode 與 tunnel mode","","vpn"],["IPsec vs SSL/TLS VPN","","vpn"],["印象最深刻（兩點）","","reflect"],["進步或收穫最多（兩點）","","reflect"],["學習心得與感想","","reflect"],["印象最深刻的一組報告","","report"]]],
  ["100 上","其餘 20% 未記錄",[["PSDN、與專線比較、成長最快的技術","20%","psdn"],["Propagation problems","20%","prop"],["Router 工作原理","20%","router"],["IPsec VPN vs SSL/TLS VPN","20%","vpn"]]],
- ["99 上","第 6、7 題年度待考",[["Last mile problem、三種有線＋三種無線","20%","lastmile"],["PSDN、Carrier IP network、VPN","15%","psdn"],["Router 工作原理＋vs Layer 3 switch","20%","router"],["AAA protection","10%","secplan"],["Wireshark 以外的兩個網管工具","10%","nettools"],["印象最深的一組報告","10%","report"],["學習心得與感想","10%","reflect"]]],
- ["98 上","",[["Triple play 與 backhaul issue","10%","triple"],["WAN 三層服務與演進","15%","wancore"],["Router 工作原理＋routing protocol","15%","router"],["Traffic shaping","10%","shaping"],["Security planning 四原則","20%","secplan"],["子網路遮罩、預設閘道與設錯影響","15%","subnet"],["兩組報告（含示範）","10%","report"],["學期心得與建議","5%","reflect"]]],
- ["95 上","",[["PSTN 四個 element（畫圖）","","pstn"],["達成 WAN 的技術","","lastmile"],["Switch vs router、router 工作原理","","router"],["Plan-protect-respond cycle","","secplan"],["三種網路管理工具","","nettools"],["（看圖）subnet mask、default gateway、DNS server 的目的","","subnet"],["一組同學報告","","report"]]]
+ ["99 上","第 6、7 題年度待考",[["Last mile problem、三種有線＋三種無線","20%","lastmile"],["PSDN、Carrier IP network、VPN","15%","psdn"],["Router 工作原理＋vs Layer 3 switch","20%","router"],["AAA protection（ch4，期中範圍）","10%",""],["Wireshark 以外的兩個網管工具","10%","nettools"],["印象最深的一組報告","10%","report"],["學習心得與感想","10%","reflect"]]],
+ ["98 上","",[["Triple play 與 backhaul issue","10%","triple"],["WAN 三層服務與演進","15%","wancore"],["Router 工作原理＋routing protocol","15%","router"],["Traffic shaping（ch4，期中範圍）","10%",""],["Security planning 四原則（ch4，期中範圍）","20%",""],["子網路遮罩、預設閘道與設錯影響","15%","subnet"],["兩組報告（含示範）","10%","report"],["學期心得與建議","5%","reflect"]]],
+ ["95 上","",[["PSTN 四個 element（畫圖）","","pstn"],["達成 WAN 的技術","","lastmile"],["Switch vs router、router 工作原理","","router"],["Plan-protect-respond cycle（ch4，期中範圍）","",""],["三種網路管理工具","","nettools"],["（看圖）subnet mask、default gateway、DNS server 的目的","","subnet"],["一組同學報告","","report"]]]
 ];
 const tierOf=id=>{const c=document.getElementById(id);return c?c.dataset.tier:""};
-const tierName={s:"必考",a:"高頻",b:"中頻",c:"低頻"};
+const tierName={s:"必考",a:"高頻",b:"中頻",c:"低頻",n:"未出過"};
 document.getElementById("yearList").innerHTML=PAPERS.map(([y,n,qs])=>`<div class="yr"><h3>${y}${n?`<span>${n}</span>`:""}</h3><ol>${qs.map(([q,p,t])=>`<li>${q}${p?`<span class="pct">${p}</span>`:""}${t?`<a href="#${t}" data-goto="${t}"><span class="pill ${tierOf(t)}">${tierName[tierOf(t)]}</span></a>`:""}</li>`).join("")}</ol></div>`).join("");
 
 /* ===== tabs / routing ===== */
