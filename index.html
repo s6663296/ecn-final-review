@@ -65,6 +65,8 @@ button{font:inherit;cursor:pointer}
 .strip b.hit{background:var(--ink);color:#fff}
 .strip b.rel{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .strip b.y113{background:transparent;color:#8f8e88;box-shadow:inset 0 0 0 1.5px #d8d6d0;border-radius:5px;margin-left:5px}
+.strip b.mid{width:auto;padding:0 7px;margin-left:5px;background:var(--b-bg);color:var(--b)}
+.ask li .y.mid{background:var(--b-bg);color:var(--b)}
 .strip b.y113.on{color:var(--s);box-shadow:inset 0 0 0 1.5px var(--s);background:repeating-linear-gradient(135deg,#fff 0 3px,var(--s-bg) 3px 6px)}
 .mk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2);user-select:none;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 8px}
 .mk input{width:16px;height:16px;accent-color:var(--ok);margin:0}
@@ -108,6 +110,7 @@ svg text{font-family:inherit}
 .draft{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.7;resize:vertical;background:#fffdf7}
 .legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13px;color:var(--ink2);margin:0 0 22px}
 .legend .strip b{width:26px;height:18px}
+.legend .strip b.mid{width:auto}
 
 /* T/F */
 .tf-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;position:sticky;top:58px;z-index:5;background:var(--bg);padding:8px 0}
@@ -189,6 +192,7 @@ svg text{font-family:inherit}
   <span class="strip"><b class="hit">106</b></span>問答題
   <span class="strip"><b class="rel">106</b></span>是非題或部分相關
   <span class="strip"><b class="y113 on">113</b></span>113 學長姐手寫整理有寫
+  <span class="strip"><b class="mid">期中 7</b></span>期中考出現次數
 </div>
 
 <!-- ======== S ======== -->
@@ -406,6 +410,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li><span class="y">104</span>名詞解釋：Carrier Ethernet。／介紹 MPLS，說明它的優點，並舉一個實際例子。</li>
 <li><span class="y">106</span>WAN core can be built by three alternative technologies: leased line, carrier Ethernet and MPLS. Please compare these alternatives in detail.<span class="p">15%</span></li>
 <li><span class="y">107</span>同 106（一字不差）。</li>
+<li><span class="y mid">期中 102</span>名詞比較：Circuit switching vs. Packet switching。</li>
 </ul>
 <div class="ans">
 <h4>三方案比較（106、107 原題）</h4>
@@ -422,12 +427,14 @@ Router 三步驟 routing decision（ch8 p34–51）
 <p>傳統 router 即使下一個封包去同一個目的地，也要從頭查 routing table。MPLS 在通訊開始前先決定好路徑（label-switched path），在 IP header 前加上 <b>MPLS label</b>；沿途 label-switching router 只看 label 就知道從哪個 interface 送出；最後一台把 label 移除。</p>
 <div class="flow"><span>Frame header</span><span style="border-color:var(--a);background:var(--a-bg)">MPLS label</span><span>IP header</span><span>…</span></div>
 <ul>
-<li><b>優點</b>：轉送簡單快速；traffic engineering 可分散負載、避開壅塞；可依語音、視訊等類別給 QoS；multiprotocol，可提供 MPLS VPN。</li>
+<li><b>課本三大優點</b>：① 大幅減少每台 router 的工作，降低 router 成本 ② 可依封包的 QoS 需求指定不同路徑 ③ <b>Traffic engineering</b>，例如 load balancing，把壅塞鏈路的流量移到其他路線。</li>
+<li>Label header 為 <b>32 bits</b>，插在 frame header 之後、IP header 之前；MPLS 對來源與目的主機<b>透明</b>。</li>
+<li><b>限制</b>：整個 label-switched 網路需要<b>單一管理者</b>，所以無法擴及整個 Internet，企業通常向業者購買。</li>
 <li><b>例子</b>：企業向電信業者買 MPLS VPN，總公司與各分支接上業者 MPLS 網路，語音、視訊會議、交易資料標不同服務等級，取代多條專線。</li>
 </ul>
 
 <h4>Carrier Ethernet（104 名詞）</h4>
-<p>基於 PSDN、以 Ethernet 技術在不同 LAN 之間傳輸的業者服務，省下專線數量。E-Line 點對點像租用線路；E-LAN 把 LAN 延伸到 WAN、多點對多點。好處：成本低、速度快、可隨時調速、QoS 佳、大家熟悉 Ethernet。</p>
+<p>基於 PSDN、以 Ethernet 技術在不同 LAN 之間傳輸的業者服務，省下專線數量。E-Line 點對點像租用線路；E-LAN 把 LAN 延伸到 WAN、多點對多點。課本列五項吸引力：<b>Cost</b>（便宜、站點只要插上 Ethernet switch port，不用學新技術）、<b>Speed</b>（100 Mbps／1 Gbps／10 Gbps）、<b>Speed agility</b>（年底尖峰等可快速調整頻寬）、<b>QoS</b>（保證速度、可用率、延遲、jitter、遺失）、<b>Security</b>（沒有加密，但不同客戶流量分開）。原名 Metro Ethernet，由 MEF 標準化，是目前唯一快速成長的 PSDN 技術。</p>
 
 <h4>WAN 三層服務與演進（98）</h4>
 <table>
@@ -506,6 +513,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li><span class="y">95</span>請寫出達成 WAN 的技術有哪些，並詳細說明。</li>
 <li><span class="y">99</span>何謂 last mile problem？列出三種 wired last mile service 及三種 wireless access service，並說明特點。<span class="p">20%</span></li>
 <li><span class="y">107</span>說明 last mile 是否是一大問題？並由有線和無線各舉一個例子並說明。</li>
+<li><span class="y mid">期中 102</span>名詞比較：ADSL vs. Cable。</li>
 </ul>
 <div class="ans">
 <h4>Last mile problem</h4>
@@ -546,6 +554,8 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li><span class="y">95</span>請詳細說明 plan-protect-response cycle。</li>
 <li><span class="y">98</span>Security planning 的四個原則？詳述其內容。<span class="p">20%</span></li>
 <li><span class="y">99</span>Access Control Planning 中的 "AAA protection"，請詳細說明 AAA 的意義。<span class="p">10%</span></li>
+<li><span class="y mid">期中 100・101</span>請說明 Security Planning 的四項原則並解釋各項意義。<span class="p">20%</span></li>
+<li><span class="y mid">期中 102・104・106・107・110</span>（畫圖）詳盡說明並舉例 threat environment、plan、protect、respond 之間的關係。<span class="p">20%</span></li>
 </ul>
 <div class="ans">
 <h4>Plan-Protect-Respond 循環（95）</h4>
@@ -593,6 +603,9 @@ Router 三步驟 routing decision（ch8 p34–51）
 <ul class="ask">
 <li><span class="y">100</span>信號透過無線傳輸會遇到的 propagation problems？<span class="p">20%</span></li>
 <li><span class="y">110</span>Wireless propagation problem<span class="p">20%</span></li>
+<li><span class="y mid">期中 97</span>有哪些 wireless propagation problem？為何展頻能解決？請詳述兩項技術。</li>
+<li><span class="y mid">期中 107</span>(a) 說明 wireless propagation problems (b) 何者為「Golden Zone」並且與前者有何關聯性？</li>
+<li><span class="y mid">期中 111・113・114</span>詳細說明 wireless propagation problems 的種類及特性。<span class="p">20–25%</span></li>
 </ul>
 <div class="ans">
 <ol>
@@ -609,11 +622,13 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li><b>DSSS</b> 直接序列：每個位元展開成多個 chip，能量攤平；收送雙方 barker code 要相同。</li>
 <li><b>OFDM</b>：一個 channel 切成許多 subcarrier，同時由同一來源使用；部分受干擾仍可修正。</li>
 </ul>
+<h4>Golden Zone（期中 107）</h4>
+<p>大多數無線通訊（Wi-Fi、手機）用 <b>500 MHz～10 GHz</b>。頻率太高 → absorptive attenuation 與 shadow zone 太嚴重；頻率太低 → 總頻寬不夠、速度慢。Golden Zone 在傳播品質與頻寬之間取得平衡。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
 <li>展頻在 WLAN 中<b>不是</b>用來做安全保護（ch6 p36），別寫「不易被竊聽」當優點。</li>
-<li>期中 113、114 也連續考這題，老師很愛。Golden zone 約 500 MHz–10 GHz：頻率太高衰減與死角嚴重，太低頻寬不足。</li>
+<li>期中 111、113、114 連續考這題；期中考過的那年期末通常不會再考（110 期中沒考、期末考；111 期中考、期末沒考）。</li>
 <li>是非題：5 GHz 頻寬較多但死角較嚴重 → O。</li>
 </ul>
 </div></details>
@@ -645,7 +660,8 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>雙方都在 NAT 或防火牆後時，通話會經由其他節點中繼，不一定直連。</li>
+<li>課本：login 是唯一用到中央伺服器的步驟；super node 負責 <b>signaling</b>（目錄搜尋），transport（語音封包）完全由兩台 host 直接傳。因為只要維護 login server，Skype 營運成本低、通話便宜。</li>
+<li>課本外的補充：雙方都在 NAT 後無法直連時，實際上會由其他節點中繼。</li>
 <li>是非題：Skype 因 login server 集中所以不是 P2P → X；transient presence 與 end user freedom 都是缺點 → X。</li>
 </ul>
 </div></details>
@@ -735,6 +751,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 <ul class="ask">
 <li><span class="y">95</span>任舉三種網路管理的工具（含網路偵錯），並扼要說明其功能。</li>
 <li><span class="y">99</span>除了 Wireshark 以外，列出二個和網路管理（含偵錯／診斷）有關的工具程式並說明功能。<span class="p">10%</span></li>
+<li><span class="y mid">期中 104</span>具體說明 Simple Network Management Protocol（SNMP）。</li>
 </ul>
 <div class="ans">
 <ul>
@@ -756,7 +773,8 @@ Router 三步驟 routing decision（ch8 p34–51）
 <article class="card" id="shaping" data-tier="c">
 <div class="card-h"><h3>Traffic shaping／WAN optimization</h3><div class="strip"></div></div>
 <div class="card-b">
-<ul class="ask"><li><span class="y">98</span>Traffic shaping 是什麼？跟網管有什麼關係？除了 compression 之外還有哪些 traffic shaping 的方式？<span class="p">10%</span></li></ul>
+<ul class="ask"><li><span class="y">98</span>Traffic shaping 是什麼？跟網管有什麼關係？除了 compression 之外還有哪些 traffic shaping 的方式？<span class="p">10%</span></li>
+<li><span class="y mid">期中 100・101</span>名詞比較：Momentary traffic peaks vs. Congestion prevention。</li></ul>
 <div class="ans">
 <p><b>Traffic shaping</b>：限制進入網路的流量以<b>預防壅塞</b>。有些流量直接禁止、過濾掉；有正當也有不正當用途的流量（如 YouTube、BitTorrent）限制在總流量的某個比例。可大幅降低網路成本並確保 QoS。</p>
 <table>
@@ -764,9 +782,10 @@ Router 三步驟 routing decision（ch8 p34–51）
 <tr><td>壅塞發生時處理</td><td>Overprovisioning、Priority（語音先走）、QoS reservation</td></tr>
 <tr><td>Traffic shaping</td><td><b>Filtering</b>（過濾）、<b>Limiting</b>（限比例）</td></tr>
 <tr><td>長期流量超過容量</td><td><b>Compression</b>（兩端要相容設備）</td></tr>
-<tr><td>課本 WAN optimization</td><td>Compression、<b>Caching</b>（傳過的不再重傳）、Acceleration（改 TCP 交握減延遲）</td></tr>
+<tr><td>課本 WAN optimization（ch10）</td><td>Compression（最重要，例 10:1 讓 8 Gbps 塞進 1 Gbps 線路）、<b>Caching</b>（傳過的大檔只送「從快取取出」的短訊息）、<b>Traffic shaping</b>、Acceleration（調整 TCP 等協定）</td></tr>
 </table>
 <p><b>與網管的關係</b>：都是網管用來控制成本、確保 QoS 的手段。</p>
+<p><b>Momentary traffic peaks vs. Congestion prevention（期中）</b>：前者是流量瞬間超過容量，用 overprovisioning、priority、reservation <b>事後處理</b>；後者是用 traffic shaping 過濾或限制不要的流量，<b>事前預防</b>。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div><ul><li>是非題 106、110 都考：Compression, caching and <b>encryption</b> are WAN optimization → X。</li></ul></div></details>
 </div>
@@ -786,7 +805,8 @@ Router 三步驟 routing decision（ch8 p34–51）
 <article class="card" id="pstn" data-tier="c">
 <div class="card-h"><h3>PSTN 四個元素</h3><div class="strip"></div></div>
 <div class="card-b">
-<ul class="ask"><li><span class="y">95</span>請畫圖表示 PSTN 的四個 element，並詳細說明每個 element 代表的意思。</li></ul>
+<ul class="ask"><li><span class="y">95</span>請畫圖表示 PSTN 的四個 element，並詳細說明每個 element 代表的意思。</li>
+<li><span class="y mid">期中 97・100</span>名詞比較：Access line vs. Trunk line。</li></ul>
 <div class="ans">
 <div class="flow"><span>CPE</span><i>─ access line ─</i><span>End office switch</span><i>─ trunk line ─</i><span>Switch …</span><i>─ trunk ─</i><span>End office switch</span><i>─ access line ─</i><span>CPE</span></div>
 <ol>
@@ -872,11 +892,13 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li>Absorptive、Shadow zone（頻率越高越糟）</li>
 <li>Multipath（WLAN 最嚴重）、EMI</li>
 <li>對策：展頻 FHSS、DSSS、OFDM（不是為了安全）</li>
+<li>Golden Zone 500 MHz–10 GHz：太高衰減死角、太低頻寬不足</li>
 </ul></section>
 <section><h3><span class="pill b">中頻</span>P2P／Skype</h3><ul>
 <li>C/S：集中好管、安全；單點故障、擴充貴</li>
 <li>P2P：去中心、擴展、免伺服器；難管、不安全、transient presence</li>
-<li>Skype：login server（唯一集中）→ super node 找人 → P2P 通話</li>
+<li>Skype：login server（唯一集中）→ super node 做 signaling 找人 → 兩台 host 直接 transport</li>
+<li>是非題依課本：SIP 處理計費 → O；RFID 是 NFC 應用 → O</li>
 </ul></section>
 <section><h3><span class="pill b">中頻</span>DNS・PSDN・遮罩・工具</h3><ul>
 <li>正解 A／AAAA；反解 PTR；反解用於郵件驗證、日誌</li>
@@ -898,19 +920,19 @@ const TOPICS={
  report:{t:"分組報告題",hit:[95,98,104,106,107,111],rel:[99]},
  reflect:{t:"學習心得題",hit:[98,104,107,110,111],rel:[99]},
  tfcard:{t:"是非題",hit:[106,110,111],rel:[107]},
- wancore:{t:"WAN core／MPLS",hit:[98,104,106,107],rel:[110],h:1},
+ wancore:{t:"WAN core／MPLS",hit:[98,104,106,107],rel:[110],h:1,mid:[102]},
  vpn:{t:"VPN／IPsec",hit:[100,104,106],rel:[99,110],h:1},
- lastmile:{t:"Last mile",hit:[95,99,107],rel:[106],h:1},
- secplan:{t:"Security planning",hit:[95,98,99],rel:[]},
- prop:{t:"Propagation problems",hit:[100,110],rel:[106]},
+ lastmile:{t:"Last mile",hit:[95,99,107],rel:[106],h:1,mid:[102]},
+ secplan:{t:"Security planning",hit:[95,98,99],rel:[],mid:[100,101,102,104,106,107,110]},
+ prop:{t:"Propagation problems",hit:[100,110],rel:[106],mid:[97,99,103,107,111,113,114]},
  p2p:{t:"P2P／Skype",hit:[104,111],rel:[106,110],h:1},
  dns:{t:"DNS",hit:[95,110],rel:[106],h:1},
  psdn:{t:"PSDN",hit:[99,100],rel:[106]},
  subnet:{t:"遮罩與閘道",hit:[95,98],rel:[106]},
- nettools:{t:"網管工具",hit:[95,99],rel:[106,110]},
- shaping:{t:"Traffic shaping",hit:[98],rel:[106,110]},
+ nettools:{t:"網管工具",hit:[95,99],rel:[106,110],mid:[104]},
+ shaping:{t:"Traffic shaping",hit:[98],rel:[106,110],mid:[100,101]},
  triple:{t:"Triple play",hit:[98],rel:[]},
- pstn:{t:"PSTN",hit:[95],rel:[]},
+ pstn:{t:"PSTN",hit:[95],rel:[],mid:[97,100]},
  wifidirect:{t:"Wi-Fi Direct",hit:[104],rel:[106]}
 };
 const TIERS=[["s","必考"],["a","高頻"],["b","中頻"],["c","低頻"]];
@@ -920,7 +942,7 @@ const LS={get:(k,d)=>{try{const v=localStorage.getItem("ecn-final:"+k);return v=
 document.querySelectorAll(".card[data-tier]").forEach(c=>{
   const d=TOPICS[c.id];if(!d)return;
   const s=c.querySelector(".strip");
-  s.innerHTML=YEARS.map(y=>`<b class="${d.hit.includes(y)?"hit":d.rel.includes(y)?"rel":""}">${y}</b>`).join("")+`<b class="y113${d.h?" on":""}">113</b>`;
+  s.innerHTML=YEARS.map(y=>`<b class="${d.hit.includes(y)?"hit":d.rel.includes(y)?"rel":""}">${y}</b>`).join("")+`<b class="y113${d.h?" on":""}">113</b>`+(d.mid?`<b class="mid" title="期中 ${d.mid.join("、")}">期中 ${d.mid.length}</b>`:"");
   const lab=document.createElement("label");lab.className="mk";
   lab.innerHTML=`<input type="checkbox">熟了`;
   const cb=lab.querySelector("input");cb.checked=!!LS.get("m:"+c.id,false);
@@ -937,7 +959,7 @@ function renderSide(){
     h+=`<h4><span class="pill ${k}">${n}</span></h4>`;
     cards.filter(c=>c.dataset.tier===k).forEach(c=>{
       const d=TOPICS[c.id];
-      h+=`<a href="#${c.id}" class="${LS.get("m:"+c.id,false)?"done":""}">${d.t}<span class="n">${d.hit.length}</span></a>`;
+      h+=`<a href="#${c.id}" class="${LS.get("m:"+c.id,false)?"done":""}">${d.t}<span class="n">${d.hit.length}${d.mid?`<span style="color:var(--b)">＋${d.mid.length}</span>`:""}</span></a>`;
     });
   });
   document.getElementById("side-topics").innerHTML=h;
@@ -971,7 +993,7 @@ const TF=[
  [["106-11"],"Bluetooth is also a kind of Wi-Fi standard, though it is a short range radio technology designed for personal area networks.","","X","藍牙是 PAN 的 cable replacement 技術，不是 Wi-Fi 標準。（ch7 p51–52）"],
  [["106-12"],"Wi-Fi Direct is a technique for direct device-to-device transmissions.","","O","兩台 802.11 設備不經 AP 直接傳輸。"],
  [["106-13"],"ZigBee is used for almost-always-off sensor networks at low speeds, so it has very long battery life.","","O","PPT 原文：almost-always-off、低速（最高 250 kbps）、電池壽命很長。（ch7 p63）"],
- [["110-15"],"RFID 是 NFC 的應用之一？","","X","RFID 比 NFC 更早、範圍更廣，不是 NFC 的應用；NFC 可以讀取相容的被動式 RFID 標籤。若題目是「讀取被動 RFID 標籤是 NFC 的應用」才是 O。（ch7 p61–65）","字面"]
+ [["110-15"],"RFID 是 NFC 的應用之一？","","O","課本 ch7 在「NFC Applications」底下列出 Passive RFID Tags（手機碰一下商品標籤就讀到價格），依課本應答 O。嚴格說 RFID 是更早、範圍更廣的技術。（ch7 p61–65）","課本"]
 ]],
 ["無線實體層",[
  [["106-2","110-2"],"MIMO is a technique to increase Wi-Fi transmission speed without increase channel bandwidth.","110：MIMO 可以在不增加頻寬的狀態下提升訊號傳送效率？","O","同一 channel 用多根天線送多條 spatial stream。（ch6 p67–69）"],
@@ -1005,7 +1027,7 @@ const TF=[
  [["110-1"],"NAT is transparent for the host?","","O","同上，透明。（ch9 p19）"],
  [["106-22","110-7"],"IPsec and VoIP protocols have problems with NAT because they must know the true IP address of the other party.","","O","PPT：使用 NAT 時 IPsec、VoIP 可能難以實作。嚴格說是 NAT 改寫位址／埠號會破壞部分 IPsec 模式與 VoIP 信令。（ch9 p22）","課堂"],
  [["106-23","110-30"],"DNS servers are not limited to providing IP addresses for host names.","","O","DNS 是 Internet 的通用命名系統。（ch9 p29）"],
- [["106-24","110-31"],"Root DNS server is very important for Internet. There is only one root DNS server which is managed by ICANN.","","X","There are 13 DNS root servers（13 個邏輯名稱，每個由多處實體伺服器服務）。（ch9 p30）"],
+ [["106-24","110-31"],"Root DNS server is very important for Internet. There is only one root DNS server which is managed by ICANN.","","X","課本：ICANN 管理 root，Thirteen root DNS servers 保存系統概要資訊（13 個邏輯名稱，每個由多處實體伺服器服務）。（ch9 p30）"],
  [["110-20"],"A domain is any group of resources (routers, single networks, and hosts) under the control of an organization?","","O","PPT 原文。（ch9 p24）"]
 ]],
 ["VPN",[
@@ -1016,17 +1038,17 @@ const TF=[
  [["106-25"],"ADSL is in-expensive for there is no need to run a new line to the subscriber.","","O","ADSL 用既有電話線。"],
  [["106-31"],"X.25 and Frame relay are historical PSTN technologies.","","X","是 PSDN 技術，不是 PSTN。"],
  [["106-32","110-6"],"Compression, caching and encryption are common technologies for WAN optimization.","","X","Encryption 不是 WAN optimization；應為 compression、caching、acceleration、traffic shaping。（ch4 p27–31）"],
- [["110-27"],"Three carrier WAN components are ADSL, Carrier Ethernet and MPLS?","","X","組成是 CPE、access links、WAN core；WAN core 替代方案是 leased line、Carrier Ethernet、MPLS。ADSL 都不在內。","字面"],
+ [["110-27"],"Three carrier WAN components are ADSL, Carrier Ethernet and MPLS?","","X","課本 Figure 10-3：三個組成是 customer premises（CPE）、access links、network core；WAN core 替代方案才是 leased line、Carrier Ethernet、MPLS。ADSL 都不在內。","字面"],
  [["106-33"],"Transient present and end user freedom are disadvantages of P2P applications.","","X","Transient presence 是缺點，end user freedom 是優點。"],
  [["106-35"],"Skype is not a P2P application because its login server is a central controlled server.","","X","只有登入集中，搜尋與通話都是 P2P（混合架構）。"],
  [["110-4"],"super node 是唯一在 Twitter（可能誤記自 Skype）中的集中式節點？","","X","即使是 Skype，唯一集中式元件也是 login server；super node 是一般用戶電腦。","字面"],
- [["106-34"],"SIP is a signaling protocol that not only establishes VoIP connection but also handles charges and bookkeeping etc.","","X","SIP 負責會話建立、修改、終止；計費由另外的 accounting 系統處理。課本 signaling 廣義定義含計費，老師答案未確認。","字面"],
+ [["106-34"],"SIP is a signaling protocol that not only establishes VoIP connection but also handles charges and bookkeeping etc.","","O","課本 ch11 定義 signaling 包含「set up circuits、tear down circuits、handle billing information」，SIP 是 VoIP 的 signaling 協定，依課本應答 O。標準文件的嚴格說法是計費由另外的 accounting 系統處理。","課本"],
  [["110-28"],"E-mail 裡寄信是用 SMTP，收信是用 POP3 或 IMAP？","","O","SMTP 傳送；POP3 下載、IMAP 在伺服器上存取同步。"]
 ]]
 ];
 let tfFilter="all",tfShuffled=false,tfShowAll=false;
 const tfAns=LS.get("tf",{});
-const FLAG={"課堂":"依課堂口徑","字面":"依題目字面","條件":"有條件成立"};
+const FLAG={"課堂":"依課堂口徑","字面":"依題目字面","條件":"有條件成立","課本":"依課本"};
 function tfItems(){const out=[];TF.forEach(([g,arr])=>arr.forEach(x=>out.push({g,id:x[0].join("|"),yrs:x[0],q:x[1],alt:x[2],a:x[3],ex:x[4],fl:x[5]})));return out}
 const ALL=tfItems();
 function renderTF(){
