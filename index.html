@@ -197,7 +197,7 @@ svg text{font-family:inherit}
 
 <!-- ======== S ======== -->
 <div class="tier" id="tier-s">
-<div class="tier-h t-s"><h2>必考</h2><span>5 年以上</span></div>
+<div class="tier-h t-s"><h2>必考</h2><span>5 年以上・期中連考</span></div>
 
 <!-- ROUTER -->
 <article class="card" id="router" data-tier="s">
@@ -385,6 +385,99 @@ Router 三步驟 routing decision（ch8 p34–51）
 <textarea class="draft" data-key="draft-reflect" placeholder="印象最深 1：&#10;印象最深 2：&#10;收穫 1：&#10;收穫 2："></textarea>
 </div>
 </article>
+
+<!-- PROPAGATION -->
+<article class="card" id="prop" data-tier="s">
+<div class="card-h"><h3>Wireless propagation problems</h3><div class="strip"></div></div>
+<div class="card-b">
+<ul class="ask">
+<li><span class="y">100</span>信號透過無線傳輸會遇到的 propagation problems？<span class="p">20%</span></li>
+<li><span class="y">110</span>Wireless propagation problem<span class="p">20%</span></li>
+<li><span class="y mid">期中 97</span>有哪些 wireless propagation problem？為何展頻能解決？請詳述兩項技術。</li>
+<li><span class="y mid">期中 107</span>(a) 說明 wireless propagation problems (b) 何者為「Golden Zone」並且與前者有何關聯性？</li>
+<li><span class="y mid">期中 103・111・113・114</span>詳細說明 wireless propagation problems 的種類及特性。<span class="p">20–25%</span></li>
+</ul>
+<div class="ans">
+<ol>
+<li><b>Inverse square law attenuation</b>：訊號球面發散，強度與距離平方成反比，S₂ = S₁ × (r₁/r₂)²。例：10 m 處 20 mW → 20 m 處 20 × (10/20)² = <b>5 mW</b>。</li>
+<li><b>Absorptive attenuation</b>：被水氣、植物、人體吸收而衰減；戶外長距離影響大；頻率越高越嚴重。</li>
+<li><b>Shadow zones／dead spots</b>：無法穿透或繞過障礙物，後方形成死角；頻率越高越嚴重。</li>
+<li><b>Multipath interference</b>：直射波與反射波相位不同互相干擾（同相增強、反相抵消）；<span class="hl">WLAN 頻率下最嚴重</span>。</li>
+<li><b>EMI</b>：其他設備在相同頻率的能量，例如 2.4 GHz 的微波爐、無線電話。</li>
+</ol>
+<h4>對策：展頻（spread spectrum）</h4>
+<p>把訊號調變到比需要寬得多的頻寬，減少傳播問題（特別是 multipath）。</p>
+<ul>
+<li><b>FHSS</b> 跳頻：載波依偽隨機序列在多個頻率間快速切換。</li>
+<li><b>DSSS</b> 直接序列：每個位元展開成多個 chip，能量攤平；收送雙方 barker code 要相同。</li>
+<li><b>OFDM</b>：一個 channel 切成許多 subcarrier，同時由同一來源使用；部分受干擾仍可修正。</li>
+</ul>
+<h4>Golden Zone（期中 107）</h4>
+<p>大多數無線通訊（Wi-Fi、手機）用 <b>500 MHz～10 GHz</b>。頻率太高 → absorptive attenuation 與 shadow zone 太嚴重；頻率太低 → 總頻寬不夠、速度慢。Golden Zone 在傳播品質與頻寬之間取得平衡。</p>
+</div>
+<details class="more"><summary>延伸與陷阱</summary><div>
+<ul>
+<li>展頻在 WLAN 中<b>不是</b>用來做安全保護（ch6 p36），別寫「不易被竊聽」當優點。</li>
+<li>期中 111、113、114 連考，配分 20–25%；今年期中只考到 ch5 VLAN，這題整個移到期末範圍，加上期末 100、110 也考過，<b>當必考準備</b>。</li>
+<li>拿滿分的寫法：五項都寫名稱（中英）＋一句定義＋一張小圖；反平方衰減附算式（期中 111 學長用 10 m 強度 9 → 30 m 強度 9 × (10/30)² = 1，20/20）。</li>
+<li>是非題：5 GHz 頻寬較多但死角較嚴重 → O。</li>
+</ul>
+</div></details>
+</div>
+</article>
+
+<!-- 802.1X -->
+<article class="card" id="dot1x" data-tier="s">
+<div class="card-h"><h3>Ethernet 安全：802.1X 與 ARP poisoning</h3><div class="strip"></div></div>
+<div class="card-b">
+<ul class="ask">
+<li><span class="y mid">期中 113・114</span>請詳細說明 IEEE 802.1x 協定的使用背景與工作原理。<span class="p">15%</span></li>
+<li><span class="y mid">期中 103</span>說明 802.1w（RSTP）、802.1X。</li>
+</ul>
+<div class="ans">
+<h4>問題與解法（ch5 p46）</h4>
+<p>任何人走進大樓，把電腦插上 switch 或牆上 RJ-45 孔，通常就<b>不必經過防火牆</b>進入網路。解法：在 <b>switch port</b> 做存取控制。802.1X 由 <b>802.1 WG</b>（制定安全等通用標準）制定，不是 802.3 WG。</p>
+<h4>三個角色</h4>
+<div class="flow"><span>Supplicant（peer）</span><i>─ EAP ─</i><span>Authenticator（switch／AP）</span><i>─ RADIUS ─</i><span>Central authentication server</span></div>
+<ol>
+<li>Supplicant 接上的 port 是 <b>controlled port</b>，先處於 unauthorized 狀態，supplicant 必須先認證自己才能使用。</li>
+<li>Authenticator 不自己判斷，把訊息轉給<b>中央認證伺服器</b>。</li>
+<li>認證資料存在中央伺服器的 authentication database；比對通過後，port 變成 authorized。</li>
+</ol>
+<h4>中央認證伺服器的四個好處（ch5 p49）</h4>
+<table>
+<tr><th>好處</th><th>說明</th></tr>
+<tr><td>Consistency</td><td>規則集中一處，攻擊者找不到<b>設定錯誤的 switch</b></td></tr>
+<tr><td>Rapid changes</td><td>員工離職、新進、改密碼，改一次全網生效</td></tr>
+<tr><td>Switch cost</td><td>重活由伺服器做，switch 不必很貴</td></tr>
+<tr><td>Reduced management cost</td><td>只要維護<b>一個</b>認證資料庫</td></tr>
+</table>
+<h4>有線 vs 無線（ch7 p25–27）</h4>
+<p>802.1X 用 <b>EAP</b>（Extensible Authentication Protocol）傳認證訊息。802.1X 需要 client 與 authenticator 之間是機密的連線：有線 UTP 不成問題；無線任何人都收得到，所以 802.11i 的 802.1X mode 先在 client 與 AP 之間建 <b>SSL/TLS</b> 保護後續 EAP 交換，最常用的標準是 <b>PEAP</b>。無線時 authenticator 是 <b>AP</b>，AP 後面的 Ethernet switch 不是 authenticator（ch7 p22–24）。</p>
+</div>
+<div class="ans">
+<h4>ARP poisoning 中間人攻擊（ch5 p50–54）</h4>
+<p>前提：ARP request 用<b>廣播</b>、ARP reply 用 <b>unicast</b>；host 把 IP／EUI-48 對存進 <b>ARP cache</b>，之後照表把 frame 送出，不會再確認。</p>
+<ol>
+<li><b>ARP poisoning</b>：攻擊者（EUI-48 = FF-FF-FF-DD-DD-DD）送假的 ARP 訊息給受害者：「IP 1.2.3.4（default router）的 EUI-48 是 FF-FF-FF-DD-DD-DD」。</li>
+<li>受害者的 ARP cache 被毒化：1.2.3.4 → 攻擊者的 MAC。</li>
+<li>受害者送往 default router 的封包，frame 目的位址填成攻擊者的 MAC。</li>
+<li>Switch 依 MAC 轉送，封包<b>實際送到攻擊者</b>，而不是 router（AA-BB-CC-DD-EE）。攻擊者可讀取、竄改後再轉給 router，形成中間人。</li>
+</ol>
+<p>弱點在於 ARP <b>沒有認證</b>，host 會相信收到的 ARP 回覆；攻擊者必須在<b>同一個 LAN</b> 內才能做。</p>
+</div>
+<details class="more"><summary>延伸與陷阱</summary><div>
+<ul>
+<li>期中 113 學長只寫「在 Data Layer 做網路端口權限管理」拿 5/15，老師在旁邊寫「認證、access control」。答題順序：背景（插 port 就繞過防火牆）→ 三個角色（畫三格圖）→ EAP 經 authenticator 轉給中央認證伺服器 → port 從 unauthorized 變 authorized → 中央伺服器四個好處。</li>
+<li>期中 113、114 連考，今年期中範圍停在 802.1X 前面，<b>當必考準備</b>。期中 103 的 RSTP 屬期中範圍（ch5 p38–40）。</li>
+<li>是非題 110：802.1X 可防止任何人直接插 switch port 就進入組織網路 → O（前提是 port 有啟用 802.1X）。</li>
+<li>ARP poisoning 的防禦（課本外補充）：switch 的 Dynamic ARP Inspection、靜態 ARP 項目、加密通訊讓中間人讀不到內容。</li>
+<li>Wi-Fi Alliance 稱 802.1X mode 為 <b>enterprise mode</b>，不是 corporate mode。</li>
+<li>嚴格說 TLS 通道的另一端是後端認證伺服器，AP 只轉送；考試照 PPT 答「client 與 AP 之間」。</li>
+</ul>
+</div></details>
+</div>
+</article>
 </div>
 
 <!-- ======== A ======== -->
@@ -401,7 +494,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li><span class="y">111</span>是非題 35 題（題目未記錄）。</li>
 </ul>
 <div class="ans">
-<p>106 與 110 有 <b>13 題幾乎相同</b>，老師會重複用題庫。已排除期中範圍，全部在「是非題庫」分頁可直接作答。</p>
+<p>106 與 110 有 <b>13 題幾乎相同</b>，老師會重複用題庫。已排除期中範圍，並補進期中考古裡屬於 ch5 末–ch9 的題目，全部在「是非題庫」分頁可直接作答。</p>
 <p><a class="tbtn on" href="#tf" style="text-decoration:none;display:inline-block">開始作答 →</a></p>
 </div>
 <details class="more"><summary>最常被改一個字的陷阱</summary><div>
@@ -565,44 +658,6 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 </article>
 
-<!-- PROPAGATION -->
-<article class="card" id="prop" data-tier="a">
-<div class="card-h"><h3>Wireless propagation problems</h3><div class="strip"></div></div>
-<div class="card-b">
-<ul class="ask">
-<li><span class="y">100</span>信號透過無線傳輸會遇到的 propagation problems？<span class="p">20%</span></li>
-<li><span class="y">110</span>Wireless propagation problem<span class="p">20%</span></li>
-<li><span class="y mid">期中 97</span>有哪些 wireless propagation problem？為何展頻能解決？請詳述兩項技術。</li>
-<li><span class="y mid">期中 107</span>(a) 說明 wireless propagation problems (b) 何者為「Golden Zone」並且與前者有何關聯性？</li>
-<li><span class="y mid">期中 111・113・114</span>詳細說明 wireless propagation problems 的種類及特性。<span class="p">20–25%</span></li>
-</ul>
-<div class="ans">
-<ol>
-<li><b>Inverse square law attenuation</b>：訊號球面發散，強度與距離平方成反比，S₂ = S₁ × (r₁/r₂)²。例：10 m 處 20 mW → 20 m 處 20 × (10/20)² = <b>5 mW</b>。</li>
-<li><b>Absorptive attenuation</b>：被水氣、植物、人體吸收而衰減；戶外長距離影響大；頻率越高越嚴重。</li>
-<li><b>Shadow zones／dead spots</b>：無法穿透或繞過障礙物，後方形成死角；頻率越高越嚴重。</li>
-<li><b>Multipath interference</b>：直射波與反射波相位不同互相干擾（同相增強、反相抵消）；<span class="hl">WLAN 頻率下最嚴重</span>。</li>
-<li><b>EMI</b>：其他設備在相同頻率的能量，例如 2.4 GHz 的微波爐、無線電話。</li>
-</ol>
-<h4>對策：展頻（spread spectrum）</h4>
-<p>把訊號調變到比需要寬得多的頻寬，減少傳播問題（特別是 multipath）。</p>
-<ul>
-<li><b>FHSS</b> 跳頻：載波依偽隨機序列在多個頻率間快速切換。</li>
-<li><b>DSSS</b> 直接序列：每個位元展開成多個 chip，能量攤平；收送雙方 barker code 要相同。</li>
-<li><b>OFDM</b>：一個 channel 切成許多 subcarrier，同時由同一來源使用；部分受干擾仍可修正。</li>
-</ul>
-<h4>Golden Zone（期中 107）</h4>
-<p>大多數無線通訊（Wi-Fi、手機）用 <b>500 MHz～10 GHz</b>。頻率太高 → absorptive attenuation 與 shadow zone 太嚴重；頻率太低 → 總頻寬不夠、速度慢。Golden Zone 在傳播品質與頻寬之間取得平衡。</p>
-</div>
-<details class="more"><summary>延伸與陷阱</summary><div>
-<ul>
-<li>展頻在 WLAN 中<b>不是</b>用來做安全保護（ch6 p36），別寫「不易被竊聽」當優點。</li>
-<li>期中 111、113、114 連續考這題；期中考過的那年期末通常不會再考（110 期中沒考、期末考；111 期中考、期末沒考）。<b>今年期中只考到 ch5 VLAN，ch6 沒考</b>，期末出這題的機會很高。</li>
-<li>是非題：5 GHz 頻寬較多但死角較嚴重 → O。</li>
-</ul>
-</div></details>
-</div>
-</article>
 </div>
 
 <!-- ======== B ======== -->
@@ -832,59 +887,16 @@ Router 三步驟 routing decision（ch8 p34–51）
 
 <!-- ======== N ======== -->
 <div class="tier" id="tier-n">
-<div class="tier-h t-n"><h2>期末範圍・問答沒出過</h2><span>ch5 末–ch9</span></div>
+<div class="tier-h t-n"><h2>期末沒考過</h2><span>ch5 末–ch9</span></div>
 
-<!-- 802.1X -->
-<article class="card" id="dot1x" data-tier="n">
-<div class="card-h"><h3>Ethernet 安全：802.1X 與 ARP poisoning</h3><div class="strip"></div></div>
-<div class="card-b">
-<div class="ans">
-<h4>問題與解法（ch5 p46）</h4>
-<p>任何人走進大樓，把電腦插上 switch 或牆上 RJ-45 孔，通常就<b>不必經過防火牆</b>進入網路。解法：在 <b>switch port</b> 做存取控制。802.1X 由 <b>802.1 WG</b>（制定安全等通用標準）制定，不是 802.3 WG。</p>
-<h4>三個角色</h4>
-<div class="flow"><span>Supplicant（peer）</span><i>─ EAP ─</i><span>Authenticator（switch／AP）</span><i>─ RADIUS ─</i><span>Central authentication server</span></div>
-<ol>
-<li>Supplicant 接上的 port 是 <b>controlled port</b>，先處於 unauthorized 狀態，supplicant 必須先認證自己才能使用。</li>
-<li>Authenticator 不自己判斷，把訊息轉給<b>中央認證伺服器</b>。</li>
-<li>認證資料存在中央伺服器的 authentication database；比對通過後，port 變成 authorized。</li>
-</ol>
-<h4>中央認證伺服器的四個好處（ch5 p49）</h4>
-<table>
-<tr><th>好處</th><th>說明</th></tr>
-<tr><td>Consistency</td><td>規則集中一處，攻擊者找不到<b>設定錯誤的 switch</b></td></tr>
-<tr><td>Rapid changes</td><td>員工離職、新進、改密碼，改一次全網生效</td></tr>
-<tr><td>Switch cost</td><td>重活由伺服器做，switch 不必很貴</td></tr>
-<tr><td>Reduced management cost</td><td>只要維護<b>一個</b>認證資料庫</td></tr>
-</table>
-<h4>有線 vs 無線（ch7 p25–27）</h4>
-<p>802.1X 用 <b>EAP</b>（Extensible Authentication Protocol）傳認證訊息。802.1X 需要 client 與 authenticator 之間是機密的連線：有線 UTP 不成問題；無線任何人都收得到，所以 802.11i 的 802.1X mode 先在 client 與 AP 之間建 <b>SSL/TLS</b> 保護後續 EAP 交換，最常用的標準是 <b>PEAP</b>。無線時 authenticator 是 <b>AP</b>，AP 後面的 Ethernet switch 不是 authenticator（ch7 p22–24）。</p>
-</div>
-<div class="ans">
-<h4>ARP poisoning 中間人攻擊（ch5 p50–54）</h4>
-<p>前提：ARP request 用<b>廣播</b>、ARP reply 用 <b>unicast</b>；host 把 IP／EUI-48 對存進 <b>ARP cache</b>，之後照表把 frame 送出，不會再確認。</p>
-<ol>
-<li><b>ARP poisoning</b>：攻擊者（EUI-48 = FF-FF-FF-DD-DD-DD）送假的 ARP 訊息給受害者：「IP 1.2.3.4（default router）的 EUI-48 是 FF-FF-FF-DD-DD-DD」。</li>
-<li>受害者的 ARP cache 被毒化：1.2.3.4 → 攻擊者的 MAC。</li>
-<li>受害者送往 default router 的封包，frame 目的位址填成攻擊者的 MAC。</li>
-<li>Switch 依 MAC 轉送，封包<b>實際送到攻擊者</b>，而不是 router（AA-BB-CC-DD-EE）。攻擊者可讀取、竄改後再轉給 router，形成中間人。</li>
-</ol>
-<p>弱點在於 ARP <b>沒有認證</b>，host 會相信收到的 ARP 回覆；攻擊者必須在<b>同一個 LAN</b> 內才能做。</p>
-</div>
-<details class="more"><summary>延伸與陷阱</summary><div>
-<ul>
-<li>是非題 110：802.1X 可防止任何人直接插 switch port 就進入組織網路 → O（前提是 port 有啟用 802.1X）。</li>
-<li>ARP poisoning 的防禦（課本外補充）：switch 的 Dynamic ARP Inspection、靜態 ARP 項目、加密通訊讓中間人讀不到內容。</li>
-<li>Wi-Fi Alliance 稱 802.1X mode 為 <b>enterprise mode</b>，不是 corporate mode。</li>
-<li>嚴格說 TLS 通道的另一端是後端認證伺服器，AP 只轉送；考試照 PPT 答「client 與 AP 之間」。</li>
-</ul>
-</div></details>
-</div>
-</article>
 
 <!-- WLAN SECURITY -->
 <article class="card" id="wlansec" data-tier="n">
 <div class="card-h"><h3>無線網路安全：802.11i、PSK、Rogue AP／Evil twin</h3><div class="strip"></div></div>
 <div class="card-b">
+<ul class="ask">
+<li><span class="y mid">期中 97・99</span>名詞解釋：PSK mode vs 802.1X mode（in 802.11i）。</li>
+</ul>
 <div class="ans">
 <h4>TJX breach（ch7 p3–4）</h4>
 <p>攻擊者透過佛州一家 TJ Maxx 門市<b>弱保護的 AP</b>進入，再從門市打進總部，下載數百萬筆信用卡資料。若用 802.11i 就不可能。教訓：保護端點。</p>
@@ -939,7 +951,26 @@ Router 三步驟 routing decision（ch8 p34–51）
 <article class="card" id="radio" data-tier="n">
 <div class="card-h"><h3>無線電頻段、頻寬與 Shannon</h3><div class="strip"></div></div>
 <div class="card-b">
+<ul class="ask">
+<li><span class="y mid">期中 99</span>名詞解釋：Service Band 和 Golden Band。</li>
+<li><span class="y mid">期中 97・99・102</span>名詞解釋：Baseband vs Broadband（transmission／channel）。</li>
+</ul>
 <div class="ans">
+<h4>Spectrum → Service band → Channel（ch6 p21–23）</h4>
+<div class="flow"><span>Frequency spectrum：0 Hz 到無限大</span><i>→</i><span>Service band：分給單一服務</span><i>→</i><span>Channel：一個訊號用一個</span></div>
+<ul>
+<li><b>Service band</b>：spectrum 切成一塊塊，各自<b>專給一種服務</b>，如電視、FM 廣播、緊急服務、GPS、手機；2.4 GHz、5 GHz 是給 WLAN 的 unlicensed service band。</li>
+<li>每個 service band 再切成 <b>channels</b>；一個訊號在一個 channel 傳送，不同 channel 互不干擾。</li>
+<li><b>Golden zone</b>（ch6 p29）：500 MHz～10 GHz，大多數組織用的無線技術都在這裡。更高頻 → 傳播問題嚴重；更低頻 → 總頻寬不夠。</li>
+<li>關係：Golden zone 是一段頻率<b>範圍</b>，service band 是<b>分配給某服務</b>的頻段；Wi-Fi、手機的 service band 都落在 golden zone 內。</li>
+</ul>
+<h4>Baseband vs Broadband</h4>
+<table>
+<tr><th></th><th>Baseband</th><th>Broadband</th></tr>
+<tr><td>Transmission（ch5 p15–17）</td><td>訊號<b>直接注入</b>媒介：UTP 改電壓、光纖開關光；簡單便宜，LAN 主流</td><td>訊號<b>調變到 radio channel</b> 傳送；可用放大器傳更遠</td></tr>
+<tr><td>Channel（ch6 p28）</td><td>Narrowband：窄頻寬、低速，傳統 &lt; 200 kbps</td><td>寬頻寬、高速，傳統 &gt; 200 kbps；一般把任何快的系統都叫 broadband</td></tr>
+</table>
+<p class="src">Baseband transmission 在 ch5 p15–17，屬期中範圍；broadband channel 在 ch6。</p>
 <h4>天線（ch6 p9–10）</h4>
 <p><b>Omnidirectional</b>：向所有方向收發，不必對準，手機用這種，因為使用者會移動。<b>Dish（directional）</b>：把訊號聚焦到一個方向，傳得遠但必須對準。</p>
 <h4>Channel bandwidth 與 Shannon（ch6 p24–28）</h4>
@@ -960,8 +991,9 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>是非題 110：把頻寬加倍傳送速度就加倍 → O；dish antenna 可向所有方向收發 → X。</li>
-<li>Golden zone、propagation problems 見高頻的 Wireless propagation 卡。</li>
+<li>是非題 110、期中 114：把頻寬加倍傳送速度就加倍 → O；dish antenna 向所有方向發送 → X。</li>
+<li>是非題 110、期中 107・114：很快的系統即使不是無線也叫 broadband → O。</li>
+<li>Propagation problems 見必考的 Wireless propagation 卡。</li>
 </ul>
 </div></details>
 </div>
@@ -971,6 +1003,10 @@ Router 三步驟 routing decision（ch8 p34–51）
 <article class="card" id="wifiop" data-tier="n">
 <div class="card-h"><h3>802.11 運作與傳輸標準</h3><div class="strip"></div></div>
 <div class="card-b">
+<ul class="ask">
+<li><span class="y mid">期中 103</span>說明 wireless hidden terminal problem。</li>
+<li><span class="y mid">期中 100</span>名詞解釋：Rated speed vs Throughput。</li>
+</ul>
 <div class="ans">
 <h4>AP 的角色（ch6 p5–6、p41–47）</h4>
 <div class="flow"><span>Client 把 packet 包進 802.11 frame</span><i>→</i><span>AP 拆掉 802.11 frame</span><i>→</i><span>AP 包進 802.3 frame</span><i>→</i><span>經 switch 到 server</span></div>
@@ -987,6 +1023,15 @@ Router 三步驟 routing decision（ch8 p34–51）
 <tr><td>做法</td><td>先聽（carrier sense），有人在傳就等；對方停後各等<b>隨機時間</b>再送（collision avoidance）；收方立刻回 ACK，沒收到 ACK 就重送</td><td>先送 Request to Send，AP 回 Clear to Send，其他站就不傳</td></tr>
 <tr><td>用途</td><td>無線傳輸不可靠，所以做成<b>可靠協定</b>（有線很少這樣做）；缺點是大量等待、效率差</td><td>兩台 client <b>彼此聽不到</b>時，避免同時傳送</td></tr>
 </table>
+<h4>Hidden terminal problem（ch6 p50–58）</h4>
+<div class="flow"><span>Station A</span><i>→</i><span>AP</span><i>←</i><span>Station C</span></div>
+<ol>
+<li>A、C 都聽得到 AP，但距離太遠或被障礙物隔開，<b>彼此聽不到</b>。</li>
+<li>CSMA/CA 靠「先聽」：A 在傳時 C 聽不到，以為通道空閒也開始傳。</li>
+<li>兩個訊號在 <b>AP 端碰撞</b>，都要重送。</li>
+<li>解法 <b>RTS/CTS</b>：傳之前先送 Request to Send，AP 回 Clear to Send；CTS 由 AP 發出，<b>所有站都聽得到</b>，其他站就暫停。</li>
+</ol>
+<p class="src">PPT 沒有用 hidden terminal 這個詞，寫法是 RTS/CTS「good if two or more client stations cannot hear each other」（p58）。</p>
 <h4>傳輸標準（ch6 p60–73）</h4>
 <table>
 <tr><th>標準</th><th>Rated speed</th><th>頻段</th><th>Channel</th><th>MIMO／streams</th><th>MU-MIMO</th></tr>
@@ -1003,7 +1048,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 </ul>
 <h4>實際速度（ch6 p74–76）</h4>
 <ul>
-<li><b>Throughput</b> 遠低於 rated speed，有時少 50%；AP 的 throughput 是<b>所有裝置共用</b>的總量。</li>
+<li><b>Rated speed</b> 是標準規定的速度；<b>Throughput</b> 是實際送達的速度，遠低於 rated speed，有時少 50%（p73）。AP 的 throughput 是<b>所有裝置共用</b>的總量（aggregate），每人分到的是 individual throughput。</li>
 <li>離 AP 越遠訊號越弱，要改用較慢但可靠的編碼 → 個別速度下降。</li>
 <li><b>Backward compatibility</b>：802.11ac 裝置遇到 802.11n 裝置，會退回 802.11n、2.4 GHz，只有 802.11n 速度。</li>
 </ul>
@@ -1090,6 +1135,12 @@ Router 三步驟 routing decision（ch8 p34–51）
 <article class="card" id="ipv6" data-tier="n">
 <div class="card-h"><h3>IPv4／IPv6 header 與 TCP／UDP</h3><div class="strip"></div></div>
 <div class="card-b">
+<ul class="ask">
+<li><span class="y mid">期中 100</span>說明 Reliable Communication 的意義，並以 TCP 為例說明如何實現。</li>
+<li><span class="y mid">期中 98</span>為什麼不讓每一層都 reliable？</li>
+<li><span class="y mid">期中 97</span>名詞解釋：Connection-oriented vs connectionless protocol。</li>
+<li><span class="y mid">期中 104</span>名詞解釋：RFC vs IETF。</li>
+</ul>
 <div class="ans">
 <h4>三個核心協定（ch8 p9–12）</h4>
 <table>
@@ -1144,8 +1195,28 @@ Router 三步驟 routing decision（ch8 p34–51）
 <tr><td>關閉</td><td>正常：雙方各送 FIN、各回 ACK；突然：<b>RST</b> 立即關閉，對方不回 ACK</td><td>不需要</td></tr>
 </table>
 </div>
+<div class="ans">
+<h4>Reliable communication（期中 98、100）</h4>
+<p><b>Reliable</b>：錯誤會被偵測<b>並修正</b>（重送），資料完整、依序送達。</p>
+<ol>
+<li>TCP 是 connection-oriented：先 3-way handshake（SYN → SYN/ACK → ACK）開連線。</li>
+<li>每個 segment 帶 <b>sequence number</b>，接收端靠它重組、發現遺漏或重複。</li>
+<li>正確收到就回 <b>ACK</b>（acknowledgement number 指出確認哪一段）；傳送端等不到 ACK 就<b>重送</b>。</li>
+<li>結束時各送 FIN、各回 ACK。</li>
+</ol>
+<p><b>為什麼不每層都 reliable</b>：IP header checksum 發現錯誤只會<b>丟棄、不重送</b>，所以 internet 層仍不可靠（ch8 p69）。錯誤修正很貴，每一跳都做會讓 switch、router 變貴變慢；錯誤很少發生；只要兩端 host 的 TCP 做一次 end-to-end 修正，就能補回下層所有錯誤；VoIP 等即時應用寧可不重送，用 UDP。</p>
+<h4>名詞對照</h4>
+<table>
+<tr><th>名詞</th><th>重點</th></tr>
+<tr><td>Connection-oriented</td><td>先建連線，有序號、ACK，可靠但 heavyweight（TCP）</td></tr>
+<tr><td>Connectionless</td><td>不建連線、沒有序號，不可靠但 lightweight（UDP、IP）</td></tr>
+<tr><td>IETF</td><td>Internet Engineering Task Force，制定 TCP/IP 標準的組織（ch8 p4）</td></tr>
+<tr><td>RFC</td><td>Request for Comments，IETF 發佈的文件，其中一部分是 Internet 標準</td></tr>
+</table>
+</div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
+<li>是非題 期中 106・114：connectionless protocol 每個訊息都有序號 → X（序號是 connection-oriented 的 TCP）。</li>
 <li>是非題：IPv6 拿掉 TTL → X（Hop Limit）；TTL 由 host 設定、每台 router 減 1 → O；Protocol field 說明 data field 內容 → O。</li>
 <li>DSCP 6 bits + ECN 2 bits = 舊版投影片的 Diff-Serv 8 bits。</li>
 </ul>
@@ -1219,6 +1290,22 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li>(1) 內容＋示範 (2) 對應章節 (3) 心得</li>
 <li>心得：印象最深 ×2 ＋ 收穫 ×2，每點說「為什麼」</li>
 </ul></section>
+<section><h3><span class="pill s">必考</span>Propagation</h3><ul>
+<li>期末 100・110＋期中 103・111・113・114；五項各配小圖</li>
+<li>Inverse square（20 mW → 2 倍距離 → 5 mW）</li>
+<li>Absorptive、Shadow zone（頻率越高越糟）</li>
+<li>Multipath（WLAN 最嚴重）、EMI</li>
+<li>對策：展頻 FHSS、DSSS、OFDM（不是為了安全）</li>
+<li>Golden Zone 500 MHz–10 GHz：太高衰減死角、太低頻寬不足</li>
+</ul></section>
+<section><h3><span class="pill s">必考</span>802.1X・ARP poisoning</h3><ul>
+<li>期中 113・114 連考 15%：背景 → 三角色 → 流程 → 好處</li>
+<li>問題：插 switch port 就繞過防火牆 → port 存取控制；802.1 WG 制定</li>
+<li>Supplicant → Authenticator（switch／AP）→ 中央認證伺服器（RADIUS）</li>
+<li>四好處：Consistency、Rapid changes、Switch cost、Reduced management cost</li>
+<li>EAP；無線要先建 SSL/TLS（PEAP）保護</li>
+<li>ARP poisoning：假 ARP 讓「router IP → 攻擊者 MAC」，封包送到攻擊者，形成中間人</li>
+</ul></section>
 <section><h3><span class="pill a">高頻</span>WAN core</h3><ul>
 <li>Leased line：點對點、專屬、最貴、自管</li>
 <li>Carrier Ethernet：PSDN、E-Line／E-LAN、便宜快、可調速、業者管</li>
@@ -1237,13 +1324,6 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li>有線：ADSL、Cable modem、FTTH</li>
 <li>無線：Cellular（5G）、WiMAX、衛星／熱點</li>
 </ul></section>
-<section><h3><span class="pill a">高頻</span>Propagation</h3><ul>
-<li>Inverse square（20 mW → 2 倍距離 → 5 mW）</li>
-<li>Absorptive、Shadow zone（頻率越高越糟）</li>
-<li>Multipath（WLAN 最嚴重）、EMI</li>
-<li>對策：展頻 FHSS、DSSS、OFDM（不是為了安全）</li>
-<li>Golden Zone 500 MHz–10 GHz：太高衰減死角、太低頻寬不足</li>
-</ul></section>
 <section><h3><span class="pill b">中頻</span>P2P／Skype</h3><ul>
 <li>C/S：集中好管、安全；單點故障、擴充貴</li>
 <li>P2P：去中心、擴展、免伺服器；難管、不安全、transient presence</li>
@@ -1259,40 +1339,37 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li>子網路：2<sup>N</sup> − 2；20 位 network＋4 subnet → 14 subnets、254 hosts</li>
 <li>SNMP 用 UDP；Set 危險常關閉；v1 community string、v3 每對不同密碼</li>
 </ul></section>
-<section><h3><span class="pill n">未出過</span>802.1X・ARP poisoning</h3><ul>
-<li>問題：插 switch port 就繞過防火牆 → port 存取控制；802.1 WG 制定</li>
-<li>Supplicant → Authenticator（switch／AP）→ 中央認證伺服器（RADIUS）</li>
-<li>四好處：Consistency、Rapid changes、Switch cost、Reduced management cost</li>
-<li>EAP；無線要先建 SSL/TLS（PEAP）保護</li>
-<li>ARP poisoning：假 ARP 讓「router IP → 攻擊者 MAC」，封包送到攻擊者，形成中間人</li>
-</ul></section>
-<section><h3><span class="pill n">未出過</span>無線安全</h3><ul>
+<section><h3><span class="pill n">期末沒考過</span>無線安全</h3><ul>
 <li>TJX：一台弱保護 AP → 總部；war driver 合法、drive-by hacker 違法</li>
 <li>WEP 共用金鑰幾分鐘破；WPA 部分破解；802.11i（WPA2）AES</li>
 <li>PSK：單 AP、人為安全弱、passphrase ≥ 20 字、關 WPS；802.1X：多 AP、中央伺服器</li>
 <li>Rogue AP 私設；Evil twin 中間人 → client 到 server 的 VPN</li>
 <li>AP 規劃 10 m 圓、site survey、集中遠端管理</li>
 </ul></section>
-<section><h3><span class="pill n">未出過</span>無線電與 802.11</h3><ul>
+<section><h3><span class="pill n">期末沒考過</span>無線電與 802.11</h3><ul>
 <li>C = B log₂(1+S/N)：頻寬加倍速率加倍</li>
 <li>2.4 GHz 便宜、1/6/11；5 GHz 頻寬多、貴、距離短、死角多</li>
 <li>展頻法律規定、減 multipath、非安全用途</li>
+<li>Spectrum → service band（專給某服務）→ channel；golden zone 500 MHz–10 GHz</li>
+<li>Hidden terminal：A、C 互相聽不到 → AP 端碰撞 → RTS/CTS</li>
 <li>AP 拆 802.11 frame 包 802.3；packet 走全程、frame 不會</li>
 <li>CSMA/CA+ACK 必要、可靠但沒效率；RTS/CTS 選用、站台互相聽不到時</li>
 <li>n：2.4/5、40 MHz、4 streams；ac：5 GHz、80/160 MHz、8 streams、MU-MIMO</li>
 <li>Throughput 遠低於 rated、共用；向下相容；mesh 802.11s</li>
 </ul></section>
-<section><h3><span class="pill n">未出過</span>dB・藍牙・NFC</h3><ul>
+<section><h3><span class="pill n">期末沒考過</span>dB・藍牙・NFC</h3><ul>
 <li>dB = 10 log(P₂/P₁)；×2 = 3 dB、×10 = 10 dB；dBm 的 P₁ = 1 mW</li>
 <li>48 mW @5 m → 20 m = 3 mW</li>
 <li>Bluetooth：PAN、cable replacement、3 Mbps、10 m、profiles、LE 給 IoT</li>
 <li>NFC 4 cm、424 kbps；passive RFID 無電源不加密；ZigBee 250 kbps 省電</li>
 </ul></section>
-<section><h3><span class="pill n">未出過</span>IP・TCP・NAT</h3><ul>
+<section><h3><span class="pill n">期末沒考過</span>IP・TCP・NAT</h3><ul>
 <li>TTL 每跳減 1；Protocol 1 ICMP、6 TCP、17 UDP；checksum 錯就丟不重送</li>
 <li>IPv6：40 octets、無分段、無 checksum、Flow Label、Hop Limit、extension headers</li>
 <li>縮寫：去前導 0；只壓最長（平手取第一）一組為 ::</li>
 <li>TCP 分段、序號、ACK、SYN／SYN-ACK／ACK、RST；UDP 不分段無 ACK</li>
+<li>Reliable＝偵測並修正（重送）；IP checksum 錯就丟不重送；只在兩端 TCP 修一次</li>
+<li>IETF 制定 TCP/IP 標準，文件叫 RFC</li>
 <li>NAT：換 IP＋port、transparent、安全、每 IP 約 4,000 連線；IPsec／VoIP 有問題</li>
 <li>Routing protocol：OSPF、EIGRP（Cisco）interior；BGP exterior</li>
 </ul></section>
@@ -1312,7 +1389,7 @@ const TOPICS={
  wancore:{t:"WAN core／MPLS",hit:[98,104,106,107],rel:[110],h:1,mid:[102]},
  vpn:{t:"VPN／IPsec",hit:[100,104,106],rel:[99,110],h:1},
  lastmile:{t:"Last mile",hit:[95,99,107],rel:[106],h:1,mid:[102]},
- prop:{t:"Propagation problems",hit:[100,110],rel:[106],mid:[97,99,103,107,111,113,114]},
+ prop:{t:"Propagation problems",hit:[100,110],rel:[106],mid:[97,103,107,111,113,114]},
  p2p:{t:"P2P／Skype",hit:[104,111],rel:[106,110],h:1},
  dns:{t:"DNS",hit:[95,110],rel:[106],h:1},
  psdn:{t:"PSDN",hit:[99,100],rel:[106]},
@@ -1321,16 +1398,16 @@ const TOPICS={
  triple:{t:"Triple play",hit:[98],rel:[]},
  pstn:{t:"PSTN",hit:[95],rel:[],mid:[97,100]},
  wifidirect:{t:"Wi-Fi Direct",hit:[104],rel:[106]},
- dot1x:{t:"802.1X／ARP poisoning",hit:[],rel:[106,110]},
- wlansec:{t:"802.11i／Evil twin",hit:[],rel:[106,110]},
- radio:{t:"頻段與 Shannon",hit:[],rel:[110]},
- wifiop:{t:"802.11 運作與標準",hit:[],rel:[106,110]},
+ dot1x:{t:"802.1X／ARP poisoning",hit:[],rel:[106,110],mid:[103,113,114]},
+ wlansec:{t:"802.11i／Evil twin",hit:[],rel:[106,110],mid:[97,99]},
+ radio:{t:"頻段與 Shannon",hit:[],rel:[110],mid:[97,99,102]},
+ wifiop:{t:"802.11 運作與標準",hit:[],rel:[106,110],mid:[100,103]},
  db:{t:"Decibel",hit:[],rel:[]},
  bt:{t:"Bluetooth／NFC",hit:[],rel:[106,110]},
- ipv6:{t:"IPv4／IPv6／TCP",hit:[],rel:[106,110]},
+ ipv6:{t:"IPv4／IPv6／TCP",hit:[],rel:[106,110],mid:[97,98,100,104]},
  nat:{t:"NAT",hit:[],rel:[106,110]}
 };
-const TIERS=[["s","必考"],["a","高頻"],["b","中頻"],["c","低頻"],["n","未出過"]];
+const TIERS=[["s","必考"],["a","高頻"],["b","中頻"],["c","低頻"],["n","期末沒考過"]];
 const LS={get:(k,d)=>{try{const v=localStorage.getItem("ecn-final:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem("ecn-final:"+k,JSON.stringify(v))}catch(e){}}};
 
 /* strips + mastery checkboxes */
@@ -1393,13 +1470,13 @@ const TF=[
 ["無線實體層",[
  [["106-2","110-2"],"MIMO is a technique to increase Wi-Fi transmission speed without increase channel bandwidth.","110：MIMO 可以在不增加頻寬的狀態下提升訊號傳送效率？","O","同一 channel 用多根天線送多條 spatial stream。（ch6 p67–69）"],
  [["106-3"],"In Wi-Fi, speed is highest when a user is near an access point.","","O","離 AP 越遠訊號越弱，要改用較慢但可靠的編碼。（ch6 p75）"],
- [["110-16"],"把頻寬加倍，傳送速度就能跟著加倍？","","O","Shannon：C = B log₂(1 + S/N)，S/N 不變時頻寬加倍、理論最大速率加倍。","條件"],
- [["110-17"],"Popularly, fast systems are called \"broadband\" even if they are not radio systems?","","O","PPT 原文。（ch6 p28）"],
- [["110-19"],"Dish Antenna can transmit signals in all directions and receive incoming signals from all directions?","","X","那是 omnidirectional antenna。Dish 把訊號聚焦、傳得遠，必須對準。（ch6 p9）"],
+ [["110-16","期中114-33"],"把頻寬加倍，傳送速度就能跟著加倍？","期中 114：According to Shannon theorem, doubling the bandwidth doubles the maximum possible transmission speed.","O","Shannon：C = B log₂(1 + S/N)，S/N 不變時頻寬加倍、理論最大速率加倍。","條件"],
+ [["110-17","期中107-20","期中114-29"],"Popularly, fast systems are called \"broadband\" even if they are not radio systems?","期中 107・114：Transmission systems that are very fast are usually called broadband systems even when they do not use radio channels.","O","PPT 原文。（ch6 p28）"],
+ [["110-19","期中114-32"],"Dish Antenna can transmit signals in all directions and receive incoming signals from all directions?","期中 114：Dish antenna spread signals in all directions.","X","那是 omnidirectional antenna。Dish 把訊號聚焦、傳得遠，必須對準。（ch6 p9）"],
  [["110-21"],"5GHz 的 Wi-Fi 訊號有更高頻寬但更容易出現死角？","","O","5 GHz 總頻寬較多，但頻率高、shadow zone 比 2.4 GHz 嚴重。（ch6 p33）"],
  [["110-22"],"RTS/CTS 是必須要達成的標準以防止無線訊號傳輸的問題？","","X","CSMA/CA + ACK 是 mandatory；RTS/CTS 是 optional。（ch6 p50、p58）"]
 ]],
-["路由與 IP",[
+["路由、IP 與網管",[
  [["106-14","110-9"],"A border router's main job is to connect different networks while internal routers connect different subnets.","110：Interior router 負責子網路之間，Exterior 負責區域網路之間？","O","分割子網路後就有 border router 與 internal router。（ch8 p16–17）"],
  [["106-15"],"Companies are given network parts by their ISP or an Internet number authority and then the companies divide the remaining bits between a subnet part and a host part.","","O","PPT 原文。（ch9 p5）"],
  [["106-16"],"Using proxy is a technique to reduce the work that a router will do for each successive packet.","","X","應為 cache：記住先前的決策（可能過時出錯）。（ch8 p53–54）"],
@@ -1410,7 +1487,9 @@ const TF=[
  [["106-20","110-14"],"Both 10.1.1.1 and 192.168.1.1 are private IP addresses.","","O","私有：10.x、172.16–31.x、192.168.x。（ch9 p21）"],
  [["106-28"],"ICMP is a kind dynamic routing protocol by which routers constantly exchange routing table information with each other.","","X","ICMP 處理監督與錯誤訊息；交換路由資訊的是 OSPF、EIGRP、BGP。（ch9 p67、p73）"],
  [["106-29","110-8"],"'PING' is implemented by ICMP messages.","","O","ICMP echo request／reply。（ch9 p74）"],
- [["106-30"],"OSPF and BGP are examples of dynamic routing protocols and OSPF is used inside the border router.","","O","Border router 對內用 OSPF／EIGRP，對外用 BGP。（ch9 p70–72）"]
+ [["106-30"],"OSPF and BGP are examples of dynamic routing protocols and OSPF is used inside the border router.","","O","Border router 對內用 OSPF／EIGRP，對外用 BGP。（ch9 p70–72）"],
+ [["期中106-20","期中114-13"],"In a connectionless protocol, each message is given a sequence number to ensure no message is missing and allow the receiving process to deal with duplicated segment.","","X","序號與 ACK 是 connection-oriented 的 TCP；UDP、IP 是 connectionless，沒有序號。（ch8 p12、p95–97）"],
+ [["期中114-34"],"In SNMP, agents are installed in the managed devices.","","O","Manager 在網管主機，agent 裝在每台 managed device 上，代表設備和 manager 溝通。（ch9 p40–42）"]
 ]],
 ["NAT 與 DNS",[
  [["106-21"],"NAT is non-transparent to internal and external hosts.","","X","NAT is transparent：內外主機都不知道 NAT 在進行。（ch9 p19）"],
@@ -1490,7 +1569,7 @@ const PAPERS=[
  ["95 上","",[["PSTN 四個 element（畫圖）","","pstn"],["達成 WAN 的技術","","lastmile"],["Switch vs router、router 工作原理","","router"],["Plan-protect-respond cycle（ch4，期中範圍）","",""],["三種網路管理工具","","nettools"],["（看圖）subnet mask、default gateway、DNS server 的目的","","subnet"],["一組同學報告","","report"]]]
 ];
 const tierOf=id=>{const c=document.getElementById(id);return c?c.dataset.tier:""};
-const tierName={s:"必考",a:"高頻",b:"中頻",c:"低頻",n:"未出過"};
+const tierName={s:"必考",a:"高頻",b:"中頻",c:"低頻",n:"期末沒考過"};
 document.getElementById("yearList").innerHTML=PAPERS.map(([y,n,qs])=>`<div class="yr"><h3>${y}${n?`<span>${n}</span>`:""}</h3><ol>${qs.map(([q,p,t])=>`<li>${q}${p?`<span class="pct">${p}</span>`:""}${t?`<a href="#${t}" data-goto="${t}"><span class="pill ${tierOf(t)}">${tierName[tierOf(t)]}</span></a>`:""}</li>`).join("")}</ol></div>`).join("");
 
 /* ===== tabs / routing ===== */
