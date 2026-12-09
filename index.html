@@ -152,11 +152,11 @@ code,.m{font-family:var(--mono);font-size:.92em}
 <ul>
 <li><b>不能寫自己的組</b>，否則不計分。</li>
 <li>題目要幾組寫幾組（近年多為<b>兩組</b>）；有說「含示範」就要描述示範過程。</li>
-<li>(2) 要點名章節：RSTP 實驗 → ch5 p38–40（single point of failure、backup link）；evil twin 實驗 → ch7 p29–35；CDN → ch1 p8–9、ch9 p36–38；SDN → ch4 p67、ch5 p41；Edge computing、Red Balloon Challenge → ch1 p49；Cross Layer Design → ch2 p40。</li>
+<li>(2) 要點名章節：RSTP（快速擴展樹協定）實驗 → ch5 p38–40（single point of failure、backup link）；evil twin（邪惡雙胞胎）實驗 → ch7 p29–35；CDN（內容傳遞網路） → ch1 p8–9、ch9 p36–38；SDN（軟體定義網路） → ch4 p67、ch5 p41；Edge computing（邊緣運算）、Red Balloon Challenge（紅氣球挑戰） → ch1 p49；Cross Layer Design（跨層設計） → ch2 p40。</li>
 </ul>
 </div>
 <details class="more"><summary>範例作答（一組）</summary><div>
-<p>RSTP 的實作讓我印象最深，和課本 switch 備援那一章（ch5 p38–40）有關。他們用兩台 switch、兩台筆電和一台主機，先故意造成迴圈引發網路風暴，再用 Wireshark 捕捉封包，讓我們看到 loop 的影響；接著啟用 RSTP，平時關閉備援線路，主線斷掉時自動啟用。報告中提到 Windows 防火牆會擋部分設定，我以前做實驗也遇過。回家查資料發現現在很多 switch 硬體本身就提供 RSTP，否則公司不小心產生 loop 時只能一條一條拔線檢查。</p>
+<p>RSTP 的實作讓我印象最深，和課本 switch（交換器）備援那一章（ch5 p38–40）有關。他們用兩台 switch、兩台筆電和一台主機，先故意造成迴圈引發網路風暴，再用 Wireshark 捕捉封包，讓我們看到 loop（迴圈）的影響；接著啟用 RSTP，平時關閉備援線路，主線斷掉時自動啟用。報告中提到 Windows 防火牆會擋部分設定，我以前做實驗也遇過。回家查資料發現現在很多 switch 硬體本身就提供 RSTP，否則公司不小心產生 loop 時只能一條一條拔線檢查。</p>
 </div></details>
 <p class="src" style="margin:10px 0 4px">我的兩組（自動存在這台電腦）</p>
 <textarea class="draft" data-key="draft-report" placeholder="我報告的題目：&#10;第一組：&#10;(1)&#10;(2)&#10;(3)&#10;第二組："></textarea>
@@ -178,16 +178,16 @@ code,.m{font-family:var(--mono);font-size:.92em}
 <table>
 <tr><th>印象最深（挑兩個）</th><th>收穫／進步（挑兩個）</th></tr>
 <tr><td>
-TJX breach（ch7 p3–4）：一台弱保護的 AP<br>
-802.1X：插上 switch port 就繞過防火牆（ch5 p46–49）<br>
-Evil twin 中間人攻擊與 VPN 防禦（ch7 p29–35）<br>
-Router 三步驟 routing decision（ch8 p34–51）
+TJX breach（TJX 資料外洩事件）（ch7 p3–4）：一台弱保護的 AP（無線基地台）<br>
+802.1X：插上 switch port（交換器埠）就繞過防火牆（ch5 p46–49）<br>
+Evil twin（邪惡雙胞胎）中間人攻擊與 VPN（虛擬私人網路）防禦（ch7 p29–35）<br>
+Router（路由器）三步驟 routing decision（路由決策）（ch8 p34–51）
 </td><td>
-會用 mask 判斷 routing table 哪列符合（ch8）<br>
+會用 mask（遮罩）判斷 routing table（路由表）哪列符合（ch8）<br>
 會算子網路與主機數 2<sup>N</sup> − 2（ch9 p6–12）<br>
-理解 Shannon 公式與頻寬（ch6 p25–27）<br>
-會算 dB、dBm 與 inverse square（ch6 p13–14、ch7 p45–49）<br>
-會用 ping、traceroute 診斷（ch9 p74–78）
+理解 Shannon（夏農）公式與頻寬（ch6 p25–27）<br>
+會算 dB、dBm（毫瓦分貝）與 inverse square（反平方）（ch6 p13–14、ch7 p45–49）<br>
+會用 ping（連通測試）、traceroute（路由追蹤）診斷（ch9 p74–78）
 </td></tr>
 </table>
 </div>
@@ -196,9 +196,9 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 </article>
 </section>
-<section class="chap" id="c5"><h2>ch5　Ethernet 安全</h2>
+<section class="chap" id="c5"><h2>ch5　Ethernet（乙太網路）安全</h2>
 <article class="card" id="dot1x">
-<header class="ch"><h3>Ethernet 安全：802.1X 與 ARP poisoning</h3></header>
+<header class="ch"><h3>Ethernet（乙太網路）安全：802.1X 與 ARP poisoning（ARP 毒化）</h3></header>
 <div class="card-b">
 <ul class="ask">
 <li><span class="y mid">期中 113・114</span>請詳細說明 IEEE 802.1x 協定的使用背景與工作原理。<span class="p">15%</span></li>
@@ -206,44 +206,44 @@ Router 三步驟 routing decision（ch8 p34–51）
 </ul>
 <div class="ans">
 <h4>問題與解法（ch5 p46）</h4>
-<p>任何人走進大樓，把電腦插上 switch 或牆上 RJ-45 孔，通常就<b>不必經過防火牆</b>進入網路。解法：在 <b>switch port</b> 做存取控制。802.1X 由 <b>802.1 WG</b>（制定安全等通用標準）制定，不是 802.3 WG。</p>
+<p>任何人走進大樓，把電腦插上 switch（交換器）或牆上 RJ-45 孔，通常就<b>不必經過防火牆</b>進入網路。解法：在 <b>switch port</b>（交換器埠）做存取控制。802.1X 由 <b>802.1 WG</b>（工作小組，制定安全等通用標準）制定，不是 802.3 WG。</p>
 <h4>三個角色</h4>
-<div class="flow"><span>Supplicant（peer）</span><i>─ EAP ─</i><span>Authenticator（switch／AP）</span><i>─ RADIUS ─</i><span>Central authentication server</span></div>
+<div class="flow"><span>Supplicant（請求者，peer）</span><i>─ EAP（可延伸驗證協定） ─</i><span>Authenticator（認證者，switch／AP）</span><i>─ RADIUS（遠端認證撥入使用者服務） ─</i><span>Central authentication server（中央認證伺服器）</span></div>
 <ol>
-<li>Supplicant 接上的 port 是 <b>controlled port</b>，先處於 unauthorized 狀態，supplicant 必須先認證自己才能使用。</li>
+<li>Supplicant 接上的 port（埠）是 <b>controlled port</b>（受控埠），先處於 unauthorized（未授權）狀態，supplicant 必須先認證自己才能使用。</li>
 <li>Authenticator 不自己判斷，把訊息轉給<b>中央認證伺服器</b>。</li>
-<li>認證資料存在中央伺服器的 authentication database；比對通過後，port 變成 authorized。</li>
+<li>認證資料存在中央伺服器的 authentication database（認證資料庫）；比對通過後，port 變成 authorized（已授權）。</li>
 </ol>
 <h4>中央認證伺服器的四個好處（ch5 p49）</h4>
 <table>
 <tr><th>好處</th><th>說明</th></tr>
-<tr><td>Consistency</td><td>規則集中一處，攻擊者找不到<b>設定錯誤的 switch</b></td></tr>
-<tr><td>Rapid changes</td><td>員工離職、新進、改密碼，改一次全網生效</td></tr>
-<tr><td>Switch cost</td><td>重活由伺服器做，switch 不必很貴</td></tr>
-<tr><td>Reduced management cost</td><td>只要維護<b>一個</b>認證資料庫</td></tr>
+<tr><td>Consistency（一致性）</td><td>規則集中一處，攻擊者找不到<b>設定錯誤的 switch</b></td></tr>
+<tr><td>Rapid changes（快速變更）</td><td>員工離職、新進、改密碼，改一次全網生效</td></tr>
+<tr><td>Switch cost（交換器成本）</td><td>重活由伺服器做，switch 不必很貴</td></tr>
+<tr><td>Reduced management cost（降低管理成本）</td><td>只要維護<b>一個</b>認證資料庫</td></tr>
 </table>
 <h4>有線 vs 無線（ch7 p25–27）</h4>
-<p>802.1X 用 <b>EAP</b>（Extensible Authentication Protocol）傳認證訊息。802.1X 需要 client 與 authenticator 之間是機密的連線：有線 UTP 不成問題；無線任何人都收得到，所以 802.11i 的 802.1X mode 先在 client 與 AP 之間建 <b>SSL/TLS</b> 保護後續 EAP 交換，最常用的標準是 <b>PEAP</b>。無線時 authenticator 是 <b>AP</b>，AP 後面的 Ethernet switch 不是 authenticator（ch7 p22–24）。</p>
+<p>802.1X 用 <b>EAP</b>（Extensible Authentication Protocol）傳認證訊息。802.1X 需要 client（用戶端）與 authenticator 之間是機密的連線：有線 UTP（無遮蔽雙絞線）不成問題；無線任何人都收得到，所以 802.11i 的 802.1X mode 先在 client 與 AP（無線基地台）之間建 <b>SSL/TLS</b>（安全通訊端層／傳輸層安全）保護後續 EAP 交換，最常用的標準是 <b>PEAP</b>（受保護的 EAP）。無線時 authenticator 是 <b>AP</b>，AP 後面的 Ethernet switch（乙太網路交換器）不是 authenticator（ch7 p22–24）。</p>
 </div>
 <div class="ans">
 <h4>ARP poisoning 中間人攻擊（ch5 p50–54）</h4>
-<p>前提：ARP request 用<b>廣播</b>、ARP reply 用 <b>unicast</b>；host 把 IP／EUI-48 對存進 <b>ARP cache</b>，之後照表把 frame 送出，不會再確認。</p>
+<p>前提：ARP（位址解析協定） request 用<b>廣播</b>、ARP reply 用 <b>unicast</b>（單播）；host（主機）把 IP（網際網路協定）／EUI-48（48 位元硬體位址）對存進 <b>ARP cache</b>（ARP 快取），之後照表把 frame（訊框）送出，不會再確認。</p>
 <ol>
 <li><b>ARP poisoning</b>：攻擊者（EUI-48 = FF-FF-FF-DD-DD-DD）送假的 ARP 訊息給受害者：「IP 1.2.3.4（default router）的 EUI-48 是 FF-FF-FF-DD-DD-DD」。</li>
-<li>受害者的 ARP cache 被毒化：1.2.3.4 → 攻擊者的 MAC。</li>
+<li>受害者的 ARP cache 被毒化：1.2.3.4 → 攻擊者的 MAC（媒體存取控制位址）。</li>
 <li>受害者送往 default router 的封包，frame 目的位址填成攻擊者的 MAC。</li>
-<li>Switch 依 MAC 轉送，封包<b>實際送到攻擊者</b>，而不是 router（AA-BB-CC-DD-EE）。攻擊者可讀取、竄改後再轉給 router，形成中間人。</li>
+<li>Switch 依 MAC 轉送，封包<b>實際送到攻擊者</b>，而不是 router（路由器）（AA-BB-CC-DD-EE）。攻擊者可讀取、竄改後再轉給 router，形成中間人。</li>
 </ol>
-<p>弱點在於 ARP <b>沒有認證</b>，host 會相信收到的 ARP 回覆；攻擊者必須在<b>同一個 LAN</b> 內才能做。</p>
+<p>弱點在於 ARP <b>沒有認證</b>，host 會相信收到的 ARP 回覆；攻擊者必須在<b>同一個 LAN</b>（區域網路）內才能做。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>期中 113 學長只寫「在 Data Layer 做網路端口權限管理」拿 5/15，老師在旁邊寫「認證、access control」。答題順序：背景（插 port 就繞過防火牆）→ 三個角色（畫三格圖）→ EAP 經 authenticator 轉給中央認證伺服器 → port 從 unauthorized 變 authorized → 中央伺服器四個好處。</li>
+<li>期中 113 學長只寫「在 Data Layer（資料鏈結層）做網路端口權限管理」拿 5/15，老師在旁邊寫「認證、access control（存取控制）」。答題順序：背景（插 port 就繞過防火牆）→ 三個角色（畫三格圖）→ EAP 經 authenticator 轉給中央認證伺服器 → port 從 unauthorized 變 authorized → 中央伺服器四個好處。</li>
 <li>期中 113、114 連考，今年期中範圍停在 802.1X 前面，<b>當必考準備</b>。期中 103 的 RSTP 屬期中範圍（ch5 p38–40）。</li>
 <li>是非題 110：802.1X 可防止任何人直接插 switch port 就進入組織網路 → O（前提是 port 有啟用 802.1X）。</li>
-<li>ARP poisoning 的防禦（課本外補充）：switch 的 Dynamic ARP Inspection、靜態 ARP 項目、加密通訊讓中間人讀不到內容。</li>
-<li>Wi-Fi Alliance 稱 802.1X mode 為 <b>enterprise mode</b>，不是 corporate mode。</li>
-<li>嚴格說 TLS 通道的另一端是後端認證伺服器，AP 只轉送；考試照 PPT 答「client 與 AP 之間」。</li>
+<li>ARP poisoning 的防禦（課本外補充）：switch 的 Dynamic ARP Inspection（動態 ARP 檢查）、靜態 ARP 項目、加密通訊讓中間人讀不到內容。</li>
+<li>Wi-Fi Alliance（Wi-Fi 聯盟）稱 802.1X mode 為 <b>enterprise mode</b>（企業模式），不是 corporate mode（公司模式）。</li>
+<li>嚴格說 TLS（傳輸層安全）通道的另一端是後端認證伺服器，AP 只轉送；考試照 PPT 答「client 與 AP 之間」。</li>
 </ul>
 </div></details>
 </div>
@@ -251,37 +251,37 @@ Router 三步驟 routing decision（ch8 p34–51）
 </section>
 <section class="chap" id="c6"><h2>ch6　無線網路 I</h2>
 <article class="card" id="prop">
-<header class="ch"><h3>Wireless propagation problems</h3></header>
+<header class="ch"><h3>Wireless propagation problems（無線傳播問題）</h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y">100</span>信號透過無線傳輸會遇到的 propagation problems？<span class="p">20%</span></li>
-<li><span class="y">110</span>Wireless propagation problem<span class="p">20%</span></li>
+<li><span class="y">100</span>信號透過無線傳輸會遇到的 propagation problems（傳播問題）？<span class="p">20%</span></li>
+<li><span class="y">110</span>Wireless propagation problem（無線傳播問題）<span class="p">20%</span></li>
 <li><span class="y mid">期中 97</span>有哪些 wireless propagation problem？為何展頻能解決？請詳述兩項技術。</li>
-<li><span class="y mid">期中 107</span>(a) 說明 wireless propagation problems (b) 何者為「Golden Zone」並且與前者有何關聯性？</li>
+<li><span class="y mid">期中 107</span>(a) 說明 wireless propagation problems (b) 何者為「Golden Zone（黃金頻段）」並且與前者有何關聯性？</li>
 <li><span class="y mid">期中 103・111・113・114</span>詳細說明 wireless propagation problems 的種類及特性。<span class="p">20–25%</span></li>
 </ul>
 <div class="ans">
 <ol>
-<li><b>Inverse square law attenuation</b>：訊號球面發散，強度與距離平方成反比，S₂ = S₁ × (r₁/r₂)²。例：10 m 處 20 mW → 20 m 處 20 × (10/20)² = <b>5 mW</b>。</li>
-<li><b>Absorptive attenuation</b>：被水氣、植物、人體吸收而衰減；戶外長距離影響大；頻率越高越嚴重。</li>
-<li><b>Shadow zones／dead spots</b>：無法穿透或繞過障礙物，後方形成死角；頻率越高越嚴重。</li>
-<li><b>Multipath interference</b>：直射波與反射波相位不同互相干擾（同相增強、反相抵消）；<span class="hl">WLAN 頻率下最嚴重</span>。</li>
-<li><b>EMI</b>：其他設備在相同頻率的能量，例如 2.4 GHz 的微波爐、無線電話。</li>
+<li><b>Inverse square law attenuation</b>（反平方衰減）：訊號球面發散，強度與距離平方成反比，S₂ = S₁ × (r₁/r₂)²。例：10 m 處 20 mW → 20 m 處 20 × (10/20)² = <b>5 mW</b>。</li>
+<li><b>Absorptive attenuation</b>（吸收衰減）：被水氣、植物、人體吸收而衰減；戶外長距離影響大；頻率越高越嚴重。</li>
+<li><b>Shadow zones（陰影區）／dead spots</b>（死角）：無法穿透或繞過障礙物，後方形成死角；頻率越高越嚴重。</li>
+<li><b>Multipath interference</b>（多路徑干擾）：直射波與反射波相位不同互相干擾（同相增強、反相抵消）；<span class="hl">WLAN（無線區域網路）頻率下最嚴重</span>。</li>
+<li><b>EMI</b>（電磁干擾）：其他設備在相同頻率的能量，例如 2.4 GHz 的微波爐、無線電話。</li>
 </ol>
 <h4>對策：展頻（spread spectrum）</h4>
 <p>把訊號調變到比需要寬得多的頻寬，減少傳播問題（特別是 multipath）。</p>
 <ul>
 <li><b>FHSS</b> 跳頻：載波依偽隨機序列在多個頻率間快速切換。</li>
-<li><b>DSSS</b> 直接序列：每個位元展開成多個 chip，能量攤平；收送雙方 barker code 要相同。</li>
-<li><b>OFDM</b>：一個 channel 切成許多 subcarrier，同時由同一來源使用；部分受干擾仍可修正。</li>
+<li><b>DSSS</b> 直接序列：每個位元展開成多個 chip（碼片），能量攤平；收送雙方 barker code（巴克碼）要相同。</li>
+<li><b>OFDM</b>（正交分頻多工）：一個 channel（頻道）切成許多 subcarrier（子載波），同時由同一來源使用；部分受干擾仍可修正。</li>
 </ul>
 <h4>Golden Zone（期中 107）</h4>
-<p>大多數無線通訊（Wi-Fi、手機）用 <b>500 MHz～10 GHz</b>。頻率太高 → absorptive attenuation 與 shadow zone 太嚴重；頻率太低 → 總頻寬不夠、速度慢。Golden Zone 在傳播品質與頻寬之間取得平衡。</p>
+<p>大多數無線通訊（Wi-Fi、手機）用 <b>500 MHz～10 GHz</b>。頻率太高 → absorptive attenuation 與 shadow zone（陰影區）太嚴重；頻率太低 → 總頻寬不夠、速度慢。Golden Zone 在傳播品質與頻寬之間取得平衡。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
 <li>展頻在 WLAN 中<b>不是</b>用來做安全保護（ch6 p36），別寫「不易被竊聽」當優點。</li>
-<li>期中 111、113、114 連考，配分 20–25%；今年期中只考到 ch5 VLAN，這題整個移到期末範圍，加上期末 100、110 也考過，<b>當必考準備</b>。</li>
+<li>期中 111、113、114 連考，配分 20–25%；今年期中只考到 ch5 VLAN（虛擬區域網路），這題整個移到期末範圍，加上期末 100、110 也考過，<b>當必考準備</b>。</li>
 <li>拿滿分的寫法：五項都寫名稱（中英）＋一句定義＋一張小圖；反平方衰減附算式（期中 111 學長用 10 m 強度 9 → 30 m 強度 9 × (10/30)² = 1，20/20）。</li>
 <li>是非題：5 GHz 頻寬較多但死角較嚴重 → O。</li>
 </ul>
@@ -289,31 +289,31 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 </article>
 <article class="card" id="radio">
-<header class="ch"><h3>無線電頻段、頻寬與 Shannon</h3></header>
+<header class="ch"><h3>無線電頻段、頻寬與 Shannon（夏農）</h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y mid">期中 99</span>名詞解釋：Service Band 和 Golden Band。</li>
-<li><span class="y mid">期中 97・99・102</span>名詞解釋：Baseband vs Broadband（transmission／channel）。</li>
+<li><span class="y mid">期中 99</span>名詞解釋：Service Band（服務頻段）和 Golden Band（黃金頻段）。</li>
+<li><span class="y mid">期中 97・99・102</span>名詞解釋：Baseband（基頻） vs Broadband（寬頻，transmission／channel）。</li>
 </ul>
 <div class="ans">
-<h4>Spectrum → Service band → Channel（ch6 p21–23）</h4>
-<div class="flow"><span>Frequency spectrum：0 Hz 到無限大</span><i>→</i><span>Service band：分給單一服務</span><i>→</i><span>Channel：一個訊號用一個</span></div>
+<h4>Spectrum（頻譜） → Service band → Channel（頻道）（ch6 p21–23）</h4>
+<div class="flow"><span>Frequency spectrum（頻譜）：0 Hz 到無限大</span><i>→</i><span>Service band：分給單一服務</span><i>→</i><span>Channel：一個訊號用一個</span></div>
 <ul>
-<li><b>Service band</b>：spectrum 切成一塊塊，各自<b>專給一種服務</b>，如電視、FM 廣播、緊急服務、GPS、手機；2.4 GHz、5 GHz 是給 WLAN 的 unlicensed service band。</li>
+<li><b>Service band</b>：spectrum 切成一塊塊，各自<b>專給一種服務</b>，如電視、FM 廣播、緊急服務、GPS（全球定位系統）、手機；2.4 GHz、5 GHz 是給 WLAN（無線區域網路）的 unlicensed（免執照） service band。</li>
 <li>每個 service band 再切成 <b>channels</b>；一個訊號在一個 channel 傳送，不同 channel 互不干擾。</li>
-<li><b>Golden zone</b>（ch6 p29）：500 MHz～10 GHz，大多數組織用的無線技術都在這裡。更高頻 → 傳播問題嚴重；更低頻 → 總頻寬不夠。</li>
+<li><b>Golden zone</b>（黃金頻段）（ch6 p29）：500 MHz～10 GHz，大多數組織用的無線技術都在這裡。更高頻 → 傳播問題嚴重；更低頻 → 總頻寬不夠。</li>
 <li>關係：Golden zone 是一段頻率<b>範圍</b>，service band 是<b>分配給某服務</b>的頻段；Wi-Fi、手機的 service band 都落在 golden zone 內。</li>
 </ul>
 <h4>Baseband vs Broadband</h4>
 <table>
 <tr><th></th><th>Baseband</th><th>Broadband</th></tr>
-<tr><td>Transmission（ch5 p15–17）</td><td>訊號<b>直接注入</b>媒介：UTP 改電壓、光纖開關光；簡單便宜，LAN 主流</td><td>訊號<b>調變到 radio channel</b> 傳送；可用放大器傳更遠</td></tr>
-<tr><td>Channel（ch6 p28）</td><td>Narrowband：窄頻寬、低速，傳統 &lt; 200 kbps</td><td>寬頻寬、高速，傳統 &gt; 200 kbps；一般把任何快的系統都叫 broadband</td></tr>
+<tr><td>Transmission（傳輸）（ch5 p15–17）</td><td>訊號<b>直接注入</b>媒介：UTP（無遮蔽雙絞線）改電壓、光纖開關光；簡單便宜，LAN（區域網路）主流</td><td>訊號<b>調變到 radio channel</b>（無線電頻道）傳送；可用放大器傳更遠</td></tr>
+<tr><td>Channel（ch6 p28）</td><td>Narrowband（窄頻）：窄頻寬、低速，傳統 &lt; 200 kbps</td><td>寬頻寬、高速，傳統 &gt; 200 kbps；一般把任何快的系統都叫 broadband</td></tr>
 </table>
-<p class="src">Baseband transmission 在 ch5 p15–17，屬期中範圍；broadband channel 在 ch6。</p>
+<p class="src">Baseband transmission（基頻傳輸）在 ch5 p15–17，屬期中範圍；broadband channel 在 ch6。</p>
 <h4>天線（ch6 p9–10）</h4>
-<p><b>Omnidirectional</b>：向所有方向收發，不必對準，手機用這種，因為使用者會移動。<b>Dish（directional）</b>：把訊號聚焦到一個方向，傳得遠但必須對準。</p>
-<h4>Channel bandwidth 與 Shannon（ch6 p24–28）</h4>
+<p><b>Omnidirectional</b>（全向性天線）：向所有方向收發，不必對準，手機用這種，因為使用者會移動。<b>Dish（碟型天線，directional）</b>：把訊號聚焦到一個方向，傳得遠但必須對準。</p>
+<h4>Channel bandwidth（頻道頻寬）與 Shannon（ch6 p24–28）</h4>
 <ul>
 <li>Channel bandwidth = 最高頻率 − 最低頻率；88.0–88.2 MHz → 0.2 MHz（200 kHz）。</li>
 <li><b>C = B log₂(1 + S/N)</b>：C 是最大可能速率（bps），B 是頻寬（Hz），S/N 是訊雜比。</li>
@@ -323,7 +323,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 <h4>2.4 GHz vs 5 GHz（ch6 p30–34）</h4>
 <table>
 <tr><th></th><th>2.4 GHz</th><th>5 GHz</th></tr>
-<tr><td>主要優點</td><td>各國頻率相同（2.400–2.485 GHz）→ <b>radio 便宜</b>；傳播特性好</td><td><b>總頻寬多</b>，相鄰 AP 可用不重疊 channel</td></tr>
+<tr><td>主要優點</td><td>各國頻率相同（2.400–2.485 GHz）→ <b>radio（無線電）便宜</b>；傳播特性好</td><td><b>總頻寬多</b>，相鄰 AP（無線基地台）可用不重疊 channel</td></tr>
 <tr><td>缺點</td><td>微波爐、無線電話干擾；20 MHz channel 只有 <b>1、6、11</b> 三個不重疊 → 相鄰 AP 同頻干擾</td><td>各國頻率不同 → radio 較貴；傳得較短、死角較嚴重</td></tr>
 </table>
 <h4>展頻（ch6 p36–38）</h4>
@@ -331,9 +331,9 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>是非題 110、期中 114：把頻寬加倍傳送速度就加倍 → O；dish antenna 向所有方向發送 → X。</li>
+<li>是非題 110、期中 114：把頻寬加倍傳送速度就加倍 → O；dish antenna（碟型天線）向所有方向發送 → X。</li>
 <li>是非題 110、期中 107・114：很快的系統即使不是無線也叫 broadband → O。</li>
-<li>Propagation problems 見同章的 Wireless propagation 卡。</li>
+<li>Propagation problems（傳播問題）見同章的 Wireless propagation（無線傳播）卡。</li>
 </ul>
 </div></details>
 </div>
@@ -342,37 +342,37 @@ Router 三步驟 routing decision（ch8 p34–51）
 <header class="ch"><h3>802.11 運作與傳輸標準</h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y mid">期中 103</span>說明 wireless hidden terminal problem。</li>
-<li><span class="y mid">期中 100</span>名詞解釋：Rated speed vs Throughput。</li>
+<li><span class="y mid">期中 103</span>說明 wireless hidden terminal problem（隱藏終端問題）。</li>
+<li><span class="y mid">期中 100</span>名詞解釋：Rated speed（額定速度） vs Throughput（實際傳輸量）。</li>
 </ul>
 <div class="ans">
-<h4>AP 的角色（ch6 p5–6、p41–47）</h4>
-<div class="flow"><span>Client 把 packet 包進 802.11 frame</span><i>→</i><span>AP 拆掉 802.11 frame</span><i>→</i><span>AP 包進 802.3 frame</span><i>→</i><span>經 switch 到 server</span></div>
+<h4>AP（無線基地台）的角色（ch6 p5–6、p41–47）</h4>
+<div class="flow"><span>Client（用戶端）把 packet（封包）包進 802.11 frame（訊框）</span><i>→</i><span>AP 拆掉 802.11 frame</span><i>→</i><span>AP 包進 802.3 frame</span><i>→</i><span>經 switch（交換器）到 server（伺服器）</span></div>
 <ul>
-<li>AP 把無線 client 接到有線 Ethernet，client 才能用到 server 與 Internet router；有線網路稱為 <b>distribution system</b>。</li>
-<li><b>IP packet 走完全程，802.11 frame 不會</b>：frame 只在一個網路內，802.3 switch 不認得 802.11 格式。</li>
-<li><b>BSS</b>：一台 AP 與它的 client，名稱叫 <b>SSID</b>；<b>ESS</b>：多台相同 SSID 的 AP，可在其間漫遊。</li>
-<li>Wi-Fi Alliance：設備商聯盟，從 802.11 選出 profile 做互通測試，通過才能貼 Wi-Fi logo；也自訂 WPA、WPS。</li>
+<li>AP 把無線 client 接到有線 Ethernet（乙太網路），client 才能用到 server 與 Internet（網際網路） router（路由器）；有線網路稱為 <b>distribution system</b>（分配系統）。</li>
+<li><b>IP（網際網路協定） packet 走完全程，802.11 frame 不會</b>：frame 只在一個網路內，802.3 switch 不認得 802.11 格式。</li>
+<li><b>BSS</b>（基本服務集）：一台 AP 與它的 client，名稱叫 <b>SSID</b>（服務集識別碼）；<b>ESS</b>（延伸服務集）：多台相同 SSID 的 AP，可在其間漫遊。</li>
+<li>Wi-Fi Alliance（Wi-Fi 聯盟）：設備商聯盟，從 802.11 選出 profile（設定檔）做互通測試，通過才能貼 Wi-Fi logo；也自訂 WPA（Wi-Fi 保護存取）、WPS（Wi-Fi 保護設定）。</li>
 </ul>
 <h4>媒體存取控制（ch6 p50–58）</h4>
 <table>
-<tr><th></th><th>CSMA/CA + ACK</th><th>RTS/CTS</th></tr>
-<tr><td>地位</td><td><b>Mandatory</b>，預設方法</td><td>通常 <b>optional</b></td></tr>
-<tr><td>做法</td><td>先聽（carrier sense），有人在傳就等；對方停後各等<b>隨機時間</b>再送（collision avoidance）；收方立刻回 ACK，沒收到 ACK 就重送</td><td>先送 Request to Send，AP 回 Clear to Send，其他站就不傳</td></tr>
+<tr><th></th><th>CSMA/CA（載波感測多重存取／碰撞避免） + ACK（確認）</th><th>RTS/CTS（要求傳送／允許傳送）</th></tr>
+<tr><td>地位</td><td><b>Mandatory</b>（必要），預設方法</td><td>通常 <b>optional</b>（選用）</td></tr>
+<tr><td>做法</td><td>先聽（carrier sense），有人在傳就等；對方停後各等<b>隨機時間</b>再送（collision avoidance）；收方立刻回 ACK，沒收到 ACK 就重送</td><td>先送 Request to Send（要求傳送），AP 回 Clear to Send（允許傳送），其他站就不傳</td></tr>
 <tr><td>用途</td><td>無線傳輸不可靠，所以做成<b>可靠協定</b>（有線很少這樣做）；缺點是大量等待、效率差</td><td>兩台 client <b>彼此聽不到</b>時，避免同時傳送</td></tr>
 </table>
 <h4>Hidden terminal problem（ch6 p50–58）</h4>
-<div class="flow"><span>Station A</span><i>→</i><span>AP</span><i>←</i><span>Station C</span></div>
+<div class="flow"><span>Station（站台） A</span><i>→</i><span>AP</span><i>←</i><span>Station C</span></div>
 <ol>
 <li>A、C 都聽得到 AP，但距離太遠或被障礙物隔開，<b>彼此聽不到</b>。</li>
 <li>CSMA/CA 靠「先聽」：A 在傳時 C 聽不到，以為通道空閒也開始傳。</li>
 <li>兩個訊號在 <b>AP 端碰撞</b>，都要重送。</li>
 <li>解法 <b>RTS/CTS</b>：傳之前先送 Request to Send，AP 回 Clear to Send；CTS 由 AP 發出，<b>所有站都聽得到</b>，其他站就暫停。</li>
 </ol>
-<p class="src">PPT 沒有用 hidden terminal 這個詞，寫法是 RTS/CTS「good if two or more client stations cannot hear each other」（p58）。</p>
+<p class="src">PPT 沒有用 hidden terminal（隱藏終端）這個詞，寫法是 RTS/CTS「good if two or more client stations cannot hear each other」（p58）。</p>
 <h4>傳輸標準（ch6 p60–73）</h4>
 <table>
-<tr><th>標準</th><th>Rated speed</th><th>頻段</th><th>Channel</th><th>MIMO／streams</th><th>MU-MIMO</th></tr>
+<tr><th>標準</th><th>Rated speed</th><th>頻段</th><th>Channel（頻道）</th><th>MIMO（多輸入多輸出）／streams</th><th>MU-MIMO（多用戶 MIMO）</th></tr>
 <tr><td>802.11g</td><td>54 Mbps</td><td>2.4 GHz</td><td>20 MHz</td><td>無</td><td>無</td></tr>
 <tr><td>802.11a</td><td>54 Mbps</td><td>5 GHz</td><td>20 MHz</td><td>無</td><td>無</td></tr>
 <tr><td>802.11n</td><td>100–600 Mbps</td><td>2.4／5 GHz</td><td>40 MHz（受干擾退回 20）</td><td>有／4</td><td>無</td></tr>
@@ -380,23 +380,23 @@ Router 三步驟 routing decision（ch8 p34–51）
 </table>
 <p>Channel 越寬，可用 channel 越少。802.11n 是目前安裝量最大，802.11ac 銷售量最大；之後是 802.11ax（Wi-Fi 6）、802.11be（Wi-Fi 7）。</p>
 <ul>
-<li><b>MIMO</b>：同一 channel 用多根天線送多條 <b>spatial stream</b>，靠抵達時間差分開；好處是<b>更快</b>、<b>傳更遠</b>，不必增加頻寬。</li>
-<li><b>Beamforming</b>：AP 把發送與接收聚焦到特定方向。</li>
-<li><b>MU-MIMO</b>：讓兩台 host 同時傳；802.11ac 才有單一標準。</li>
+<li><b>MIMO</b>：同一 channel 用多根天線送多條 <b>spatial stream</b>（空間串流），靠抵達時間差分開；好處是<b>更快</b>、<b>傳更遠</b>，不必增加頻寬。</li>
+<li><b>Beamforming</b>（波束成形）：AP 把發送與接收聚焦到特定方向。</li>
+<li><b>MU-MIMO</b>：讓兩台 host（主機）同時傳；802.11ac 才有單一標準。</li>
 </ul>
 <h4>實際速度（ch6 p74–76）</h4>
 <ul>
-<li><b>Rated speed</b> 是標準規定的速度；<b>Throughput</b> 是實際送達的速度，遠低於 rated speed，有時少 50%（p73）。AP 的 throughput 是<b>所有裝置共用</b>的總量（aggregate），每人分到的是 individual throughput。</li>
+<li><b>Rated speed</b> 是標準規定的速度；<b>Throughput</b> 是實際送達的速度，遠低於 rated speed，有時少 50%（p73）。AP 的 throughput 是<b>所有裝置共用</b>的總量（aggregate），每人分到的是 individual throughput（個別傳輸量）。</li>
 <li>離 AP 越遠訊號越弱，要改用較慢但可靠的編碼 → 個別速度下降。</li>
-<li><b>Backward compatibility</b>：802.11ac 裝置遇到 802.11n 裝置，會退回 802.11n、2.4 GHz，只有 802.11n 速度。</li>
+<li><b>Backward compatibility</b>（向下相容）：802.11ac 裝置遇到 802.11n 裝置，會退回 802.11n、2.4 GHz，只有 802.11n 速度。</li>
 </ul>
-<h4>Wireless mesh（ch6 p78–79）</h4>
-<p>沒有有線 distribution system，frame 由 AP 與 wireless host 彼此轉送；標準是 <b>802.11s</b>，尚未成熟。</p>
+<h4>Wireless mesh（無線網狀網路）（ch6 p78–79）</h4>
+<p>沒有有線 distribution system，frame 由 AP 與 wireless host（無線主機）彼此轉送；標準是 <b>802.11s</b>，尚未成熟。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
 <li>是非題：MIMO 不增加頻寬就提高速度 → O；離 AP 越近速度越快 → O；RTS/CTS 是必要標準 → X。</li>
-<li>PPT p85 標題寫 CSMA/CD?：802.11 用的是 CSMA/<b>CA</b>，CD 是早期有線 Ethernet。</li>
+<li>PPT p85 標題寫 CSMA/CD（載波感測多重存取／碰撞偵測）?：802.11 用的是 CSMA/<b>CA</b>，CD 是早期有線 Ethernet。</li>
 </ul>
 </div></details>
 </div>
@@ -404,15 +404,15 @@ Router 三步驟 routing decision（ch8 p34–51）
 </section>
 <section class="chap" id="c7"><h2>ch7　無線網路 II</h2>
 <article class="card" id="wlansec">
-<header class="ch"><h3>無線網路安全：802.11i、PSK、Rogue AP／Evil twin</h3></header>
+<header class="ch"><h3>無線網路安全：802.11i、PSK（預先共用金鑰）、Rogue AP（私設基地台）／Evil twin（邪惡雙胞胎）</h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y mid">期中 97・99</span>名詞解釋：PSK mode vs 802.1X mode（in 802.11i）。</li>
+<li><span class="y mid">期中 97・99</span>名詞解釋：PSK mode（預先共用金鑰模式） vs 802.1X mode（in 802.11i）。</li>
 </ul>
 <div class="ans">
-<h4>TJX breach（ch7 p3–4）</h4>
-<p>攻擊者透過佛州一家 TJ Maxx 門市<b>弱保護的 AP</b>進入，再從門市打進總部，下載數百萬筆信用卡資料。若用 802.11i 就不可能。教訓：保護端點。</p>
-<h4>War driver vs Drive-by hacker（ch7 p6–7）</h4>
+<h4>TJX breach（TJX 資料外洩事件）（ch7 p3–4）</h4>
+<p>攻擊者透過佛州一家 TJ Maxx 門市<b>弱保護的 AP</b>（無線基地台）進入，再從門市打進總部，下載數百萬筆信用卡資料。若用 802.11i 就不可能。教訓：保護端點。</p>
+<h4>War driver（沿街掃描者） vs Drive-by hacker（路過式駭客）（ch7 p6–7）</h4>
 <table>
 <tr><th></th><th>War driver</th><th>Drive-by hacker</th></tr>
 <tr><td>做什麼</td><td>在建築外收集 AP 資料（SSID、訊號強度、安全設定），可能公開</td><td>同樣收集，還<b>讀取訊息</b>、送出<b>繞過防火牆</b>的攻擊</td></tr>
@@ -421,37 +421,37 @@ Router 三步驟 routing decision（ch8 p34–51）
 <h4>核心安全協定演進（ch7 p11–17）</h4>
 <table>
 <tr><th>標準</th><th>重點</th></tr>
-<tr><td>WEP（1997，802.11 WG）</td><td>大家共用同一把金鑰、無法自動更換；現在 3–10 分鐘可破。<b>絕對不要選</b></td></tr>
-<tr><td>WPA（Wi-Fi Alliance）</td><td>802.11i 的子集，讓舊網卡、舊 AP 能升級；已部分破解</td></tr>
-<tr><td>802.11i（WPA2）</td><td>現在的首選，用 <b>AES</b>，極強</td></tr>
+<tr><td>WEP（有線等效加密）（1997，802.11 WG）</td><td>大家共用同一把金鑰、無法自動更換；現在 3–10 分鐘可破。<b>絕對不要選</b></td></tr>
+<tr><td>WPA（Wi-Fi 保護存取）（Wi-Fi Alliance）</td><td>802.11i 的子集，讓舊網卡、舊 AP 能升級；已部分破解</td></tr>
+<tr><td>802.11i（WPA2）</td><td>現在的首選，用 <b>AES</b>（進階加密標準），極強</td></tr>
 </table>
-<p>這些核心協定<b>只保護 client 到 AP</b> 這段無線通訊（ch7 p9–10）。</p>
+<p>這些核心協定<b>只保護 client（用戶端）到 AP</b> 這段無線通訊（ch7 p9–10）。</p>
 <h4>PSK mode vs 802.1X mode（ch7 p18）</h4>
 <table>
 <tr><th></th><th>PSK mode</th><th>802.1X（enterprise）mode</th></tr>
 <tr><td>環境</td><td>家庭、只有<b>一台 AP</b> 的小公司</td><td>有<b>多台 AP</b> 的公司</td></tr>
 <tr><td>中央認證伺服器</td><td>無</td><td>有</td></tr>
-<tr><td>認證方式</td><td>知道 pre-shared key</td><td>認證伺服器上的 credentials</td></tr>
-<tr><td>技術安全</td><td>Strong</td><td>Very strong</td></tr>
-<tr><td>人為安全</td><td><b>Vulnerable</b></td><td>Very strong</td></tr>
+<tr><td>認證方式</td><td>知道 pre-shared key（預先共用金鑰）</td><td>認證伺服器上的 credentials（身分憑證）</td></tr>
+<tr><td>技術安全</td><td>Strong（強）</td><td>Very strong（非常強）</td></tr>
+<tr><td>人為安全</td><td><b>Vulnerable</b>（易受攻擊）</td><td>Very strong</td></tr>
 </table>
-<p><b>PSK 流程</b>：所有裝置先用同一把 PSK 認證，之後 AP 與每台 client 各用一把<b>不共用的 session key</b> 加密。<b>PSK 的問題</b>（p21）：不像秘密，員工會分享出去；passphrase 至少 <b>20 個字元</b>；<b>WPS</b>（8 位數 PIN）很容易破解，應關閉。</p>
+<p><b>PSK 流程</b>：所有裝置先用同一把 PSK 認證，之後 AP 與每台 client 各用一把<b>不共用的 session key</b>（工作階段金鑰）加密。<b>PSK 的問題</b>（p21）：不像秘密，員工會分享出去；passphrase（通行密語）至少 <b>20 個字元</b>；<b>WPS</b>（Wi-Fi 保護設定）（8 位數 PIN）很容易破解，應關閉。</p>
 <h4>802.11i 不夠：Rogue AP 與 Evil twin（ch7 p29–35）</h4>
 <table>
-<tr><th></th><th>Rogue AP</th><th>Evil twin AP</th></tr>
+<tr><th></th><th>Rogue AP</th><th>Evil twin AP（邪惡雙胞胎基地台）</th></tr>
 <tr><td>是什麼</td><td>員工或部門<b>私自架設</b>的未授權 AP，常沒開安全設定</td><td>攻擊者電腦<b>偽裝成合法 AP</b>，訊號比合法 AP 強，client 連上它</td></tr>
 <tr><td>攻擊方式</td><td>成為外人進入內網的後門</td><td><b>中間人攻擊</b>：client 和 evil twin 建一把金鑰、evil twin 和合法 AP 建另一把，解密、讀取、再加密轉送</td></tr>
-<tr><td>防禦</td><td>無線管理系統偵測、通報</td><td>Client 到伺服器的 <b>VPN</b>：先用 VPN 金鑰加密，evil twin 只能解開外層，讀不到內容</td></tr>
+<tr><td>防禦</td><td>無線管理系統偵測、通報</td><td>Client 到伺服器的 <b>VPN</b>（虛擬私人網路）：先用 VPN 金鑰加密，evil twin 只能解開外層，讀不到內容</td></tr>
 </table>
-<h4>WLAN 管理（ch7 p37–42）</h4>
+<h4>WLAN（無線區域網路）管理（ch7 p37–42）</h4>
 <ul>
-<li><b>AP 擺放</b>：在平面圖上畫約 10 公尺重疊圓；考慮厚牆、檔案櫃；多樓層要三維規劃；裝好後做 <b>site survey</b> 量訊號，持續調整位置與功率。</li>
+<li><b>AP 擺放</b>：在平面圖上畫約 10 公尺重疊圓；考慮厚牆、檔案櫃；多樓層要三維規劃；裝好後做 <b>site survey</b>（現場勘查）量訊號，持續調整位置與功率。</li>
 <li><b>遠端集中管理</b>：AP 多時人工管理成本極高，自動化是關鍵。網路管理：故障立即通知、持續監控品質、遠端調整功率、推送軟體更新；安全管理：通報 rogue AP、evil twin、安全設定錯誤的 AP。</li>
 </ul>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>是非題 106：evil twin 是員工私設的 AP → X（那是 rogue AP）；用 site-to-site VPN 防 evil twin → X。</li>
+<li>是非題 106：evil twin 是員工私設的 AP → X（那是 rogue AP）；用 site-to-site VPN（站對站 VPN）防 evil twin → X。</li>
 <li>是非題 106、110：WEP、WPA 加密跟 802.11i 一樣強 → X。</li>
 <li>VPN 防 evil twin 的關鍵：VPN 金鑰在 client 與伺服器之間建立，<b>從不經過 evil twin</b>。</li>
 </ul>
@@ -459,7 +459,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 </article>
 <article class="card" id="db">
-<header class="ch"><h3>Decibel 與訊號強度計算</h3></header>
+<header class="ch"><h3>Decibel（分貝）與訊號強度計算</h3></header>
 <div class="card-b">
 <div class="ans">
 <h4>公式（ch7 p45–49）</h4>
@@ -478,58 +478,58 @@ Router 三步驟 routing decision（ch8 p34–51）
 <tr><td>1/2／1/4／1/8</td><td>−3／−6／<b>−9</b></td><td>1/10／1/100／1/1,000</td><td>−10／−20／<b>−30</b></td></tr>
 </table>
 <p>加倍 ≈ +3 dB；乘 10 = +10 dB。</p>
-<h4>dBm</h4>
-<p>P₁ 固定為 <b>1 mW</b>，用來比較不同 radio 的功率：4 mW = 6 dBm、10 mW = 10 dBm、10 W = 40 dBm、0.5 mW = −3 dBm。4 mW 與 10 mW 的 radio 相差 10 − 6 = <b>4 dB</b>。</p>
-<h4>Inverse square law（ch6 p13–14）</h4>
+<h4>dBm（毫瓦分貝）</h4>
+<p>P₁ 固定為 <b>1 mW</b>，用來比較不同 radio（無線電）的功率：4 mW = 6 dBm、10 mW = 10 dBm、10 W = 40 dBm、0.5 mW = −3 dBm。4 mW 與 10 mW 的 radio 相差 10 − 6 = <b>4 dB</b>。</p>
+<h4>Inverse square law（反平方定律）（ch6 p13–14）</h4>
 <p>S₂ = S₁ × (r₁／r₂)²。10 m 處 9 mW → 30 m：9 × (1/3)² = <b>1 mW</b>。投影片練習：5 m 處 48 mW → 20 m：48 × (5/20)² = 48／16 = <b>3 mW</b>。</p>
 </div>
 </div>
 </article>
 <article class="card" id="bt">
-<header class="ch"><h3>Bluetooth 與其他近距無線技術</h3></header>
+<header class="ch"><h3>Bluetooth（藍牙）與其他近距無線技術</h3></header>
 <div class="card-b">
 <div class="ans">
 <h4>Bluetooth（ch7 p51–59）</h4>
 <ul>
-<li>用於 <b>PAN</b>：身上與桌邊的裝置；是 <b>cable replacement</b> 技術，不是完整 WLAN，不用 AP，裝置直接互連。</li>
-<li>Classic：約 <b>3 Mbps、10 m</b>、低耗電長續航；High-speed（3.0）可切換用 802.11 radio：約 24 Mbps、30 m、耗電高、偶爾才用。</li>
-<li><b>Master／slave</b>：一台裝置可以同時是 master 和 slave。</li>
-<li><b>Profiles</b>：規定裝置在不同應用如何配合（Synchronization、Hands-Free、Human Interface Device 等），不用每對裝置各自設定；802.11 沒有這種東西。</li>
-<li><b>Bluetooth Smart</b>（LE）：讓沒有完整作業系統的裝置互動，為 IoT 設計。</li>
+<li>用於 <b>PAN</b>（個人區域網路）：身上與桌邊的裝置；是 <b>cable replacement</b>（纜線替代）技術，不是完整 WLAN（無線區域網路），不用 AP（無線基地台），裝置直接互連。</li>
+<li>Classic（傳統）：約 <b>3 Mbps、10 m</b>、低耗電長續航；High-speed（高速）（3.0）可切換用 802.11 radio（無線電）：約 24 Mbps、30 m、耗電高、偶爾才用。</li>
+<li><b>Master（主裝置）／slave</b>（從裝置）：一台裝置可以同時是 master 和 slave。</li>
+<li><b>Profiles</b>（規範）：規定裝置在不同應用如何配合（Synchronization、Hands-Free、Human Interface Device 等），不用每對裝置各自設定；802.11 沒有這種東西。</li>
+<li><b>Bluetooth Smart</b>（低功耗藍牙）（LE）：讓沒有完整作業系統的裝置互動，為 IoT（物聯網）設計。</li>
 </ul>
 <h4>其他技術（ch7 p61–63）</h4>
 <table>
 <tr><th>技術</th><th>重點</th></tr>
-<tr><td>NFC</td><td>極短距（最多約 <b>4 cm</b>，不必接觸）、最高 424 kbps、耗電很低、13.56 MHz 專用頻段；例：行動支付、讀取標籤</td></tr>
-<tr><td>Passive RFID</td><td>目標是取代條碼；<b>沒有電源</b>，靠讀取器掃描的能量回覆；便宜，只能傳少量資料，<b>不能加密</b></td></tr>
-<tr><td>ZigBee</td><td><b>almost-always-off</b> 的感測器網路，低速（最高 250 kbps），電池壽命很長</td></tr>
-<tr><td>Software-defined radio</td><td>一個 radio 以軟體實作多種無線協定，降低多協定裝置成本</td></tr>
+<tr><td>NFC（近場通訊）</td><td>極短距（最多約 <b>4 cm</b>，不必接觸）、最高 424 kbps、耗電很低、13.56 MHz 專用頻段；例：行動支付、讀取標籤</td></tr>
+<tr><td>Passive RFID（被動式 RFID）</td><td>目標是取代條碼；<b>沒有電源</b>，靠讀取器掃描的能量回覆；便宜，只能傳少量資料，<b>不能加密</b></td></tr>
+<tr><td>ZigBee</td><td><b>almost-always-off</b>（幾乎總是關閉）的感測器網路，低速（最高 250 kbps），電池壽命很長</td></tr>
+<tr><td>Software-defined radio（軟體定義無線電）</td><td>一個 radio 以軟體實作多種無線協定，降低多協定裝置成本</td></tr>
 </table>
 <h4>安全問題（ch7 p64–66）</h4>
 <ul>
 <li>威脅：竊聽、竄改資料、冒充身分。</li>
 <li>有些<b>完全沒有加密</b>（如 NFC 讀 passive RFID），只靠距離短；但指向性天線與放大器能在遠超標準的距離讀到。</li>
 <li>有些安全不錯（如 Bluetooth），但仍不如 802.11i。</li>
-<li>BYOD 時代<b>裝置遺失或被竊</b>很嚴重，多半只有短 PIN 保護；技術也還不成熟。</li>
+<li>BYOD（自帶裝置）時代<b>裝置遺失或被竊</b>很嚴重，多半只有短 PIN 保護；技術也還不成熟。</li>
 </ul>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>是非題：Bluetooth 是一種 Wi-Fi 標準 → X；ZigBee almost-always-off、電池壽命長 → O；RFID 是 NFC 的應用 → 依課本 O。</li>
+<li>是非題：Bluetooth 是一種 Wi-Fi 標準 → X；ZigBee almost-always-off、電池壽命長 → O；RFID（無線射頻辨識）是 NFC 的應用 → 依課本 O。</li>
 <li>投影片把 NFC 頻段寫成 13.56 kHz，正確是 <b>13.56 MHz</b>。</li>
 </ul>
 </div></details>
 </div>
 </article>
 </section>
-<section class="chap" id="c8"><h2>ch8　TCP/IP 與 Router</h2>
+<section class="chap" id="c8"><h2>ch8　TCP/IP 與 Router（路由器）</h2>
 <article class="card" id="router">
-<header class="ch"><h3>Router 工作原理<small>＋ Routing protocol、ARP、L3 switch</small></h3></header>
+<header class="ch"><h3>Router（路由器）工作原理<small>＋ Routing protocol（路由協定）、ARP（位址解析協定）、L3 switch（第三層交換器）</small></h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y">95</span>Ethernet switch 跟 router 有什麼最大的差別，請寫出 router 的工作原理。</li>
+<li><span class="y">95</span>Ethernet switch（乙太網路交換器）跟 router 有什麼最大的差別，請寫出 router 的工作原理。</li>
 <li><span class="y">98</span>闡述 router 的工作原理（routing table 各欄位、接到封包後的工作方式）以及 routing protocol 跟 router 的關係。<span class="p">15%</span></li>
-<li><span class="y">99</span>router 的工作原理（欄位、意義、處理流程），然後說明 router 和 Layer 3 switch 有何不同？<span class="p">20%</span></li>
+<li><span class="y">99</span>router 的工作原理（欄位、意義、處理流程），然後說明 router 和 Layer 3 switch（第三層交換器）有何不同？<span class="p">20%</span></li>
 <li><span class="y">100</span>router 的工作原理（欄位、意義、處理流程）。<span class="p">20%</span></li>
 <li><span class="y">104</span>router 的工作原理，以及和 routing protocol 有什麼關聯。</li>
 <li><span class="y">106</span>Take an example to explain the router operations in detail.（Hint: draw a routing table and an internet figure）<span class="p">15%</span></li>
@@ -539,28 +539,28 @@ Router 三步驟 routing decision（ch8 p34–51）
 </ul>
 
 <div class="ans">
-<h4>① Routing table 欄位</h4>
+<h4>① Routing table（路由表）欄位</h4>
 <table>
 <tr><th>欄位</th><th>意義</th></tr>
-<tr><td>Row</td><td>每一列是一條 route</td></tr>
-<tr><td>Destination network / subnet</td><td>此列負責的目的地 IP 位址<span class="k">範圍</span></td></tr>
-<tr><td>Mask</td><td>此列的遮罩，例如 255.255.0.0（/16）</td></tr>
-<tr><td>Metric（cost 或 speed）</td><td>路由品質：cost 越小越好、speed 越大越好</td></tr>
-<tr><td>Interface</td><td>封包從哪個 port 送出去</td></tr>
-<tr><td>Next-hop router</td><td>下一個收封包的設備；<b>Local</b> 表示目的主機就在該 interface 的子網路上</td></tr>
+<tr><td>Row（列）</td><td>每一列是一條 route</td></tr>
+<tr><td>Destination network（目的網路） / subnet（子網路）</td><td>此列負責的目的地 IP（網際網路協定）位址<span class="k">範圍</span></td></tr>
+<tr><td>Mask（遮罩）</td><td>此列的遮罩，例如 255.255.0.0（/16）</td></tr>
+<tr><td>Metric（度量值，cost 或 speed）</td><td>路由品質：cost 越小越好、speed 越大越好</td></tr>
+<tr><td>Interface（介面）</td><td>封包從哪個 port（埠）送出去</td></tr>
+<tr><td>Next-hop router（下一跳路由器）</td><td>下一個收封包的設備；<b>Local</b>（本地）表示目的主機就在該 interface 的子網路上</td></tr>
 </table>
-<p>Default row <code>0.0.0.0/0</code>：若有設定，會符合所有目的地，但只有在沒有更長的前綴符合時才採用（ch8 p33）。</p>
+<p>Default row（預設列） <code>0.0.0.0/0</code>：若有設定，會符合所有目的地，但只有在沒有更長的前綴符合時才採用（ch8 p33）。</p>
 
 <h4>② 收到封包後的三步驟（Routing decision）</h4>
 <ol>
-<li><b>Find all row matches</b>：把封包的 destination IP 與每一列的 mask 做 <b>AND</b>，結果等於該列 destination 就算符合；每一列都要比，因為可能有多列符合。</li>
-<li><b>Find the best-match row</b>：先選 <span class="hl">mask 最長</span>的列（longest match，/24 優於 /16，較精確）；mask 一樣長再比 metric（cost 取小、speed 取大）。</li>
-<li><b>Send the packet back out</b>：從最佳列的 interface 送往 next-hop router；若 next-hop 是 Local，直接把封包裝進 frame 送給目的主機。</li>
+<li><b>Find all row matches</b>（找出所有符合的列）：把封包的 destination IP 與每一列的 mask 做 <b>AND</b>，結果等於該列 destination 就算符合；每一列都要比，因為可能有多列符合。</li>
+<li><b>Find the best-match row</b>（找出最佳符合列）：先選 <span class="hl">mask 最長</span>的列（longest match，/24 優於 /16，較精確）；mask 一樣長再比 metric（cost 取小、speed 取大）。</li>
+<li><b>Send the packet back out</b>（把封包送出）：從最佳列的 interface 送往 next-hop router；若 next-hop（下一跳）是 Local，直接把封包裝進 frame（訊框）送給目的主機。</li>
 </ol>
 
 <h4>③ 例子（106 要求畫表＋畫圖）</h4>
 <table>
-<tr><th>Row</th><th>Destination</th><th>Mask</th><th>Metric</th><th>Interface</th><th>Next-hop</th></tr>
+<tr><th>Row</th><th>Destination（目的地）</th><th>Mask</th><th>Metric</th><th>Interface</th><th>Next-hop</th></tr>
 <tr><td>1</td><td class="m">128.171.0.0</td><td class="m">255.255.0.0 (/16)</td><td>47</td><td>2</td><td>G</td></tr>
 <tr><td>2</td><td class="m">172.30.33.0</td><td class="m">255.255.255.0 (/24)</td><td>0</td><td>1</td><td>Local</td></tr>
 <tr><td>3</td><td class="m">128.171.13.0</td><td class="m">255.255.255.0 (/24)</td><td>55</td><td>3</td><td>H</td></tr>
@@ -588,14 +588,14 @@ Router 三步驟 routing decision（ch8 p34–51）
 <p class="src">AND 算法：128.171.13.5 AND 255.255.0.0 = 128.171.0.0 ＝ 第 1 列；AND 255.255.255.0 = 128.171.13.0 ＝ 第 3 列；≠ 172.30.33.0。</p>
 
 <h4>④ 與 routing protocol 的關係</h4>
-<p>Router 的 routing table 是靠 router 之間<b>持續交換路由資訊</b>建立的，這種溝通由 <b>dynamic routing protocol</b> 標準化（ch9 p67）。組織內部用 interior protocol（<b>OSPF、EIGRP</b>），border router 之間用 exterior protocol（<b>BGP</b>）（ch9 p70–72）。</p>
+<p>Router 的 routing table 是靠 router 之間<b>持續交換路由資訊</b>建立的，這種溝通由 <b>dynamic routing protocol</b>（動態路由協定）標準化（ch9 p67）。組織內部用 interior protocol（內部路由協定，<b>OSPF、EIGRP</b>），border router（邊界路由器）之間用 exterior protocol（外部路由協定，<b>BGP</b>）（ch9 p70–72）。</p>
 <table>
-<tr><th>協定</th><th>Interior／Exterior</th><th>重點</th></tr>
-<tr><td>OSPF</td><td>Interior</td><td>大型、只跑 TCP/IP 的 autonomous system</td></tr>
-<tr><td>EIGRP</td><td>Interior</td><td>Cisco 專屬；不只 TCP/IP，也處理 IPX/SPX、SNA</td></tr>
-<tr><td>BGP</td><td>Exterior</td><td>組織<b>不能自己選</b>外部路由協定</td></tr>
+<tr><th>協定</th><th>Interior（內部）／Exterior（外部）</th><th>重點</th></tr>
+<tr><td>OSPF（開放最短路徑優先）</td><td>Interior</td><td>大型、只跑 TCP/IP 的 autonomous system（自治系統）</td></tr>
+<tr><td>EIGRP（增強型內部閘道路由協定）</td><td>Interior</td><td>Cisco 專屬；不只 TCP/IP，也處理 IPX/SPX、SNA</td></tr>
+<tr><td>BGP（邊界閘道協定）</td><td>Exterior</td><td>組織<b>不能自己選</b>外部路由協定</td></tr>
 </table>
-<p>「Routing」在 TCP/IP 有兩個意思：轉送單一封包，以及用 dynamic routing protocol 交換路由表資訊（ch9 p68）。</p>
+<p>「Routing（路由）」在 TCP/IP 有兩個意思：轉送單一封包，以及用 dynamic routing protocol 交換路由表資訊（ch9 p68）。</p>
 </div>
 
 <div class="ans">
@@ -614,10 +614,10 @@ Router 三步驟 routing decision（ch8 p34–51）
 <div class="ans">
 <h4>⑤ Router 與 ARP（107、111）：有關，而且需要</h4>
 <ol>
-<li>Router 查 routing table 只得到 next-hop router（或目的主機）的 <b>IP</b>，但送出去要包成 frame，需要對方的 <b>data link layer 位址</b>（MAC／EUI-48）。</li>
-<li>所以 router <b>廣播 ARP request</b>：「IP 10.19.8.17，你的 EUI-48 位址是什麼？」（ch8 p61）</li>
-<li>對方以 <b>unicast ARP reply</b> 回覆（ch8 p62）。</li>
-<li>Router 把 IP／MAC 對存進 <b>ARP cache</b>，之後不用再問（ch8 p63）。</li>
+<li>Router 查 routing table 只得到 next-hop router（或目的主機）的 <b>IP</b>，但送出去要包成 frame，需要對方的 <b>data link layer（資料鏈結層）位址</b>（MAC／EUI-48）。</li>
+<li>所以 router <b>廣播 ARP request</b>：「IP 10.19.8.17，你的 EUI-48（48 位元硬體位址）位址是什麼？」（ch8 p61）</li>
+<li>對方以 <b>unicast（單播） ARP reply</b> 回覆（ch8 p62）。</li>
+<li>Router 把 IP／MAC（媒體存取控制位址）對存進 <b>ARP cache</b>（ARP 快取），之後不用再問（ch8 p63）。</li>
 </ol>
 <p>查的是<b>本鏈路上的下一跳</b>：next-hop 是 router 就查那台 router；只有 next-hop 是 Local 時才查目的主機。</p>
 </div>
@@ -626,66 +626,66 @@ Router 三步驟 routing decision（ch8 p34–51）
 <h4>⑥ 比較題</h4>
 <table>
 <tr><th></th><th>Router</th><th>Ethernet switch（95）</th></tr>
-<tr><td>處理單位／位址</td><td>Packet／IP address</td><td>Frame／MAC address</td></tr>
-<tr><td>拓樸</td><td>Mesh，兩點間多條路，需要選路</td><td>階層（樹狀），兩點間只有一條路</td></tr>
+<tr><td>處理單位／位址</td><td>Packet（封包）／IP address</td><td>Frame／MAC address</td></tr>
+<tr><td>拓樸</td><td>Mesh（網狀），兩點間多條路，需要選路</td><td>階層（樹狀），兩點間只有一條路</td></tr>
 <tr><td>表格</td><td>每列是 IP <b>範圍</b>，可能多列符合</td><td>每列是<b>單一</b> MAC，只有一個 port</td></tr>
 <tr><td>速度</td><td>較慢（每個封包要做 routing decision）</td><td>較快</td></tr>
 </table>
-<p><b>Router vs Layer 3 switch（99）</b>：L3 switch 又稱 IP switch／switch router，同時有 L2 switching 與 L3 IP forwarding，以<b>硬體（ASIC）</b>加速、埠數多，常用在企業 LAN 內部 VLAN／子網路間路由；router 多放在<b>網路邊界</b>，支援多種 WAN 介面、路由協定與 NAT、VPN、防火牆等功能。</p>
+<p><b>Router vs Layer 3 switch（99）</b>：L3 switch 又稱 IP switch（IP 交換器）／switch router（交換路由器），同時有 L2 switching 與 L3 IP forwarding，以<b>硬體（ASIC）</b>加速、埠數多，常用在企業 LAN（區域網路）內部 VLAN（虛擬區域網路）／子網路間路由；router 多放在<b>網路邊界</b>，支援多種 WAN（廣域網路）介面、路由協定與 NAT（網路位址轉換）、VPN（虛擬私人網路）、防火牆等功能。</p>
 </div>
 
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>「每一列都要比對」是 PPT 的教學演算法；有些 router 用 <b>cache</b> 記住決策（但可能過時出錯，ch8 p53–54）。是非題考過「用 proxy 減少 router 工作」→ X，應為 cache。</li>
+<li>「每一列都要比對」是 PPT 的教學演算法；有些 router 用 <b>cache</b>（快取）記住決策（但可能過時出錯，ch8 p53–54）。是非題考過「用 proxy（代理伺服器）減少 router 工作」→ X，應為 cache。</li>
 <li>Routing table 的來源不只動態路由協定，還有<b>直接連接</b>的網路與<b>靜態路由</b>。</li>
-<li>ARP 只用在 IPv4 經 Ethernet、Wi-Fi 等需要鏈路位址的介面；<b>IPv6 改用 Neighbor Discovery</b>。</li>
+<li>ARP 只用在 IPv4 經 Ethernet（乙太網路）、Wi-Fi 等需要鏈路位址的介面；<b>IPv6 改用 Neighbor Discovery</b>（鄰居探索）。</li>
 <li>現代 router 與 L3 switch 都可能硬體加速，差別主要是定位、介面與功能，不只是軟體 vs 硬體。</li>
 </ul>
 </div></details>
 </div>
 </article>
 <article class="card" id="ipv6">
-<header class="ch"><h3>IPv4／IPv6 header 與 TCP／UDP</h3></header>
+<header class="ch"><h3>IPv4／IPv6 header（標頭）與 TCP（傳輸控制協定）／UDP（使用者資料包協定）</h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y mid">期中 100</span>說明 Reliable Communication 的意義，並以 TCP 為例說明如何實現。</li>
+<li><span class="y mid">期中 100</span>說明 Reliable Communication（可靠通訊）的意義，並以 TCP 為例說明如何實現。</li>
 <li><span class="y mid">期中 98</span>為什麼不讓每一層都 reliable？</li>
-<li><span class="y mid">期中 97</span>名詞解釋：Connection-oriented vs connectionless protocol。</li>
-<li><span class="y mid">期中 104</span>名詞解釋：RFC vs IETF。</li>
+<li><span class="y mid">期中 97</span>名詞解釋：Connection-oriented（連線導向） vs connectionless（非連線導向） protocol。</li>
+<li><span class="y mid">期中 104</span>名詞解釋：RFC（請求意見稿） vs IETF（網際網路工程任務組）。</li>
 </ul>
 <div class="ans">
 <h4>三個核心協定（ch8 p9–12）</h4>
 <table>
 <tr><th></th><th>層</th><th>連線</th><th>可靠</th><th>負擔</th></tr>
-<tr><td>TCP</td><td>4 Transport</td><td>Connection-oriented</td><td>Reliable</td><td>Heavyweight</td></tr>
-<tr><td>UDP</td><td>4 Transport</td><td>Connectionless</td><td>Unreliable</td><td>Lightweight</td></tr>
-<tr><td>IP</td><td>3 Internet</td><td>Connectionless</td><td>Unreliable</td><td>Lightweight</td></tr>
+<tr><td>TCP</td><td>4 Transport（傳輸層）</td><td>Connection-oriented</td><td>Reliable（可靠）</td><td>Heavyweight（重量級）</td></tr>
+<tr><td>UDP</td><td>4 Transport</td><td>Connectionless</td><td>Unreliable（不可靠）</td><td>Lightweight（輕量級）</td></tr>
+<tr><td>IP（網際網路協定）</td><td>3 Internet（網際網路）</td><td>Connectionless</td><td>Unreliable</td><td>Lightweight</td></tr>
 </table>
-<p>L1、L2 用 OSI 標準；L3、L4 主要是 IETF 的 TCP/IP 標準，文件叫 RFC。Internet 層還有 ICMP、ARP；應用層有 HTTP、SMTP，也有 DNS、dynamic routing protocol 等 supervisory 標準。</p>
+<p>L1、L2 用 OSI（開放系統互連）標準；L3、L4 主要是 IETF 的 TCP/IP 標準，文件叫 RFC。Internet 層還有 ICMP（網際網路控制訊息協定）、ARP（位址解析協定）；應用層有 HTTP（超文本傳輸協定）、SMTP（簡單郵件傳輸協定），也有 DNS（網域名稱系統）、dynamic routing protocol（動態路由協定）等 supervisory（監督）標準。</p>
 <h4>IPv4 header（ch8 p65–70）</h4>
 <table>
 <tr><th>欄位</th><th>作用</th></tr>
-<tr><td>Version（4 bits）</td><td>值為 4（0100）</td></tr>
-<tr><td>Header Length、Total Length</td><td>封包大小</td></tr>
-<tr><td>DSCP（Diff-Serv）</td><td>QoS 標記</td></tr>
-<tr><td>Identification、Flags、Fragment Offset</td><td>重組分段封包（很少發生）</td></tr>
-<tr><td><b>Time to Live</b></td><td>傳送端設定（常為 64–128），每台 router 減 1，到 0 就丟棄，可能回 ICMP 錯誤訊息</td></tr>
-<tr><td><b>Protocol</b></td><td>Data field 裝什麼：1 = ICMP、6 = TCP、17 = UDP</td></tr>
-<tr><td>Header Checksum</td><td>發現錯誤就丟棄、<b>不重送</b>，所以 internet 層仍不可靠</td></tr>
-<tr><td>Source／Destination（各 32 bits）</td><td>位址</td></tr>
-<tr><td>Options</td><td>很少見，可能代表惡意封包</td></tr>
+<tr><td>Version（版本）（4 bits）</td><td>值為 4（0100）</td></tr>
+<tr><td>Header Length（標頭長度）、Total Length（總長度）</td><td>封包大小</td></tr>
+<tr><td>DSCP（差異化服務代碼點）（Diff-Serv）</td><td>QoS（服務品質）標記</td></tr>
+<tr><td>Identification（識別碼）、Flags（旗標）、Fragment Offset（分段偏移）</td><td>重組分段封包（很少發生）</td></tr>
+<tr><td><b>Time to Live</b>（存活時間）</td><td>傳送端設定（常為 64–128），每台 router（路由器）減 1，到 0 就丟棄，可能回 ICMP 錯誤訊息</td></tr>
+<tr><td><b>Protocol</b>（協定）</td><td>Data field（資料欄位）裝什麼：1 = ICMP、6 = TCP、17 = UDP</td></tr>
+<tr><td>Header Checksum（標頭檢查碼）</td><td>發現錯誤就丟棄、<b>不重送</b>，所以 internet 層仍不可靠</td></tr>
+<tr><td>Source（來源）／Destination（目的地）（各 32 bits）</td><td>位址</td></tr>
+<tr><td>Options（選項）</td><td>很少見，可能代表惡意封包</td></tr>
 </table>
 <h4>IPv6 header（ch8 p78–91）</h4>
 <ul>
-<li>Version = 6；<b>Traffic Class</b>（Diffserv 6 bits + 壅塞通知 2 bits）；<b>Flow Label</b>（20 bits，標記屬於某個 flow、照流開始時的約定處理）；Payload Length；<b>Next Header</b>；<b>Hop Limit</b>（= TTL）；位址各 128 bits。</li>
-<li>Main header 固定 <b>40 octets</b>。</li>
-<li><b>沒有 fragmentation</b>：封包太大就丟，傳送端先找出路徑 MTU。</li>
+<li>Version = 6；<b>Traffic Class</b>（流量類別，Diffserv 6 bits + 壅塞通知 2 bits）；<b>Flow Label</b>（流標籤）（20 bits，標記屬於某個 flow、照流開始時的約定處理）；Payload Length（酬載長度）；<b>Next Header</b>（下一個標頭）；<b>Hop Limit</b>（跳數限制，= TTL）；位址各 128 bits。</li>
+<li>Main header（主標頭）固定 <b>40 octets</b>（位元組）。</li>
+<li><b>沒有 fragmentation</b>（分段）：封包太大就丟，傳送端先找出路徑 MTU（最大傳輸單元）。</li>
 <li><b>沒有 header checksum</b>：錯誤交給 transport 層，router 省下逐跳檢查的時間與成本。</li>
-<li><b>Extension headers</b> 以 Next Header 串接：Hop-by-hop 0、Routing 43、Fragmentation 44、AH 51、ESP 50、Destination options 60、Mobility 135、No next 59；上層 TCP 6、UDP 17、ICMPv6 58。Router 通常只看 hop-by-hop，處理更快。</li>
+<li><b>Extension headers</b>（延伸標頭）以 Next Header 串接：Hop-by-hop（逐跳） 0、Routing（路由） 43、Fragmentation 44、AH（認證標頭） 51、ESP（封裝安全酬載） 50、Destination options 60、Mobility（行動性） 135、No next 59；上層 TCP 6、UDP 17、ICMPv6 58。Router 通常只看 hop-by-hop，處理更快。</li>
 </ul>
 <h4>IPv6 位址縮寫（ch8 p72–77）</h4>
 <ol>
-<li>每 4 bits 換成一個 hex（小寫），4 個一段，段間用冒號。</li>
+<li>每 4 bits 換成一個 hex（十六進位）（小寫），4 個一段，段間用冒號。</li>
 <li>每段去掉前導 0。</li>
 <li>連續全 0 的段只壓縮<b>一組</b>成 <code>::</code>：選<b>最長</b>的，平手選<b>第一個</b>。</li>
 </ol>
@@ -697,13 +697,13 @@ Router 三步驟 routing decision（ch8 p34–51）
 </table>
 <p class="src">投影片把全 0 段寫成空白（如 2001:::dfca::cd3f），標準寫法保留單一 0。</p>
 <h4>位址數量（ch8 p71、p84）</h4>
-<p>IPv4 32 bits，2³² 約 43 億；IANA 整塊發放，實際只用約 14%，卻已無位址可分給新組織。IPv6 128 bits，2¹²⁸ 個，成長會在 IPv6，但目前流量仍很少。</p>
+<p>IPv4 32 bits，2³² 約 43 億；IANA（網際網路號碼分配局）整塊發放，實際只用約 14%，卻已無位址可分給新組織。IPv6 128 bits，2¹²⁸ 個，成長會在 IPv6，但目前流量仍很少。</p>
 <h4>TCP vs UDP（ch8 p95–100）</h4>
 <table>
 <tr><th></th><th>TCP</th><th>UDP</th></tr>
-<tr><td>分段</td><td>把應用訊息切成 <b>segments</b>，每段一個 IP packet</td><td>不分段，整個訊息要塞進一個 datagram（最大約 65,536 octets）</td></tr>
-<tr><td>可靠</td><td><b>Sequence number</b> 重組；收到正確 segment 回 <b>ACK</b></td><td>沒有序號、沒有 ACK，簡單</td></tr>
-<tr><td>開啟</td><td><b>3-way handshake</b>：SYN → SYN/ACK → ACK</td><td>不需要</td></tr>
+<tr><td>分段</td><td>把應用訊息切成 <b>segments</b>（區段），每段一個 IP packet（封包）</td><td>不分段，整個訊息要塞進一個 datagram（資料包，最大約 65,536 octets）</td></tr>
+<tr><td>可靠</td><td><b>Sequence number</b>（序號）重組；收到正確 segment（區段）回 <b>ACK</b>（確認）</td><td>沒有序號、沒有 ACK，簡單</td></tr>
+<tr><td>開啟</td><td><b>3-way handshake</b>（三向交握）：SYN → SYN/ACK → ACK</td><td>不需要</td></tr>
 <tr><td>關閉</td><td>正常：雙方各送 FIN、各回 ACK；突然：<b>RST</b> 立即關閉，對方不回 ACK</td><td>不需要</td></tr>
 </table>
 </div>
@@ -716,7 +716,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 <li>正確收到就回 <b>ACK</b>（acknowledgement number 指出確認哪一段）；傳送端等不到 ACK 就<b>重送</b>。</li>
 <li>結束時各送 FIN、各回 ACK。</li>
 </ol>
-<p><b>為什麼不每層都 reliable</b>：IP header checksum 發現錯誤只會<b>丟棄、不重送</b>，所以 internet 層仍不可靠（ch8 p69）。錯誤修正很貴，每一跳都做會讓 switch、router 變貴變慢；錯誤很少發生；只要兩端 host 的 TCP 做一次 end-to-end 修正，就能補回下層所有錯誤；VoIP 等即時應用寧可不重送，用 UDP。</p>
+<p><b>為什麼不每層都 reliable</b>：IP header checksum 發現錯誤只會<b>丟棄、不重送</b>，所以 internet 層仍不可靠（ch8 p69）。錯誤修正很貴，每一跳都做會讓 switch（交換器）、router 變貴變慢；錯誤很少發生；只要兩端 host（主機）的 TCP 做一次 end-to-end（端對端）修正，就能補回下層所有錯誤；VoIP（網路電話）等即時應用寧可不重送，用 UDP。</p>
 <h4>名詞對照</h4>
 <table>
 <tr><th>名詞</th><th>重點</th></tr>
@@ -729,8 +729,8 @@ Router 三步驟 routing decision（ch8 p34–51）
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
 <li>是非題 期中 106・114：connectionless protocol 每個訊息都有序號 → X（序號是 connection-oriented 的 TCP）。</li>
-<li>是非題：IPv6 拿掉 TTL → X（Hop Limit）；TTL 由 host 設定、每台 router 減 1 → O；Protocol field 說明 data field 內容 → O。</li>
-<li>DSCP 6 bits + ECN 2 bits = 舊版投影片的 Diff-Serv 8 bits。</li>
+<li>是非題：IPv6 拿掉 TTL（存活時間） → X（Hop Limit）；TTL 由 host 設定、每台 router 減 1 → O；Protocol field（協定欄位）說明 data field 內容 → O。</li>
+<li>DSCP 6 bits + ECN（明確壅塞通知） 2 bits = 舊版投影片的 Diff-Serv 8 bits。</li>
 </ul>
 </div></details>
 </div>
@@ -738,125 +738,125 @@ Router 三步驟 routing decision（ch8 p34–51）
 </section>
 <section class="chap" id="c9"><h2>ch9　TCP/IP 管理</h2>
 <article class="card" id="vpn">
-<header class="ch"><h3>VPN：IPsec transport／tunnel、IPsec vs SSL/TLS</h3></header>
+<header class="ch"><h3>VPN（虛擬私人網路）：IPsec（IP 安全協定） transport／tunnel、IPsec vs SSL/TLS（安全通訊端層／傳輸層安全）</h3></header>
 <div class="card-b">
 <ul class="ask">
 <li><span class="y">100</span>說明 IPsec VPN 及 SSL/TLS VPN 的特性，並比較兩者之優缺點。<span class="p">20%</span></li>
-<li><span class="y">104</span>說明 IPsec transport mode 及 tunnel mode。／比較 IPsec 和 SSL/TLS VPN 的優缺點。（兩題）</li>
+<li><span class="y">104</span>說明 IPsec transport mode（傳輸模式）及 tunnel mode（通道模式）。／比較 IPsec 和 SSL/TLS VPN 的優缺點。（兩題）</li>
 <li><span class="y">106</span>Describe the functions and types of VPN, and then explain the difference between tunnel mode and transport mode in detail.<span class="p">15%</span></li>
 </ul>
 <div class="ans">
 <h4>VPN 功能與類型（106）</h4>
 <p>VPN 是在不受信任的網路（Internet、無線網路）上以<b>密碼學保護</b>的通訊，別人看不到內容所以是 private（ch9 p50）。</p>
 <ul>
-<li><b>Remote access VPN</b>：遠端使用者連到公司站點的 VPN gateway（ch9 p51）。</li>
-<li><b>Site-to-site VPN</b>：保護兩站點間所有流量，兩端 gateway 負責加解密（ch9 p52）。</li>
-<li><b>Host-to-host VPN</b>：兩台主機間直接保護。</li>
+<li><b>Remote access VPN</b>（遠端存取 VPN）：遠端使用者連到公司站點的 VPN gateway（VPN 閘道）（ch9 p51）。</li>
+<li><b>Site-to-site VPN</b>（站對站 VPN）：保護兩站點間所有流量，兩端 gateway（閘道）負責加解密（ch9 p52）。</li>
+<li><b>Host-to-host VPN</b>（主機對主機 VPN）：兩台主機間直接保護。</li>
 </ul>
 
 <h4>Transport mode vs Tunnel mode</h4>
 <table>
 <tr><th></th><th>Transport mode</th><th>Tunnel mode</th></tr>
-<tr><td>保護範圍</td><td><b>Host 到 host</b> 整段，Internet 與站點內部都受保護</td><td>只保護 <b>兩個 IPsec gateway 之間</b>（Internet 那段），站點內部不保護</td></tr>
+<tr><td>保護範圍</td><td><b>Host（主機）到 host</b> 整段，Internet（網際網路）與站點內部都受保護</td><td>只保護 <b>兩個 IPsec gateway（IPsec 閘道）之間</b>（Internet 那段），站點內部不保護</td></tr>
 <tr><td>設定</td><td>每台 host 都要數位憑證與設定</td><td>只有兩個 gateway 要設定</td></tr>
 <tr><td>安全性</td><td>較好，但防火牆讀不到加密流量</td><td>較差</td></tr>
 <tr><td>成本</td><td>較高</td><td>較低</td></tr>
 </table>
-<p>雙方以 <b>Security Association（SA）</b>約定安全方法，兩方向的 SA 可以不同；<b>IPsec policy server</b> 集中規定哪些 SA 允許使用（ch9 p60–61）。</p>
+<p>雙方以 <b>Security Association（安全關聯）（SA）</b>約定安全方法，兩方向的 SA 可以不同；<b>IPsec policy server</b>（IPsec 政策伺服器）集中規定哪些 SA 允許使用（ch9 p60–61）。</p>
 
 <h4>IPsec vs SSL/TLS VPN</h4>
 <table>
 <tr><th></th><th>IPsec</th><th>SSL/TLS</th></tr>
 <tr><td>運作層級</td><td>第 3 層（internet）</td><td>第 4 層（transport）</td></tr>
-<tr><td>內建於瀏覽器、web／mail server，幾乎免費</td><td>否</td><td>是</td></tr>
+<tr><td>內建於瀏覽器、web／mail server（伺服器），幾乎免費</td><td>否</td><td>是</td></tr>
 <tr><td>保護任何應用</td><td><b>是</b>（也保護 transport header 與部分 IP header）</td><td><b>否</b>，只保護 SSL/TLS-aware 應用（web、e-mail）</td></tr>
-<tr><td>支援的 VPN</td><td>Host-to-host、remote access、site-to-site</td><td>Host-to-host</td></tr>
-<tr><td>安全強度</td><td>Excellent</td><td>Good</td></tr>
+<tr><td>支援的 VPN</td><td>Host-to-host（主機對主機）、remote access（遠端存取）、site-to-site（站對站）</td><td>Host-to-host</td></tr>
+<tr><td>安全強度</td><td>Excellent（極佳）</td><td>Good（良好）</td></tr>
 <tr><td>集中管理</td><td>可（policy server）</td><td>否</td></tr>
 </table>
 <p><b>一句話</b>：SSL/TLS 便宜、用戶端不用裝東西、相容性好；IPsec 部署與維護成本高、較麻煩，但更安全且能保護所有應用。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>上面是 PPT 的典型部署比較。協定層面：ESP transport 保護上層內容、保留原 IP header；ESP tunnel 保護整個內層 IP 封包並加新的外層 header；AH 只做認證與完整性、不加密。</li>
-<li>Tunnel mode 也可用於 host-to-gateway 或 host-to-host；憑證也可用 pre-shared key 取代。</li>
+<li>上面是 PPT 的典型部署比較。協定層面：ESP（封裝安全酬載） transport 保護上層內容、保留原 IP（網際網路協定） header（標頭）；ESP tunnel 保護整個內層 IP 封包並加新的外層 header；AH（認證標頭）只做認證與完整性、不加密。</li>
+<li>Tunnel mode 也可用於 host-to-gateway（主機對閘道）或 host-to-host；憑證也可用 pre-shared key（預先共用金鑰）取代。</li>
 <li>是非題：IPsec 對 transport、application 層內容與部分 IP header 提供透明保護 → 課堂答 O；SSL/TLS 能保護所有應用 → X。</li>
 </ul>
 </div></details>
 </div>
 </article>
 <article class="card" id="nettools">
-<header class="ch"><h3>網路管理：SNMP、ICMP、偵錯工具</h3></header>
+<header class="ch"><h3>網路管理：SNMP（簡易網路管理協定）、ICMP（網際網路控制訊息協定）、偵錯工具</h3></header>
 <div class="card-b">
 <ul class="ask">
 <li><span class="y">95</span>任舉三種網路管理的工具（含網路偵錯），並扼要說明其功能。</li>
 <li><span class="y">99</span>除了 Wireshark 以外，列出二個和網路管理（含偵錯／診斷）有關的工具程式並說明功能。<span class="p">10%</span></li>
-<li><span class="y mid">期中 104</span>具體說明 Simple Network Management Protocol（SNMP）。</li>
+<li><span class="y mid">期中 104</span>具體說明 Simple Network Management Protocol（簡易網路管理協定，SNMP）。</li>
 </ul>
 <div class="ans">
 <ul>
-<li><b>ping</b>：用 ICMP echo request／echo reply；有回應可確認對方可達，並估計往返延遲。</li>
-<li><b>traceroute（tracert）</b>：利用 ICMP 錯誤訊息，列出沿途有回應的每個跳點，判斷問題出在哪一段。</li>
-<li><b>SNMP 網管軟體</b>：manager 對各設備上的 agent 送 Get／Set、接收回應，agent 出問題主動送 <b>trap</b>，資料存在 <b>MIB</b>；視覺化程式描繪網路、做故障排除（細節見下）。</li>
-<li><b>WhatsUp Gold Visual TraceRoute</b>：把路由追蹤畫成拓樸圖，可用 ICMP、UDP、TCP 追蹤，找出錯區段與頻寬瓶頸。</li>
-<li><b>Cisco Network Assistant</b>：設定 switch port（VLAN、ACL、Spanning Tree、Port Security、QoS），監控頻寬、錯誤數、溫度、PoE、CPU 與記憶體。</li>
+<li><b>ping</b>（連通測試）：用 ICMP echo request（回應請求）／echo reply（回應回覆）；有回應可確認對方可達，並估計往返延遲。</li>
+<li><b>traceroute（路由追蹤，tracert）</b>：利用 ICMP 錯誤訊息，列出沿途有回應的每個跳點，判斷問題出在哪一段。</li>
+<li><b>SNMP 網管軟體</b>：manager（管理端）對各設備上的 agent（代理程式）送 Get（讀取）／Set（設定）、接收回應，agent 出問題主動送 <b>trap</b>（告警），資料存在 <b>MIB</b>（管理資訊庫）；視覺化程式描繪網路、做故障排除（細節見下）。</li>
+<li><b>WhatsUp Gold Visual TraceRoute</b>：把路由追蹤畫成拓樸圖，可用 ICMP、UDP（使用者資料包協定）、TCP（傳輸控制協定）追蹤，找出錯區段與頻寬瓶頸。</li>
+<li><b>Cisco Network Assistant</b>：設定 switch port（交換器埠，VLAN、ACL、Spanning Tree、Port Security、QoS），監控頻寬、錯誤數、溫度、PoE（乙太網路供電）、CPU 與記憶體。</li>
 </ul>
 </div>
 <div class="ans">
 <h4>SNMP（ch9 p40–48）</h4>
-<div class="flow"><span>Manager</span><i>─ Get／Set ─▸</i><span>Agent（在 managed device 上）</span><i>─ Response／Trap ─▸</i><span>Manager → MIB</span></div>
+<div class="flow"><span>Manager</span><i>─ Get／Set ─▸</i><span>Agent（在 managed device 上）</span><i>─ Response（回應）／Trap ─▸</i><span>Manager → MIB</span></div>
 <table>
 <tr><th>元素</th><th>說明</th></tr>
 <tr><td>Manager</td><td>收集資料，放進 MIB</td></tr>
-<tr><td>Managed device／Agent</td><td>Agent 代表設備與 manager 溝通</td></tr>
-<tr><td>MIB</td><td>存放收集來的資訊；可指 manager 上的資料庫，也可指資料庫 schema</td></tr>
-<tr><td>Objects</td><td>關於設備的<b>特定資料</b>（routing table 列數、因資源不足丟棄的封包數），<b>不是</b>設備本身；分 system、IP/TCP/UDP/ICMP、interface 三類</td></tr>
+<tr><td>Managed device（受管設備）／Agent</td><td>Agent 代表設備與 manager 溝通</td></tr>
+<tr><td>MIB</td><td>存放收集來的資訊；可指 manager 上的資料庫，也可指資料庫 schema（結構描述）</td></tr>
+<tr><td>Objects（物件）</td><td>關於設備的<b>特定資料</b>（routing table 列數、因資源不足丟棄的封包數），<b>不是</b>設備本身；分 system、IP/TCP/UDP/ICMP、interface 三類</td></tr>
 </table>
 <ul>
 <li>訊息：<b>Get</b>（取資料）、<b>Set</b>（改設備運作）、<b>Response</b>、<b>Trap</b>（agent 主動告警）。</li>
 <li>用 <b>UDP</b>，減少網路負擔。</li>
 <li><b>Set 很危險</b>：被攻擊者利用就能改設定，很多公司關掉 Set，代價是不能遠端管理。</li>
-<li>SNMPv1 所有設備共用一個 <b>community string</b>（差）；SNMPv3 每對 manager–agent 有不同密碼（好）。</li>
+<li>SNMPv1 所有設備共用一個 <b>community string</b>（社群字串）（差）；SNMPv3 每對 manager–agent 有不同密碼（好）。</li>
 <li>報表、診斷工具不在標準內，由視覺化程式廠商加上，是挑選網管產品的關鍵。</li>
 </ul>
 <h4>ICMP（ch9 p73–78）</h4>
-<p>處理不同主機或 router 的 internet 層程序之間的<b>監督訊息</b>：ping 用 echo request／reply，知道對方在線與往返延遲；error advisement 訊息幫助診斷，但<b>不帶來可靠性</b>；traceroute 利用 TTL 逾時的 ICMP 訊息列出沿途 router。</p>
+<p>處理不同主機或 router（路由器）的 internet（網際網路）層程序之間的<b>監督訊息</b>：ping 用 echo request／reply，知道對方在線與往返延遲；error advisement（錯誤通報）訊息幫助診斷，但<b>不帶來可靠性</b>；traceroute 利用 TTL（存活時間）逾時的 ICMP 訊息列出沿途 router。</p>
 </div>
 </div>
 </article>
 <article class="card" id="dns">
-<header class="ch"><h3>DNS：用途、查詢流程、正解反解</h3></header>
+<header class="ch"><h3>DNS（網域名稱系統）：用途、查詢流程、正解反解</h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y">95</span>（看圖）說明設定 DNS server 的目的。（同題另見子網路遮罩、預設閘道）</li>
+<li><span class="y">95</span>（看圖）說明設定 DNS server（DNS 伺服器）的目的。（同題另見子網路遮罩、預設閘道）</li>
 <li><span class="y">110</span>DNS 正解反解是什麼，有什麼用途？<span class="p">10%</span></li>
 </ul>
 <div class="ans">
-<p>DNS 是把網域名稱對應到 IP 位址的<b>分散式資料庫</b>，例如 google.com ↔ 216.58.211.142。實際上是 Internet 的<b>通用命名系統</b>，不只提供 IP。</p>
+<p>DNS 是把網域名稱對應到 IP（網際網路協定）位址的<b>分散式資料庫</b>，例如 google.com ↔ 216.58.211.142。實際上是 Internet（網際網路）的<b>通用命名系統</b>，不只提供 IP。</p>
 <table>
 <tr><th></th><th>正解 Forward lookup</th><th>反解 Reverse lookup</th></tr>
 <tr><td>方向</td><td>網域名稱 → IP</td><td>IP → 網域名稱</td></tr>
-<tr><td>紀錄</td><td>A（IPv4）／AAAA（IPv6）</td><td>PTR（in-addr.arpa）</td></tr>
+<tr><td>紀錄</td><td>A（IPv4）／AAAA（IPv6）</td><td>PTR（指標紀錄）（in-addr.arpa）</td></tr>
 <tr><td>用途</td><td>瀏覽網站、寄 e-mail 前先查出對方 IP</td><td>郵件伺服器檢查來源 IP 是否合法可信；網管看流量日誌、診斷問題</td></tr>
 </table>
 <h4>查詢流程</h4>
-<div class="flow"><span>① Host 問 local DNS server</span><i>→</i><span>② 沒資料就問 authoritative DNS server</span><i>→</i><span>③ 回傳 IP</span><i>→</i><span>④ local DNS server 回給 host</span></div>
-<p class="src">課本例：PC 查 dakine.pukanui.com → hawaii.edu 的 DNS server → 權威 DNS server → 回傳。權威伺服器回給 local DNS server，不直接回 client；永遠由 <b>local DNS server</b> 回覆 host（ch9 p25–28）。</p>
+<div class="flow"><span>① Host（主機）問 local DNS server（本地 DNS 伺服器）</span><i>→</i><span>② 沒資料就問 authoritative DNS server（權威 DNS 伺服器）</span><i>→</i><span>③ 回傳 IP</span><i>→</i><span>④ local DNS server 回給 host</span></div>
+<p class="src">課本例：PC 查 dakine.pukanui.com → hawaii.edu 的 DNS server → 權威 DNS server → 回傳。權威伺服器回給 local DNS server，不直接回 client（用戶端）；永遠由 <b>local DNS server</b> 回覆 host（ch9 p25–28）。</p>
 <h4>網域階層（ch9 p29–35）</h4>
-<div class="flow"><span>Root（13 個 root server）</span><i>→</i><span>TLD</span><i>→</i><span>Second-level（microsoft.com）</span><i>→</i><span>Subdomain／subnet</span><i>→</i><span>Host</span></div>
+<div class="flow"><span>Root（根）（13 個 root server）</span><i>→</i><span>TLD（頂級網域）</span><i>→</i><span>Second-level（第二層網域，microsoft.com）</span><i>→</i><span>Subdomain（子網域）／subnet（子網路）</span><i>→</i><span>Host</span></div>
 <ul>
-<li><b>Domain</b>：組織控制下的一群資源（router、網路、host），例如 www.ncu.edu.tw。</li>
-<li>TLD 兩種：<b>generic</b>（.com、.edu、.gov，表示組織類型）與 <b>country</b>（.au、.ie、.ch）。gTLD 以前數量受嚴格限制，2012 起任何人或公司都能申請管理新的 gTLD。</li>
+<li><b>Domain</b>（網域）：組織控制下的一群資源（router、網路、host），例如 www.ncu.edu.tw。</li>
+<li>TLD 兩種：<b>generic</b>（通用，.com、.edu、.gov，表示組織類型）與 <b>country</b>（國家，.au、.ie、.ch）。gTLD（通用頂級網域）以前數量受嚴格限制，2012 起任何人或公司都能申請管理新的 gTLD。</li>
 <li>公司都想要 second-level 網域名稱，競爭激烈。</li>
 </ul>
-<h4>CDN 與 DNS（ch9 p36–38）</h4>
-<p>CDN（如 Akamai）替每個內容供應者建立新網域（a128.g.akamai.net），CDN 的 DNS server 是這些網域的<b>權威伺服器</b>；內容供應者把網頁內嵌的 URL 改指向新網域（Akamaize）。使用者查詢時由 CDN 的 DNS 回覆較近的快取伺服器位址。</p>
+<h4>CDN（內容傳遞網路）與 DNS（ch9 p36–38）</h4>
+<p>CDN（如 Akamai）替每個內容供應者建立新網域（a128.g.akamai.net），CDN 的 DNS server 是這些網域的<b>權威伺服器</b>；內容供應者把網頁內嵌的 URL（網址）改指向新網域（Akamaize）。使用者查詢時由 CDN 的 DNS 回覆較近的快取伺服器位址。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
 <li>單靠 PTR 無法證明身分（由 IP 擁有者設定），郵件伺服器通常再用正解確認對回同一 IP。</li>
 <li>沒有快取時可能依序問 root → TLD → 權威伺服器。</li>
-<li>是非題：Root DNS server 只有一台、ICANN 管 → X（13 個邏輯名稱，每個多處實體部署）；DNS 不限於提供 IP → O；domain 是組織控制下的一群資源 → O。</li>
+<li>是非題：Root DNS server（根 DNS 伺服器）只有一台、ICANN（網際網路名稱與號碼指配機構）管 → X（13 個邏輯名稱，每個多處實體部署）；DNS 不限於提供 IP → O；domain 是組織控制下的一群資源 → O。</li>
 </ul>
 </div></details>
 </div>
@@ -865,21 +865,21 @@ Router 三步驟 routing decision（ch8 p34–51）
 <header class="ch"><h3>子網路遮罩與預設閘道</h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y">95</span>（看圖）說明設定 subnet mask、default gateway、DNS server 的目的。</li>
+<li><span class="y">95</span>（看圖）說明設定 subnet mask（子網路遮罩）、default gateway（預設閘道）、DNS server（DNS 伺服器）的目的。</li>
 <li><span class="y">98</span>闡述子網路遮罩與預設閘道的功用，如果設定錯誤會帶來什麼影響？<span class="p">15%</span></li>
 </ul>
 <div class="ans">
 <table>
 <tr><th></th><th>功用</th><th>設錯的影響</th></tr>
-<tr><td>Subnet mask</td><td>區分 IP 的 network（含 subnet）部分與 host 部分，判斷目的地<b>是否在同一子網路</b></td><td>主機會誤判某些電腦在同一子網路，封包不送 gateway → 與部分鄰近網路無法通訊（遠端可能仍可）</td></tr>
+<tr><td>Subnet mask</td><td>區分 IP（網際網路協定）的 network（含 subnet）部分與 host（主機）部分，判斷目的地<b>是否在同一子網路</b></td><td>主機會誤判某些電腦在同一子網路，封包不送 gateway（閘道） → 與部分鄰近網路無法通訊（遠端可能仍可）</td></tr>
 <tr><td>Default gateway</td><td>目的地<b>不在</b>本子網路時，把封包交給它（router）轉送出去</td><td>只能和同網段主機通訊，連不到部分或全部遠端網路</td></tr>
 <tr><td>DNS server</td><td>把使用者輸入的主機名稱查成 IP</td><td>只能用 IP 連線，打網址連不上</td></tr>
 </table>
-<p><b>兩者關係</b>：先用 mask 判斷是不是同網段，不是才交給預設閘道。</p>
+<p><b>兩者關係</b>：先用 mask（遮罩）判斷是不是同網段，不是才交給預設閘道。</p>
 </div>
 <div class="ans">
 <h4>子網路規劃計算（ch9 p5–12）</h4>
-<p>IPv4 = network＋subnet＋host 共 32 bits。Network part 由 ISP 或號碼管理機構給；剩下的 bits 由公司分成 subnet 與 host：subnet 越多、每個 subnet 的 host 越少，反之亦然。光看位址看不出各部分多長，所以需要 mask（ch8 p18）。</p>
+<p>IPv4 = network＋subnet（子網路）＋host 共 32 bits。Network part 由 ISP（網際網路服務供應商）或號碼管理機構給；剩下的 bits 由公司分成 subnet 與 host：subnet 越多、每個 subnet 的 host 越少，反之亦然。光看位址看不出各部分多長，所以需要 mask（ch8 p18）。</p>
 <p>N bits 可表示 <b>2<sup>N</sup> − 2</b> 個 subnet 或 host：減 2 是因為不能全 0 或全 1。</p>
 <table>
 <tr><th>Network</th><th>公司可分配</th><th>Subnet／Host</th><th>Subnets</th><th>Hosts／subnet</th></tr>
@@ -891,7 +891,7 @@ Router 三步驟 routing decision（ch8 p34–51）
 <tr><td>20</td><td>12</td><td><b>6／6</b></td><td><b>62</b></td><td><b>62</b></td></tr>
 </table>
 <p class="src">粗體兩列是投影片練習題（p11–12）的答案。</p>
-<p>分割子網路後就有 <b>border router</b>（連不同網路）與 <b>internal router</b>（連子網路），也能減少廣播與封包被 sniff 的範圍（ch8 p16）。</p>
+<p>分割子網路後就有 <b>border router</b>（邊界路由器，連不同網路）與 <b>internal router</b>（內部路由器，連子網路），也能減少廣播與封包被 sniff（監聽）的範圍（ch8 p16）。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul><li>主機數 = 2<sup>host bits</sup> − 2；遮罩 24 個 1 → 2⁸ − 2 = <b>254</b>。</li><li>私有 IP：10.x.x.x、172.16–31.x.x、192.168.x.x。</li></ul>
@@ -899,29 +899,29 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 </article>
 <article class="card" id="nat">
-<header class="ch"><h3>NAT 與私有 IP</h3></header>
+<header class="ch"><h3>NAT（網路位址轉換）與私有 IP（網際網路協定）</h3></header>
 <div class="card-b">
 <div class="ans">
 <h4>運作（ch9 p14–18）</h4>
 <ol>
-<li>內部 client 送出封包，NAT firewall 把<b>真實</b>來源 IP 與 port 記進轉換表。</li>
+<li>內部 client（用戶端）送出封包，NAT firewall（NAT 防火牆）把<b>真實</b>來源 IP 與 port（埠）記進轉換表。</li>
 <li>把來源 IP、port 換成<b>假的外部</b> IP 與 port 再送出。</li>
 <li>回應進來時查表，反向換回內部 IP 與 port。</li>
 </ol>
 <h4>特性與用途（ch9 p19–20）</h4>
 <ul>
-<li><b>Transparent</b>：內外主機都不知道有 NAT，主機不必改，全由 NAT firewall 處理。</li>
-<li><b>安全</b>：外部攻擊者用 sniffer 只能看到假的外部 IP，打不到內部主機。</li>
-<li><b>擴充位址</b>：每個外部 IP 約有 4,000 個 ephemeral port，可對應約 4,000 條外部連線；254 個 IP × 4,000 ≈ 一百萬條。</li>
+<li><b>Transparent</b>（透明）：內外主機都不知道有 NAT，主機不必改，全由 NAT firewall 處理。</li>
+<li><b>安全</b>：外部攻擊者用 sniffer（封包監聽器）只能看到假的外部 IP，打不到內部主機。</li>
+<li><b>擴充位址</b>：每個外部 IP 約有 4,000 個 ephemeral port（臨時埠），可對應約 4,000 條外部連線；254 個 IP × 4,000 ≈ 一百萬條。</li>
 </ul>
 <h4>私有 IP（ch9 p21）</h4>
-<p>只能在公司內部使用，不能上 Internet：<code>10.x.x.x</code>、<code>172.16.x.x–172.31.x.x</code>、<code>192.168.x.x</code>（最常見）。</p>
+<p>只能在公司內部使用，不能上 Internet（網際網路）：<code>10.x.x.x</code>、<code>172.16.x.x–172.31.x.x</code>、<code>192.168.x.x</code>（最常見）。</p>
 <h4>問題（ch9 p22）</h4>
-<p>IPsec、VoIP 等協定在 NAT 下可能難以實作，選產品時要仔細評估 work-around。</p>
+<p>IPsec（IP 安全協定）、VoIP（網路電話）等協定在 NAT 下可能難以實作，選產品時要仔細評估 work-around（變通方案）。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>是非題 106：NAT is non-transparent → X；110：NAT is transparent → O。</li>
+<li>是非題 106：NAT is non-transparent（不透明） → X；110：NAT is transparent → O。</li>
 <li>投影片寫 248 個 IP，算式卻用 254，作答寫算式與「約一百萬」即可。</li>
 </ul>
 </div></details>
@@ -930,65 +930,65 @@ Router 三步驟 routing decision（ch8 p34–51）
 </section>
 <section class="chap" id="c10"><h2>投影片外・課本 ch10–11</h2>
 <article class="card" id="wancore">
-<header class="ch"><h3>WAN core：Leased line／Carrier Ethernet／MPLS</h3></header>
+<header class="ch"><h3>WAN core（廣域網路骨幹）：Leased line（專線）／Carrier Ethernet（電信級乙太網路）／MPLS（多協定標籤交換）</h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y">98</span>WAN 有三層，三層服務的內容各為何？為何會有這樣的演進？<span class="p">15%</span></li>
+<li><span class="y">98</span>WAN（廣域網路）有三層，三層服務的內容各為何？為何會有這樣的演進？<span class="p">15%</span></li>
 <li><span class="y">104</span>名詞解釋：Carrier Ethernet。／介紹 MPLS，說明它的優點，並舉一個實際例子。</li>
 <li><span class="y">106</span>WAN core can be built by three alternative technologies: leased line, carrier Ethernet and MPLS. Please compare these alternatives in detail.<span class="p">15%</span></li>
 <li><span class="y">107</span>同 106（一字不差）。</li>
-<li><span class="y mid">期中 102</span>名詞比較：Circuit switching vs. Packet switching。</li>
+<li><span class="y mid">期中 102</span>名詞比較：Circuit switching（電路交換） vs. Packet switching（封包交換）。</li>
 </ul>
 <div class="ans">
 <h4>三方案比較（106、107 原題）</h4>
 <table>
 <tr><th></th><th>Leased line</th><th>Carrier Ethernet</th><th>MPLS</th></tr>
-<tr><td>概念</td><td>向業者租<b>點對點專屬線路</b>，業者保留連線與頻寬、保證可用（T1、T3）</td><td>以 Ethernet 技術提供的 <b>PSDN</b> 服務；<b>E-Line</b> 點對點、<b>E-LAN</b> 把 LAN 延伸成多點互連</td><td>業者以 traffic engineering 預先建立 label switched path，封包加 <b>label</b>，沿途依 label 轉送、不必每次查整張 routing table</td></tr>
-<tr><td>拓樸</td><td>點對點，多據點要拉很多條</td><td>接到最近的 POP，雲內互連</td><td>業者網路內互連，可提供 L2 或 L3 服務</td></tr>
+<tr><td>概念</td><td>向業者租<b>點對點專屬線路</b>，業者保留連線與頻寬、保證可用（T1、T3）</td><td>以 Ethernet（乙太網路）技術提供的 <b>PSDN</b>（公用封包交換數據網路）服務；<b>E-Line</b> 點對點、<b>E-LAN</b>（多點乙太網路服務）把 LAN（區域網路）延伸成多點互連</td><td>業者以 traffic engineering（流量工程）預先建立 label switched path（標籤交換路徑），封包加 <b>label</b>（標籤），沿途依 label 轉送、不必每次查整張 routing table（路由表）</td></tr>
+<tr><td>拓樸</td><td>點對點，多據點要拉很多條</td><td>接到最近的 POP（業者接入點），雲內互連</td><td>業者網路內互連，可提供 L2 或 L3 服務</td></tr>
 <tr><td>管理</td><td>公司自己規劃管理</td><td colspan="2">主要由業者管理</td></tr>
 <tr><td>成本</td><td>最高，沒流量也付費</td><td>較低，規模經濟、價錢好談</td><td>依方案而定</td></tr>
-<tr><td>速度／QoS</td><td>頻寬專屬、穩定、永遠連線</td><td>快（100M～10G），可隨時調整速度</td><td>可依流量等級給 QoS（依 SLA）</td></tr>
+<tr><td>速度／QoS（服務品質）</td><td>頻寬專屬、穩定、永遠連線</td><td>快（100M～10G），可隨時調整速度</td><td>可依流量等級給 QoS（依 SLA）</td></tr>
 </table>
 
 <h4>MPLS（104）</h4>
-<p>傳統 router 即使下一個封包去同一個目的地，也要從頭查 routing table。MPLS 在通訊開始前先決定好路徑（label-switched path），在 IP header 前加上 <b>MPLS label</b>；沿途 label-switching router 只看 label 就知道從哪個 interface 送出；最後一台把 label 移除。</p>
-<div class="flow"><span>Frame header</span><span style="border-color:var(--a);background:var(--a-bg)">MPLS label</span><span>IP header</span><span>…</span></div>
+<p>傳統 router（路由器）即使下一個封包去同一個目的地，也要從頭查 routing table。MPLS 在通訊開始前先決定好路徑（label-switched path），在 IP（網際網路協定） header（標頭）前加上 <b>MPLS label</b>（MPLS 標籤）；沿途 label-switching router（標籤交換路由器）只看 label 就知道從哪個 interface 送出；最後一台把 label 移除。</p>
+<div class="flow"><span>Frame（訊框） header</span><span style="border-color:var(--a);background:var(--a-bg)">MPLS label</span><span>IP header</span><span>…</span></div>
 <ul>
-<li><b>課本三大優點</b>：① 大幅減少每台 router 的工作，降低 router 成本 ② 可依封包的 QoS 需求指定不同路徑 ③ <b>Traffic engineering</b>，例如 load balancing，把壅塞鏈路的流量移到其他路線。</li>
+<li><b>課本三大優點</b>：① 大幅減少每台 router 的工作，降低 router 成本 ② 可依封包的 QoS 需求指定不同路徑 ③ <b>Traffic engineering</b>，例如 load balancing（負載平衡），把壅塞鏈路的流量移到其他路線。</li>
 <li>Label header 為 <b>32 bits</b>，插在 frame header 之後、IP header 之前；MPLS 對來源與目的主機<b>透明</b>。</li>
-<li><b>限制</b>：整個 label-switched 網路需要<b>單一管理者</b>，所以無法擴及整個 Internet，企業通常向業者購買。</li>
-<li><b>例子</b>：企業向電信業者買 MPLS VPN，總公司與各分支接上業者 MPLS 網路，語音、視訊會議、交易資料標不同服務等級，取代多條專線。</li>
+<li><b>限制</b>：整個 label-switched 網路需要<b>單一管理者</b>，所以無法擴及整個 Internet（網際網路），企業通常向業者購買。</li>
+<li><b>例子</b>：企業向電信業者買 MPLS VPN（MPLS 虛擬私人網路），總公司與各分支接上業者 MPLS 網路，語音、視訊會議、交易資料標不同服務等級，取代多條專線。</li>
 </ul>
 
 <h4>Carrier Ethernet（104 名詞）</h4>
-<p>基於 PSDN、以 Ethernet 技術在不同 LAN 之間傳輸的業者服務，省下專線數量。E-Line 點對點像租用線路；E-LAN 把 LAN 延伸到 WAN、多點對多點。課本列五項吸引力：<b>Cost</b>（便宜、站點只要插上 Ethernet switch port，不用學新技術）、<b>Speed</b>（100 Mbps／1 Gbps／10 Gbps）、<b>Speed agility</b>（年底尖峰等可快速調整頻寬）、<b>QoS</b>（保證速度、可用率、延遲、jitter、遺失）、<b>Security</b>（沒有加密，但不同客戶流量分開）。原名 Metro Ethernet，由 MEF 標準化，是目前唯一快速成長的 PSDN 技術。</p>
+<p>基於 PSDN、以 Ethernet 技術在不同 LAN 之間傳輸的業者服務，省下專線數量。E-Line 點對點像租用線路；E-LAN 把 LAN 延伸到 WAN、多點對多點。課本列五項吸引力：<b>Cost</b>（成本，便宜、站點只要插上 Ethernet switch port，不用學新技術）、<b>Speed</b>（速度）（100 Mbps／1 Gbps／10 Gbps）、<b>Speed agility</b>（速度彈性，年底尖峰等可快速調整頻寬）、<b>QoS</b>（保證速度、可用率、延遲、jitter、遺失）、<b>Security</b>（安全，沒有加密，但不同客戶流量分開）。原名 Metro Ethernet（都會乙太網路），由 MEF（都會乙太網路論壇）標準化，是目前唯一快速成長的 PSDN 技術。</p>
 
 <h4>WAN 三層服務與演進（98）</h4>
 <table>
 <tr><th>服務</th><th>內容</th></tr>
-<tr><td>Leased lines</td><td>專屬通訊路徑，保留頻寬、保證可用；昂貴，沒流量也一直連著</td></tr>
+<tr><td>Leased lines（專線）</td><td>專屬通訊路徑，保留頻寬、保證可用；昂貴，沒流量也一直連著</td></tr>
 <tr><td>電路交換</td><td>先建立兩端路徑，用完才釋放；簡便可靠</td></tr>
-<tr><td>封包交換</td><td>store and forward，不需事先建路徑；設備忙就暫存緩衝區</td></tr>
+<tr><td>封包交換</td><td>store and forward（儲存轉送），不需事先建路徑；設備忙就暫存緩衝區</td></tr>
 </table>
-<p>另一種解讀（依 OSI 層）：L1 專線（公司自管）→ L2 PSDN（Frame Relay、ATM、Carrier Ethernet，接 POP）→ L3 業者 IP 路由／L3 VPN。<b>演進原因</b>：專線兩兩互連太貴、管理負擔大；交給業者共用網路有規模經濟、任意據點互連、速度可彈性調整，越往上層企業管理負擔越少。</p>
+<p>另一種解讀（依 OSI 層）：L1 專線（公司自管）→ L2 PSDN（Frame Relay、ATM、Carrier Ethernet，接 POP）→ L3 業者 IP 路由／L3 VPN（虛擬私人網路）。<b>演進原因</b>：專線兩兩互連太貴、管理負擔大；交給業者共用網路有規模經濟、任意據點互連、速度可彈性調整，越往上層企業管理負擔越少。</p>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>Carrier WAN 的<b>組成</b>是 CPE、access links、WAN core；WAN core 的<b>替代方案</b>才是 leased line、Carrier Ethernet、MPLS。110 是非題把 ADSL 放進去 → X（ADSL 是接取技術）。</li>
-<li>MPLS 的 QoS「保證」程度要看業者方案與 SLA；業者網路的隔離不等於加密。</li>
+<li>Carrier WAN（電信業者廣域網路）的<b>組成</b>是 CPE（用戶端設備）、access links（接取線路）、WAN core；WAN core 的<b>替代方案</b>才是 leased line、Carrier Ethernet、MPLS。110 是非題把 ADSL（非對稱數位用戶線路）放進去 → X（ADSL 是接取技術）。</li>
+<li>MPLS 的 QoS「保證」程度要看業者方案與 SLA（服務水準協議）；業者網路的隔離不等於加密。</li>
 <li>成本與 QoS 的高低依方案而定，比較表是典型情況。</li>
 </ul>
 </div></details>
 </div>
 </article>
 <article class="card" id="lastmile">
-<header class="ch"><h3>Last mile 與接取技術</h3></header>
+<header class="ch"><h3>Last mile（最後一哩）與接取技術</h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y">95</span>請寫出達成 WAN 的技術有哪些，並詳細說明。</li>
-<li><span class="y">99</span>何謂 last mile problem？列出三種 wired last mile service 及三種 wireless access service，並說明特點。<span class="p">20%</span></li>
+<li><span class="y">95</span>請寫出達成 WAN（廣域網路）的技術有哪些，並詳細說明。</li>
+<li><span class="y">99</span>何謂 last mile problem（最後一哩問題）？列出三種 wired last mile service（有線最後一哩服務）及三種 wireless access service（無線接取服務），並說明特點。<span class="p">20%</span></li>
 <li><span class="y">107</span>說明 last mile 是否是一大問題？並由有線和無線各舉一個例子並說明。</li>
-<li><span class="y mid">期中 102</span>名詞比較：ADSL vs. Cable。</li>
+<li><span class="y mid">期中 102</span>名詞比較：ADSL（非對稱數位用戶線路） vs. Cable（有線電視纜線）。</li>
 </ul>
 <div class="ans">
 <h4>Last mile problem</h4>
@@ -996,19 +996,19 @@ Router 三步驟 routing decision（ch8 p34–51）
 <table>
 <tr><th>有線</th><th>特點</th></tr>
 <tr><td>ADSL</td><td>用既有電話線，不必重拉線所以便宜；非對稱（下載快上傳慢）；可同時講電話與上網</td></tr>
-<tr><td>Cable modem</td><td>用有線電視同軸電纜，比 ADSL 快；附近用戶共用頻寬，尖峰變慢</td></tr>
+<tr><td>Cable modem（纜線數據機）</td><td>用有線電視同軸電纜，比 ADSL 快；附近用戶共用頻寬，尖峰變慢</td></tr>
 <tr><td>光纖到府 FTTH</td><td>最快、頻寬最大；要新佈光纖到每戶，建置成本最高，偏遠地區不實際</td></tr>
 <tr><th>無線</th><th>特點</th></tr>
-<tr><td>Cellular（3G/4G/5G）</td><td>蜂巢式基地台、頻道重複使用、移動時 handoff；5G 高頻覆蓋小、難穿透，要密集建基地台</td></tr>
-<tr><td>WiMAX（802.16）</td><td>都會範圍無線寬頻，距離長，可替代有線 last mile</td></tr>
+<tr><td>Cellular（蜂巢式行動網路）（3G/4G/5G）</td><td>蜂巢式基地台、頻道重複使用、移動時 handoff（換手）；5G 高頻覆蓋小、難穿透，要密集建基地台</td></tr>
+<tr><td>WiMAX（全球互通微波存取）（802.16）</td><td>都會範圍無線寬頻，距離長，可替代有線 last mile</td></tr>
 <tr><td>衛星／Wi-Fi 熱點</td><td>衛星涵蓋偏遠地區但延遲大、貴；熱點便宜但範圍小</td></tr>
 </table>
 <h4>達成 WAN 的接取技術（95）</h4>
 <ul>
 <li><b>撥接</b>：數據機轉類比訊號走電話線，最高約 56 Kbps。</li>
 <li><b>專屬租用線路</b>：同樣線路但專屬，品質可控、成本高。</li>
-<li><b>T-Carrier</b>：分時多工，T1 = 24 × 64 Kbps = 1.544 Mbps。</li>
-<li><b>xDSL</b>：電話線高頻部分傳資料，保留 4 kHz 語音頻道。</li>
+<li><b>T-Carrier</b>（T 載波）：分時多工，T1 = 24 × 64 Kbps = 1.544 Mbps。</li>
+<li><b>xDSL</b>（數位用戶線路）：電話線高頻部分傳資料，保留 4 kHz 語音頻道。</li>
 <li><b>Cable modem</b>：有線電視電纜，上傳 5–42 MHz、下傳 550–750 MHz，共享頻寬。</li>
 </ul>
 </div>
@@ -1021,28 +1021,28 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 </article>
 <article class="card" id="psdn">
-<header class="ch"><h3>PSDN 與專線比較</h3></header>
+<header class="ch"><h3>PSDN（公用封包交換數據網路）與專線比較</h3></header>
 <div class="card-b">
 <ul class="ask">
-<li><span class="y">99</span>何謂 PSDN？與專線相比對企業有何好處？說明兩種 Layer 3 技術的特性：(1) Carrier IP Network (2) VPN<span class="p">15%</span></li>
+<li><span class="y">99</span>何謂 PSDN？與專線相比對企業有何好處？說明兩種 Layer 3 技術的特性：(1) Carrier IP Network（業者 IP 網路） (2) VPN（虛擬私人網路）<span class="p">15%</span></li>
 <li><span class="y">100</span>何謂 PSDN？與專線相比有何好處？課本上使用率成長最高的技術及其特性？<span class="p">20%</span></li>
 </ul>
 <div class="ans">
-<p>專線互連 n 個據點要 <b>n(n−1)/2</b> 條（4 個據點 6 條），非常貴。<b>PSDN</b>（Packet Switched Data Network）像一朵雲：每個據點只拉<b>一條 access line 到業者最近的 POP</b>，就能和雲中所有據點互通，不用管雲裡的 switch、trunk line 怎麼運作。</p>
+<p>專線互連 n 個據點要 <b>n(n−1)/2</b> 條（4 個據點 6 條），非常貴。<b>PSDN</b>（Packet Switched Data Network）像一朵雲：每個據點只拉<b>一條 access line（接取線路）到業者最近的 POP</b>（業者接入點），就能和雲中所有據點互通，不用管雲裡的 switch（交換器）、trunk line（幹線）怎麼運作。</p>
 <ul>
 <li><b>好處</b>：多客戶共用、規模經濟，比專線便宜很多；每據點一條線、管理委外給業者。</li>
-<li><b>成長最快：Metro（Carrier）Ethernet</b>。X.25 已消失、Frame Relay 變貴、ATM 多在電信核心。特性：1 Mbps～10 Gbps、成本低；大家熟悉 Ethernet；provisioning 快、可隨時調整速度。</li>
-<li><b>Carrier IP network</b>：業者只用自己內部 IP 網路，可給 QoS（MPLS），並提供 VPN 保護。</li>
-<li><b>VPN</b>：保護企業之間或企業與遠端使用者之間經 Internet 的傳輸，由 VPN gateway 負責加密。</li>
+<li><b>成長最快：Metro（Carrier）Ethernet</b>（都會乙太網路）。X.25 已消失、Frame Relay（訊框中繼）變貴、ATM（非同步傳輸模式）多在電信核心。特性：1 Mbps～10 Gbps、成本低；大家熟悉 Ethernet（乙太網路）；provisioning（開通）快、可隨時調整速度。</li>
+<li><b>Carrier IP network</b>：業者只用自己內部 IP（網際網路協定）網路，可給 QoS（服務品質，MPLS），並提供 VPN 保護。</li>
+<li><b>VPN</b>：保護企業之間或企業與遠端使用者之間經 Internet（網際網路）的傳輸，由 VPN gateway（VPN 閘道）負責加密。</li>
 </ul>
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
-<ul><li>業者 IP 網路／MPLS VPN 的隔離不等於加密；QoS 保證看方案與 SLA。</li><li>是非題：X.25、Frame Relay 是 PSTN 技術 → X（是 PSDN）。</li></ul>
+<ul><li>業者 IP 網路／MPLS VPN（MPLS 虛擬私人網路）的隔離不等於加密；QoS 保證看方案與 SLA（服務水準協議）。</li><li>是非題：X.25、Frame Relay 是 PSTN（公用交換電話網路）技術 → X（是 PSDN）。</li></ul>
 </div></details>
 </div>
 </article>
 <article class="card" id="p2p">
-<header class="ch"><h3>Client/server vs P2P、Skype</h3></header>
+<header class="ch"><h3>Client/server（主從式架構） vs P2P（點對點）、Skype</h3></header>
 <div class="card-b">
 <ul class="ask">
 <li><span class="y">104</span>比較 Client/server 和 P2P 的優缺點；寫出 Skype 的運作原理，為什麼 Skype 被認為是運用 P2P 技術達成？</li>
@@ -1051,12 +1051,12 @@ Router 三步驟 routing decision（ch8 p34–51）
 <div class="ans">
 <table>
 <tr><th></th><th>Client/server</th><th>P2P</th></tr>
-<tr><td>優點</td><td>中央伺服器集中管理、易監控維護；以伺服器控管權限，安全性較高</td><td>去中心化、有彈性；沒有單點失效；擴展性高；不需中央 server 成本；<b>使用者自由度高</b></td></tr>
-<tr><td>缺點</td><td>伺服器壞了就全停（單點故障）；擴充伺服器成本高</td><td>難管理；安全問題；<b>transient presence</b>（用戶時有時無、IP 會變）</td></tr>
+<tr><td>優點</td><td>中央伺服器集中管理、易監控維護；以伺服器控管權限，安全性較高</td><td>去中心化、有彈性；沒有單點失效；擴展性高；不需中央 server（伺服器）成本；<b>使用者自由度高</b></td></tr>
+<tr><td>缺點</td><td>伺服器壞了就全停（單點故障）；擴充伺服器成本高</td><td>難管理；安全問題；<b>transient presence</b>（短暫上線，用戶時有時無、IP 會變）</td></tr>
 </table>
-<p><b>P2P 運作</b>：每個節點既是 client 也是 server。① 節點發現（分散式雜湊表）② 直接交換資源，不經中央 server ③ 節點隨時加入離開。</p>
+<p><b>P2P 運作</b>：每個節點既是 client（用戶端）也是 server。① 節點發現（分散式雜湊表）② 直接交換資源，不經中央 server ③ 節點隨時加入離開。</p>
 <h4>Skype 三步驟</h4>
-<div class="flow"><span>① 登入 login server</span><i>→</i><span>② 透過 super node 分散式目錄找人</span><i>→</i><span>③ P2P 直接通訊</span></div>
+<div class="flow"><span>① 登入 login server（登入伺服器）</span><i>→</i><span>② 透過 super node（超級節點）分散式目錄找人</span><i>→</i><span>③ P2P 直接通訊</span></div>
 <ul>
 <li>Login server 是 Skype 網路中<b>唯一的集中式元件</b>。</li>
 <li>效能強、對外可連的 client 會被選為 <b>super node</b>。</li>
@@ -1065,45 +1065,45 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 <details class="more"><summary>延伸與陷阱</summary><div>
 <ul>
-<li>課本：login 是唯一用到中央伺服器的步驟；super node 負責 <b>signaling</b>（目錄搜尋），transport（語音封包）完全由兩台 host 直接傳。因為只要維護 login server，Skype 營運成本低、通話便宜。</li>
-<li>課本外的補充：雙方都在 NAT 後無法直連時，實際上會由其他節點中繼。</li>
-<li>是非題：Skype 因 login server 集中所以不是 P2P → X；transient presence 與 end user freedom 都是缺點 → X。</li>
+<li>課本：login 是唯一用到中央伺服器的步驟；super node 負責 <b>signaling</b>（信令，目錄搜尋），transport（語音封包）完全由兩台 host（主機）直接傳。因為只要維護 login server，Skype 營運成本低、通話便宜。</li>
+<li>課本外的補充：雙方都在 NAT（網路位址轉換）後無法直連時，實際上會由其他節點中繼。</li>
+<li>是非題：Skype 因 login server 集中所以不是 P2P → X；transient presence 與 end user freedom（使用者自由度）都是缺點 → X。</li>
 </ul>
 </div></details>
 </div>
 </article>
 <article class="card" id="pstn">
-<header class="ch"><h3>PSTN 四個元素</h3></header>
+<header class="ch"><h3>PSTN（公用交換電話網路）四個元素</h3></header>
 <div class="card-b">
-<ul class="ask"><li><span class="y">95</span>請畫圖表示 PSTN 的四個 element，並詳細說明每個 element 代表的意思。</li>
-<li><span class="y mid">期中 97・100</span>名詞比較：Access line vs. Trunk line。</li></ul>
+<ul class="ask"><li><span class="y">95</span>請畫圖表示 PSTN 的四個 element（元素），並詳細說明每個 element 代表的意思。</li>
+<li><span class="y mid">期中 97・100</span>名詞比較：Access line（接取線路） vs. Trunk line（幹線）。</li></ul>
 <div class="ans">
-<div class="flow"><span>CPE</span><i>─ access line ─</i><span>End office switch</span><i>─ trunk line ─</i><span>Switch …</span><i>─ trunk ─</i><span>End office switch</span><i>─ access line ─</i><span>CPE</span></div>
+<div class="flow"><span>CPE（用戶端設備）</span><i>─ access line ─</i><span>End office switch（端局交換機）</span><i>─ trunk line ─</i><span>Switch（交換器） …</span><i>─ trunk ─</i><span>End office switch</span><i>─ access line ─</i><span>CPE</span></div>
 <ol>
-<li><b>Customer premises equipment</b>：用戶自有的電話、PBX、數據機。</li>
-<li><b>Access line</b>（local loop）：客戶到最近 end office switch 的線路，多為 1-pair voice-grade UTP。</li>
-<li><b>Switches</b>：業者階層式交換機，建立電路並轉接。</li>
-<li><b>Trunk lines</b>：交換機之間的高速線路，多工承載大量通話。</li>
+<li><b>Customer premises equipment</b>（用戶端設備）：用戶自有的電話、PBX（私人交換機）、數據機。</li>
+<li><b>Access line</b>（local loop）：客戶到最近 end office switch 的線路，多為 1-pair voice-grade（語音等級） UTP（無遮蔽雙絞線）。</li>
+<li><b>Switches</b>（交換機）：業者階層式交換機，建立電路並轉接。</li>
+<li><b>Trunk lines</b>（幹線）：交換機之間的高速線路，多工承載大量通話。</li>
 </ol>
 </div>
 </div>
 </article>
 <article class="card" id="triple">
-<header class="ch"><h3>Triple play 與 backhaul</h3></header>
+<header class="ch"><h3>Triple play（三網合一）與 backhaul（回程線路）</h3></header>
 <div class="card-b">
-<ul class="ask"><li><span class="y">98</span>什麼是 triple play？為了達成 triple play 所造成的 backhaul issue 為何？<span class="p">10%</span></li></ul>
+<ul class="ask"><li><span class="y">98</span>什麼是 triple play？為了達成 triple play 所造成的 backhaul issue（回程線路問題）為何？<span class="p">10%</span></li></ul>
 <div class="ans">
-<p><b>Triple play</b>（三網合一）：電信、網際網路、有線電視網路融合，同一業者透過同一條線同時提供<b>語音、資料、影音</b>。推動力是數位、寬頻、軟體與 IP 技術的進步。</p>
-<p><b>Backhaul issue</b>：backhaul 是把接取端（DSLAM、cable 頭端、基地台）的流量送回業者核心網路的線路。三合一服務讓每戶流量大增，集中後總流量很大，原本的銅線、T1/E1 backhaul 頻寬不足成為瓶頸，必須升級為光纖或高速 Ethernet，成本很高。</p>
+<p><b>Triple play</b>（三網合一）：電信、網際網路、有線電視網路融合，同一業者透過同一條線同時提供<b>語音、資料、影音</b>。推動力是數位、寬頻、軟體與 IP（網際網路協定）技術的進步。</p>
+<p><b>Backhaul issue</b>：backhaul 是把接取端（DSLAM、cable 頭端、基地台）的流量送回業者核心網路的線路。三合一服務讓每戶流量大增，集中後總流量很大，原本的銅線、T1/E1 backhaul 頻寬不足成為瓶頸，必須升級為光纖或高速 Ethernet（乙太網路），成本很高。</p>
 </div>
 </div>
 </article>
 <article class="card" id="wifidirect">
-<header class="ch"><h3>Wi-Fi Direct</h3></header>
+<header class="ch"><h3>Wi-Fi Direct（Wi-Fi 直連）</h3></header>
 <div class="card-b">
 <ul class="ask"><li><span class="y">104</span>名詞解釋：Wi-Fi Direct（另一個是 Carrier Ethernet，見 WAN core）</li></ul>
 <div class="ans">
-<p>兩台 802.11 設備<b>不經過任何 access point</b> 直接溝通。速度與距離接近一般 Wi-Fi，常用於手機傳檔、投影、無線列印。對照藍牙：也是 device-to-device，但約 3 Mbps、10 m，是 PAN 的 cable replacement，不是 Wi-Fi 標準。</p>
+<p>兩台 802.11 設備<b>不經過任何 access point</b>（存取點）直接溝通。速度與距離接近一般 Wi-Fi，常用於手機傳檔、投影、無線列印。對照藍牙：也是 device-to-device（裝置對裝置），但約 3 Mbps、10 m，是 PAN（個人區域網路）的 cable replacement（纜線替代），不是 Wi-Fi 標準。</p>
 </div>
 </div>
 </article>
@@ -1117,84 +1117,84 @@ Router 三步驟 routing decision（ch8 p34–51）
 </div>
 <div id="tfList"></div>
 </section>
-<section class="view" id="v-cram"><div class="cram"><section><h3>802.1X・ARP poisoning</h3><ul>
+<section class="view" id="v-cram"><div class="cram"><section><h3>802.1X・ARP poisoning（ARP 毒化）</h3><ul>
 <li>期中 113・114 連考 15%：背景 → 三角色 → 流程 → 好處</li>
-<li>問題：插 switch port 就繞過防火牆 → port 存取控制；802.1 WG 制定</li>
-<li>Supplicant → Authenticator（switch／AP）→ 中央認證伺服器（RADIUS）</li>
-<li>四好處：Consistency、Rapid changes、Switch cost、Reduced management cost</li>
-<li>EAP；無線要先建 SSL/TLS（PEAP）保護</li>
-<li>ARP poisoning：假 ARP 讓「router IP → 攻擊者 MAC」，封包送到攻擊者，形成中間人</li>
-</ul></section><section><h3>Propagation</h3><ul>
+<li>問題：插 switch port（交換器埠）就繞過防火牆 → port（埠）存取控制；802.1 WG（工作小組）制定</li>
+<li>Supplicant（請求者） → Authenticator（認證者，switch／AP）→ 中央認證伺服器（RADIUS）</li>
+<li>四好處：Consistency（一致性）、Rapid changes（快速變更）、Switch cost（交換器成本）、Reduced management cost（降低管理成本）</li>
+<li>EAP（可延伸驗證協定）；無線要先建 SSL/TLS（安全通訊端層／傳輸層安全）保護，即 PEAP（受保護的 EAP）</li>
+<li>ARP poisoning：假 ARP（位址解析協定）讓「router（路由器） IP（網際網路協定） → 攻擊者 MAC（媒體存取控制位址）」，封包送到攻擊者，形成中間人</li>
+</ul></section><section><h3>Propagation（傳播）</h3><ul>
 <li>期末 100・110＋期中 103・111・113・114；五項各配小圖</li>
-<li>Inverse square（20 mW → 2 倍距離 → 5 mW）</li>
-<li>Absorptive、Shadow zone（頻率越高越糟）</li>
-<li>Multipath（WLAN 最嚴重）、EMI</li>
-<li>對策：展頻 FHSS、DSSS、OFDM（不是為了安全）</li>
-<li>Golden Zone 500 MHz–10 GHz：太高衰減死角、太低頻寬不足</li>
+<li>Inverse square（反平方）（20 mW → 2 倍距離 → 5 mW）</li>
+<li>Absorptive（吸收衰減）、Shadow zone（陰影區，頻率越高越糟）</li>
+<li>Multipath（多路徑，WLAN 最嚴重）、EMI（電磁干擾）</li>
+<li>對策：展頻 FHSS（跳頻展頻）、DSSS（直接序列展頻）、OFDM（正交分頻多工）；展頻不是為了安全</li>
+<li>Golden Zone（黃金頻段） 500 MHz–10 GHz：太高衰減死角、太低頻寬不足</li>
 </ul></section><section><h3>無線電與 802.11</h3><ul>
 <li>C = B log₂(1+S/N)：頻寬加倍速率加倍</li>
 <li>2.4 GHz 便宜、1/6/11；5 GHz 頻寬多、貴、距離短、死角多</li>
-<li>展頻法律規定、減 multipath、非安全用途</li>
-<li>Spectrum → service band（專給某服務）→ channel；golden zone 500 MHz–10 GHz</li>
-<li>Hidden terminal：A、C 互相聽不到 → AP 端碰撞 → RTS/CTS</li>
-<li>AP 拆 802.11 frame 包 802.3；packet 走全程、frame 不會</li>
-<li>CSMA/CA+ACK 必要、可靠但沒效率；RTS/CTS 選用、站台互相聽不到時</li>
-<li>n：2.4/5、40 MHz、4 streams；ac：5 GHz、80/160 MHz、8 streams、MU-MIMO</li>
-<li>Throughput 遠低於 rated、共用；向下相容；mesh 802.11s</li>
+<li>展頻法律規定、減 multipath（多路徑）、非安全用途</li>
+<li>Spectrum（頻譜） → service band（服務頻段，專給某服務）→ channel（頻道）；golden zone（黃金頻段） 500 MHz–10 GHz</li>
+<li>Hidden terminal（隱藏終端）：A、C 互相聽不到 → AP（無線基地台）端碰撞 → RTS/CTS（要求傳送／允許傳送）</li>
+<li>AP 拆 802.11 frame（訊框）包 802.3；packet（封包）走全程、frame 不會</li>
+<li>CSMA/CA（載波感測多重存取／碰撞避免）+ACK（確認）必要、可靠但沒效率；RTS/CTS 選用、站台互相聽不到時</li>
+<li>n：2.4/5、40 MHz、4 streams；ac：5 GHz、80/160 MHz、8 streams、MU-MIMO（多用戶 MIMO）</li>
+<li>Throughput（實際傳輸量）遠低於 rated（額定）、共用；向下相容；mesh（網狀） 802.11s</li>
 </ul></section><section><h3>無線安全</h3><ul>
-<li>TJX：一台弱保護 AP → 總部；war driver 合法、drive-by hacker 違法</li>
-<li>WEP 共用金鑰幾分鐘破；WPA 部分破解；802.11i（WPA2）AES</li>
-<li>PSK：單 AP、人為安全弱、passphrase ≥ 20 字、關 WPS；802.1X：多 AP、中央伺服器</li>
-<li>Rogue AP 私設；Evil twin 中間人 → client 到 server 的 VPN</li>
-<li>AP 規劃 10 m 圓、site survey、集中遠端管理</li>
-</ul></section><section><h3>dB・藍牙・NFC</h3><ul>
-<li>dB = 10 log(P₂/P₁)；×2 = 3 dB、×10 = 10 dB；dBm 的 P₁ = 1 mW</li>
+<li>TJX：一台弱保護 AP（無線基地台） → 總部；war driver（沿街掃描者）合法、drive-by hacker（路過式駭客）違法</li>
+<li>WEP（有線等效加密）共用金鑰幾分鐘破；WPA（Wi-Fi 保護存取）部分破解；802.11i（WPA2）AES（進階加密標準）</li>
+<li>PSK（預先共用金鑰）：單 AP、人為安全弱、passphrase（通行密語） ≥ 20 字、關 WPS（Wi-Fi 保護設定）；802.1X：多 AP、中央伺服器</li>
+<li>Rogue AP（私設基地台）私設；Evil twin（邪惡雙胞胎）中間人 → client（用戶端）到 server（伺服器）的 VPN（虛擬私人網路）</li>
+<li>AP 規劃 10 m 圓、site survey（現場勘查）、集中遠端管理</li>
+</ul></section><section><h3>dB・藍牙・NFC（近場通訊）</h3><ul>
+<li>dB = 10 log(P₂/P₁)；×2 = 3 dB、×10 = 10 dB；dBm（毫瓦分貝）的 P₁ = 1 mW</li>
 <li>48 mW @5 m → 20 m = 3 mW</li>
-<li>Bluetooth：PAN、cable replacement、3 Mbps、10 m、profiles、LE 給 IoT</li>
-<li>NFC 4 cm、424 kbps；passive RFID 無電源不加密；ZigBee 250 kbps 省電</li>
-</ul></section><section><h3>Router</h3><ul>
-<li>欄位：Destination、Mask、Metric、Interface、Next-hop（Local）</li>
+<li>Bluetooth（藍牙）：PAN（個人區域網路）、cable replacement（纜線替代）、3 Mbps、10 m、profiles（規範）、LE 給 IoT（物聯網）</li>
+<li>NFC 4 cm、424 kbps；passive RFID（被動式 RFID）無電源不加密；ZigBee 250 kbps 省電</li>
+</ul></section><section><h3>Router（路由器）</h3><ul>
+<li>欄位：Destination（目的地）、Mask（遮罩）、Metric（度量值）、Interface（介面）、Next-hop（下一跳，Local）</li>
 <li>三步驟：AND 找所有符合 → 最長 mask，再比 metric → 從 interface 送 next-hop</li>
-<li>Routing table 靠 dynamic routing protocol：內部 OSPF、EIGRP；外部 BGP</li>
-<li>ARP：有 IP 沒 MAC → 廣播 request → unicast reply → ARP cache；IPv6 用 ND</li>
-<li>Switch：單一 MAC、一個 port、樹狀；Router：IP 範圍、多列符合、mesh</li>
-</ul></section><section><h3>IP・TCP・NAT</h3><ul>
-<li>TTL 每跳減 1；Protocol 1 ICMP、6 TCP、17 UDP；checksum 錯就丟不重送</li>
-<li>IPv6：40 octets、無分段、無 checksum、Flow Label、Hop Limit、extension headers</li>
+<li>Routing table（路由表）靠 dynamic routing protocol（動態路由協定）：內部 OSPF（開放最短路徑優先）、EIGRP（增強型內部閘道路由協定）；外部 BGP（邊界閘道協定）</li>
+<li>ARP（位址解析協定）：有 IP（網際網路協定）沒 MAC（媒體存取控制位址） → 廣播 request → unicast（單播） reply → ARP cache（ARP 快取）；IPv6 用 ND</li>
+<li>Switch（交換器）：單一 MAC、一個 port（埠）、樹狀；Router：IP 範圍、多列符合、mesh（網狀）</li>
+</ul></section><section><h3>IP（網際網路協定）・TCP（傳輸控制協定）・NAT（網路位址轉換）</h3><ul>
+<li>TTL（存活時間）每跳減 1；Protocol（協定） 1 ICMP（網際網路控制訊息協定）、6 TCP、17 UDP（使用者資料包協定）；checksum（檢查碼）錯就丟不重送</li>
+<li>IPv6：40 octets（位元組）、無分段、無 checksum、Flow Label（流標籤）、Hop Limit（跳數限制）、extension headers（延伸標頭）</li>
 <li>縮寫：去前導 0；只壓最長（平手取第一）一組為 ::</li>
-<li>TCP 分段、序號、ACK、SYN／SYN-ACK／ACK、RST；UDP 不分段無 ACK</li>
-<li>Reliable＝偵測並修正（重送）；IP checksum 錯就丟不重送；只在兩端 TCP 修一次</li>
-<li>IETF 制定 TCP/IP 標準，文件叫 RFC</li>
-<li>NAT：換 IP＋port、transparent、安全、每 IP 約 4,000 連線；IPsec／VoIP 有問題</li>
-<li>Routing protocol：OSPF、EIGRP（Cisco）interior；BGP exterior</li>
-</ul></section><section><h3>VPN</h3><ul>
-<li>類型：remote access、site-to-site、host-to-host</li>
-<li>Transport：host-to-host 全程、每台要憑證、較安全、較貴</li>
-<li>Tunnel：只保護 gateway 間、只 gateway 設定、較便宜</li>
-<li>IPsec L3、保護所有應用、可集中管理；SSL/TLS L4、內建瀏覽器、只保護 aware 應用</li>
-<li>SA 約定安全方法、policy server 集中規定</li>
-</ul></section><section><h3>DNS・PSDN・遮罩・工具</h3><ul>
-<li>正解 A／AAAA；反解 PTR；反解用於郵件驗證、日誌</li>
-<li>Root DNS 13 個邏輯名稱</li>
-<li>PSDN：一條線到 POP；專線 n(n−1)/2；成長最快 Metro Ethernet</li>
-<li>Mask 判同網段，不同才交 gateway</li>
-<li>ping、traceroute、SNMP（manager、agent、MIB、trap）</li>
-<li>子網路：2<sup>N</sup> − 2；20 位 network＋4 subnet → 14 subnets、254 hosts</li>
-<li>SNMP 用 UDP；Set 危險常關閉；v1 community string、v3 每對不同密碼</li>
-</ul></section><section><h3>WAN core</h3><ul>
-<li>Leased line：點對點、專屬、最貴、自管</li>
-<li>Carrier Ethernet：PSDN、E-Line／E-LAN、便宜快、可調速、業者管</li>
-<li>MPLS：預先建 LSP、label 轉送不查整張表、traffic engineering、QoS</li>
-<li>Carrier WAN 組成：CPE、access links、WAN core</li>
-</ul></section><section><h3>Last mile</h3><ul>
+<li>TCP 分段、序號、ACK（確認）、SYN／SYN-ACK／ACK、RST；UDP 不分段無 ACK</li>
+<li>Reliable（可靠）＝偵測並修正（重送）；IP checksum 錯就丟不重送；只在兩端 TCP 修一次</li>
+<li>IETF（網際網路工程任務組）制定 TCP/IP 標準，文件叫 RFC（請求意見稿）</li>
+<li>NAT：換 IP＋port（埠）、transparent、安全、每 IP 約 4,000 連線；IPsec（IP 安全協定）／VoIP（網路電話）有問題</li>
+<li>Routing protocol（路由協定）：OSPF（開放最短路徑優先）、EIGRP（增強型內部閘道路由協定，Cisco）interior；BGP（邊界閘道協定） exterior</li>
+</ul></section><section><h3>VPN（虛擬私人網路）</h3><ul>
+<li>類型：remote access（遠端存取）、site-to-site（站對站）、host-to-host（主機對主機）</li>
+<li>Transport（傳輸模式）：host-to-host 全程、每台要憑證、較安全、較貴</li>
+<li>Tunnel（通道模式）：只保護 gateway（閘道）間、只 gateway 設定、較便宜</li>
+<li>IPsec（IP 安全協定） L3、保護所有應用、可集中管理；SSL/TLS（安全通訊端層／傳輸層安全） L4、內建瀏覽器、只保護 aware 應用</li>
+<li>SA 約定安全方法、policy server（政策伺服器）集中規定</li>
+</ul></section><section><h3>DNS（網域名稱系統）・PSDN（公用封包交換數據網路）・遮罩・工具</h3><ul>
+<li>正解 A／AAAA；反解 PTR（指標紀錄）；反解用於郵件驗證、日誌</li>
+<li>Root（根） DNS 13 個邏輯名稱</li>
+<li>PSDN：一條線到 POP（業者接入點）；專線 n(n−1)/2；成長最快 Metro Ethernet（都會乙太網路）</li>
+<li>Mask（遮罩）判同網段，不同才交 gateway（閘道）</li>
+<li>ping（連通測試）、traceroute（路由追蹤）、SNMP（簡易網路管理協定，manager、agent、MIB、trap）</li>
+<li>子網路：2<sup>N</sup> − 2；20 位 network＋4 subnet（子網路） → 14 subnets、254 hosts</li>
+<li>SNMP 用 UDP（使用者資料包協定）；Set（設定）危險常關閉；v1 community string（社群字串）、v3 每對不同密碼</li>
+</ul></section><section><h3>WAN core（廣域網路骨幹）</h3><ul>
+<li>Leased line（專線）：點對點、專屬、最貴、自管</li>
+<li>Carrier Ethernet（電信級乙太網路）：PSDN（公用封包交換數據網路）、E-Line（點對點乙太網路服務）／E-LAN（多點乙太網路服務）、便宜快、可調速、業者管</li>
+<li>MPLS（多協定標籤交換）：預先建 LSP、label（標籤）轉送不查整張表、traffic engineering（流量工程）、QoS（服務品質）</li>
+<li>Carrier WAN（電信業者廣域網路）組成：CPE（用戶端設備）、access links（接取線路）、WAN core</li>
+</ul></section><section><h3>Last mile（最後一哩）</h3><ul>
 <li>業者到每戶的線路：量大、使用率低、成本高 → 是大問題</li>
-<li>有線：ADSL、Cable modem、FTTH</li>
-<li>無線：Cellular（5G）、WiMAX、衛星／熱點</li>
-</ul></section><section><h3>P2P／Skype</h3><ul>
+<li>有線：ADSL（非對稱數位用戶線路）、Cable modem（纜線數據機）、FTTH（光纖到府）</li>
+<li>無線：Cellular（蜂巢式行動網路）（5G）、WiMAX（全球互通微波存取）、衛星／熱點</li>
+</ul></section><section><h3>P2P（點對點）／Skype</h3><ul>
 <li>C/S：集中好管、安全；單點故障、擴充貴</li>
-<li>P2P：去中心、擴展、免伺服器；難管、不安全、transient presence</li>
-<li>Skype：login server（唯一集中）→ super node 做 signaling 找人 → 兩台 host 直接 transport</li>
-<li>是非題依課本：SIP 處理計費 → O；RFID 是 NFC 應用 → O</li>
+<li>P2P：去中心、擴展、免伺服器；難管、不安全、transient presence（短暫上線）</li>
+<li>Skype：login server（登入伺服器，唯一集中）→ super node（超級節點）做 signaling（信令）找人 → 兩台 host（主機）直接 transport</li>
+<li>是非題依課本：SIP（會話發起協定）處理計費 → O；RFID（無線射頻辨識）是 NFC（近場通訊）應用 → O</li>
 </ul></section><section><h3>報告＋心得</h3><ul>
 <li>先寫自己組題目；不能寫自己組；要幾組寫幾組</li>
 <li>(1) 內容＋示範 (2) 對應章節 (3) 心得</li>
@@ -1212,11 +1212,12 @@ const TF=[
 [
 "110"
 ],
-"802.1x 可以防止任何人直接透過連接上 switch port 就進到組織的網路環境？",
+"802.1x 可以防止任何人直接透過連接上 switch port（交換器埠）就進到組織的網路環境？",
 "",
 "O",
-"802.1X port-based access control 就是為了防止有人插上 switch port 就繞過防火牆（前提：該 port 已啟用）。（ch5 p46–49）",
-""
+"802.1X port-based access control（以埠為基礎的存取控制）就是為了防止有人插上 switch port 就繞過防火牆（前提：該 port 已啟用）。（ch5 p46–49）",
+"",
+"802.1x 可以防止任何人直接透過連接上 switch port 就進到組織的網路環境？"
 ]
 ]
 ],
@@ -1228,21 +1229,23 @@ const TF=[
 "106",
 "110"
 ],
-"MIMO is a technique to increase Wi-Fi transmission speed without increase channel bandwidth.",
+"MIMO（多輸入多輸出） is a technique to increase Wi-Fi transmission speed without increase channel bandwidth（頻道頻寬）.",
 "110：MIMO 可以在不增加頻寬的狀態下提升訊號傳送效率？",
 "O",
-"同一 channel 用多根天線送多條 spatial stream。（ch6 p67–69）",
-""
+"同一 channel（頻道）用多根天線送多條 spatial stream（空間串流）。（ch6 p67–69）",
+"",
+"MIMO is a technique to increase Wi-Fi transmission speed without increase channel bandwidth."
 ],
 [
 [
 "106"
 ],
-"In Wi-Fi, speed is highest when a user is near an access point.",
+"In Wi-Fi, speed is highest when a user is near an access point（存取點）.",
 "",
 "O",
-"離 AP 越遠訊號越弱，要改用較慢但可靠的編碼。（ch6 p75）",
-""
+"離 AP（無線基地台）越遠訊號越弱，要改用較慢但可靠的編碼。（ch6 p75）",
+"",
+"In Wi-Fi, speed is highest when a user is near an access point."
 ],
 [
 [
@@ -1250,7 +1253,7 @@ const TF=[
 "期中 114"
 ],
 "把頻寬加倍，傳送速度就能跟著加倍？",
-"期中 114：According to Shannon theorem, doubling the bandwidth doubles the maximum possible transmission speed.",
+"期中 114：According to Shannon（夏農） theorem, doubling the bandwidth doubles the maximum possible transmission speed.",
 "O",
 "Shannon：C = B log₂(1 + S/N)，S/N 不變時頻寬加倍、理論最大速率加倍。",
 "條件"
@@ -1261,22 +1264,24 @@ const TF=[
 "期中 107",
 "期中 114"
 ],
-"Popularly, fast systems are called \"broadband\" even if they are not radio systems?",
-"期中 107・114：Transmission systems that are very fast are usually called broadband systems even when they do not use radio channels.",
+"Popularly, fast systems are called \"broadband（寬頻）\" even if they are not radio（無線電） systems?",
+"期中 107・114：Transmission（傳輸） systems that are very fast are usually called broadband systems even when they do not use radio channels.",
 "O",
 "PPT 原文。（ch6 p28）",
-""
+"",
+"Popularly, fast systems are called \"broadband\" even if they are not radio systems?"
 ],
 [
 [
 "110",
 "期中 114"
 ],
-"Dish Antenna can transmit signals in all directions and receive incoming signals from all directions?",
+"Dish Antenna（碟型天線） can transmit signals in all directions and receive incoming signals from all directions?",
 "期中 114：Dish antenna spread signals in all directions.",
 "X",
-"那是 omnidirectional antenna。Dish 把訊號聚焦、傳得遠，必須對準。（ch6 p9）",
-""
+"那是 omnidirectional（全向性天線） antenna。Dish（碟型天線）把訊號聚焦、傳得遠，必須對準。（ch6 p9）",
+"",
+"Dish Antenna can transmit signals in all directions and receive incoming signals from all directions?"
 ],
 [
 [
@@ -1285,18 +1290,19 @@ const TF=[
 "5GHz 的 Wi-Fi 訊號有更高頻寬但更容易出現死角？",
 "",
 "O",
-"5 GHz 總頻寬較多，但頻率高、shadow zone 比 2.4 GHz 嚴重。（ch6 p33）",
+"5 GHz 總頻寬較多，但頻率高、shadow zone（陰影區）比 2.4 GHz 嚴重。（ch6 p33）",
 ""
 ],
 [
 [
 "110"
 ],
-"RTS/CTS 是必須要達成的標準以防止無線訊號傳輸的問題？",
+"RTS/CTS（要求傳送／允許傳送）是必須要達成的標準以防止無線訊號傳輸的問題？",
 "",
 "X",
-"CSMA/CA + ACK 是 mandatory；RTS/CTS 是 optional。（ch6 p50、p58）",
-""
+"CSMA/CA（載波感測多重存取／碰撞避免） + ACK（確認）是 mandatory（必要）；RTS/CTS 是 optional（選用）。（ch6 p50、p58）",
+"",
+"RTS/CTS 是必須要達成的標準以防止無線訊號傳輸的問題？"
 ]
 ]
 ],
@@ -1317,105 +1323,115 @@ const TF=[
 [
 "106"
 ],
-"PSK mode in 802.11i is for homes and small businesses with a single access point.",
+"PSK mode（預先共用金鑰模式） in 802.11i is for homes and small businesses with a single access point（存取點）.",
 "",
 "O",
-"PSK：家庭、單一 AP 的小公司；802.1X：多 AP 的企業、需中央認證伺服器。（ch7 p18）",
-""
+"PSK（預先共用金鑰）：家庭、單一 AP（無線基地台）的小公司；802.1X：多 AP 的企業、需中央認證伺服器。（ch7 p18）",
+"",
+"PSK mode in 802.11i is for homes and small businesses with a single access point."
 ],
 [
 [
 "106",
 "110"
 ],
-"The cryptographic standards used by WEP and WPA are as strong as those used by 802.11i.",
+"The cryptographic standards used by WEP（有線等效加密） and WPA（Wi-Fi 保護存取） are as strong as those used by 802.11i.",
 "110：802.11i（AES）的加密嚴格程度跟 WPA／WEP 一樣？",
 "X",
 "WEP 幾分鐘可破、WPA 已部分破解；802.11i（WPA2）用 AES，強很多。（ch7 p11–15）",
-""
+"",
+"The cryptographic standards used by WEP and WPA are as strong as those used by 802.11i."
 ],
 [
 [
 "106",
 "110"
 ],
-"For PSK mode in 802.11i, the pre-shared key is used during the initial authentication, while the unshared session key is used to communicate afterward.",
-"110：PSK mode 先用 PSK 做認證，後續傳輸使用 unshared session key 加密？",
+"For PSK mode（預先共用金鑰模式） in 802.11i, the pre-shared key（預先共用金鑰） is used during the initial authentication, while the unshared session key（工作階段金鑰） is used to communicate afterward.",
+"110：PSK mode 先用 PSK（預先共用金鑰）做認證，後續傳輸使用 unshared session key 加密？",
 "O",
-"所有裝置先用同一把 PSK 認證，之後 AP 與每台 client 經 four-way handshake 各自導出不共用的金鑰。（ch7 p19–20）",
-""
+"所有裝置先用同一把 PSK 認證，之後 AP（無線基地台）與每台 client（用戶端）經 four-way handshake 各自導出不共用的金鑰。（ch7 p19–20）",
+"",
+"For PSK mode in 802.11i, the pre-shared key is used during the initial authentication, while the unshared session key is used to communicate afterward."
 ],
 [
 [
 "106",
 "110"
 ],
-"The 802.1x mode is called enterprise mode by Wi-Fi Alliance.",
+"The 802.1x mode is called enterprise mode（企業模式） by Wi-Fi Alliance（Wi-Fi 聯盟）.",
 "",
 "O",
-"Wi-Fi Alliance 稱 802.1X 模式為 enterprise mode。（ch7 p18）<br>110 問法：802.1x 被 Wi-Fi Alliance 稱為 Corporate mode？→ X",
-""
+"Wi-Fi Alliance 稱 802.1X 模式為 enterprise mode。（ch7 p18）<br>110 問法：802.1x 被 Wi-Fi Alliance 稱為 Corporate mode（公司模式）？→ X",
+"",
+"The 802.1x mode is called enterprise mode by Wi-Fi Alliance."
 ],
 [
 [
 "106"
 ],
-"In 802.1x mode, an SSL/TLS connection is created between the wireless client and the access point.",
+"In 802.1x mode, an SSL/TLS（安全通訊端層／傳輸層安全） connection is created between the wireless client（用戶端） and the access point（存取點）.",
 "",
 "O",
-"PPT：AP 與 client 之間建立 SSL/TLS 保護 802.1X 訊息（常用 PEAP）。實際上 AP 只轉送，TLS 另一端是後端認證伺服器。（ch7 p25）",
-"課堂"
+"PPT：AP（無線基地台）與 client 之間建立 SSL/TLS 保護 802.1X 訊息（常用 PEAP）。實際上 AP 只轉送，TLS（傳輸層安全）另一端是後端認證伺服器。（ch7 p25）",
+"課堂",
+"In 802.1x mode, an SSL/TLS connection is created between the wireless client and the access point."
 ],
 [
 [
 "106"
 ],
-"An evil twin access point (AP) is an unauthorized AP set up within a firm by an employee or department.",
+"An evil twin（邪惡雙胞胎） access point（存取點） (AP（無線基地台）) is an unauthorized（未授權） AP set up within a firm by an employee or department.",
 "",
 "X",
-"那是 rogue AP。Evil twin 是攻擊者電腦偽裝成 AP，夾在 client 與合法 AP 中間（中間人攻擊）。（ch7 p29–30）",
-""
+"那是 rogue AP（私設基地台）。Evil twin 是攻擊者電腦偽裝成 AP，夾在 client（用戶端）與合法 AP 中間（中間人攻擊）。（ch7 p29–30）",
+"",
+"An evil twin access point (AP) is an unauthorized AP set up within a firm by an employee or department."
 ],
 [
 [
 "106",
 "110"
 ],
-"An evil twin access point attack can be protected by site-to-site VPN.",
+"An evil twin（邪惡雙胞胎） access point（存取點） attack can be protected by site-to-site VPN（站對站 VPN）.",
 "",
 "X",
-"要用 client 到伺服器的 VPN（remote access），金鑰從不傳送，evil twin 讀不到；不是 site-to-site。（ch7 p33–35）<br>110 問法：802.11i 防不了 Evil twin，但可以透過 VPN 預防？→ O",
-""
+"要用 client（用戶端）到伺服器的 VPN（虛擬私人網路，remote access），金鑰從不傳送，evil twin 讀不到；不是 site-to-site（站對站）。（ch7 p33–35）<br>110 問法：802.11i 防不了 Evil twin，但可以透過 VPN 預防？→ O",
+"",
+"An evil twin access point attack can be protected by site-to-site VPN."
 ],
 [
 [
 "106"
 ],
-"Bluetooth is also a kind of Wi-Fi standard, though it is a short range radio technology designed for personal area networks.",
+"Bluetooth（藍牙） is also a kind of Wi-Fi standard, though it is a short range radio（無線電） technology designed for personal area networks.",
 "",
 "X",
-"藍牙是 PAN 的 cable replacement 技術，不是 Wi-Fi 標準。（ch7 p51–52）",
-""
+"藍牙是 PAN（個人區域網路）的 cable replacement（纜線替代）技術，不是 Wi-Fi 標準。（ch7 p51–52）",
+"",
+"Bluetooth is also a kind of Wi-Fi standard, though it is a short range radio technology designed for personal area networks."
 ],
 [
 [
 "106"
 ],
-"ZigBee is used for almost-always-off sensor networks at low speeds, so it has very long battery life.",
+"ZigBee is used for almost-always-off（幾乎總是關閉） sensor networks at low speeds, so it has very long battery life.",
 "",
 "O",
 "PPT 原文：almost-always-off、低速（最高 250 kbps）、電池壽命很長。（ch7 p63）",
-""
+"",
+"ZigBee is used for almost-always-off sensor networks at low speeds, so it has very long battery life."
 ],
 [
 [
 "110"
 ],
-"RFID 是 NFC 的應用之一？",
+"RFID（無線射頻辨識）是 NFC（近場通訊）的應用之一？",
 "",
 "O",
-"課本 ch7 在「NFC Applications」底下列出 Passive RFID Tags（手機碰一下商品標籤就讀到價格），依課本應答 O。嚴格說 RFID 是更早、範圍更廣的技術。（ch7 p61–65）",
-"課本"
+"課本 ch7 在「NFC Applications」底下列出 Passive RFID（被動式 RFID） Tags（手機碰一下商品標籤就讀到價格），依課本應答 O。嚴格說 RFID 是更早、範圍更廣的技術。（ch7 p61–65）",
+"課本",
+"RFID 是 NFC 的應用之一？"
 ]
 ]
 ],
@@ -1427,73 +1443,80 @@ const TF=[
 "106",
 "110"
 ],
-"A border router's main job is to connect different networks while internal routers connect different subnets.",
-"110：Interior router 負責子網路之間，Exterior 負責區域網路之間？",
+"A border router（邊界路由器）'s main job is to connect different networks while internal routers connect different subnets.",
+"110：Interior（內部） router（路由器）負責子網路之間，Exterior（外部）負責區域網路之間？",
 "O",
-"分割子網路後就有 border router 與 internal router。（ch8 p16–17）",
-""
+"分割子網路後就有 border router 與 internal router（內部路由器）。（ch8 p16–17）",
+"",
+"A border router's main job is to connect different networks while internal routers connect different subnets."
 ],
 [
 [
 "106"
 ],
-"Companies are given network parts by their ISP or an Internet number authority and then the companies divide the remaining bits between a subnet part and a host part.",
+"Companies are given network parts by their ISP（網際網路服務供應商） or an Internet（網際網路） number authority and then the companies divide the remaining bits between a subnet（子網路） part and a host（主機） part.",
 "",
 "O",
 "PPT 原文。（ch9 p5）",
-""
+"",
+"Companies are given network parts by their ISP or an Internet number authority and then the companies divide the remaining bits between a subnet part and a host part."
 ],
 [
 [
 "106"
 ],
-"Using proxy is a technique to reduce the work that a router will do for each successive packet.",
+"Using proxy（代理伺服器） is a technique to reduce the work that a router（路由器） will do for each successive packet（封包）.",
 "",
 "X",
-"應為 cache：記住先前的決策（可能過時出錯）。（ch8 p53–54）",
-""
+"應為 cache（快取）：記住先前的決策（可能過時出錯）。（ch8 p53–54）",
+"",
+"Using proxy is a technique to reduce the work that a router will do for each successive packet."
 ],
 [
 [
 "106",
 "110"
 ],
-"TTL field in IP packet header is assigned a value by the source host and each router along the way decrease the TTL field by 1.",
+"TTL（存活時間） field in IP（網際網路協定） packet（封包） header（標頭） is assigned a value by the source host（主機） and each router（路由器） along the way decrease the TTL field by 1.",
 "110：TTL 由 host 產生，每經過一台 router 減一？",
 "O",
 "到 0 就丟棄。（ch8 p67）",
-""
+"",
+"TTL field in IP packet header is assigned a value by the source host and each router along the way decrease the TTL field by 1."
 ],
 [
 [
 "106"
 ],
-"TTL field is removed from IPv6 packet header because it is not necessary to limit the hop count in IPv6 networks.",
+"TTL（存活時間） field is removed from IPv6 packet（封包） header（標頭） because it is not necessary to limit the hop count in IPv6 networks.",
 "",
 "X",
-"IPv6 有 Hop Limit 欄位，作用同 TTL。（ch8 p78）",
-""
+"IPv6 有 Hop Limit（跳數限制）欄位，作用同 TTL。（ch8 p78）",
+"",
+"TTL field is removed from IPv6 packet header because it is not necessary to limit the hop count in IPv6 networks."
 ],
 [
 [
 "110"
 ],
-"IP Protocol Field: The protocol field tells the contents of the data field?",
+"IP（網際網路協定） Protocol Field（協定欄位）: The protocol field tells the contents of the data field（資料欄位）?",
 "",
 "O",
-"說明 data field 裝的是 TCP、UDP 或 ICMP。（ch8 p68）",
-""
+"說明 data field 裝的是 TCP（傳輸控制協定）、UDP（使用者資料包協定）或 ICMP（網際網路控制訊息協定）。（ch8 p68）",
+"",
+"IP Protocol Field: The protocol field tells the contents of the data field?"
 ],
 [
 [
 "期中 106",
 "期中 114"
 ],
-"In a connectionless protocol, each message is given a sequence number to ensure no message is missing and allow the receiving process to deal with duplicated segment.",
+"In a connectionless（非連線導向） protocol, each message is given a sequence number（序號） to ensure no message is missing and allow the receiving process to deal with duplicated segment（區段）.",
 "",
 "X",
-"序號與 ACK 是 connection-oriented 的 TCP；UDP、IP 是 connectionless，沒有序號。（ch8 p12、p95–97）",
-""
+"序號與 ACK（確認）是 connection-oriented（連線導向）的 TCP（傳輸控制協定）；UDP（使用者資料包協定）、IP（網際網路協定）是 connectionless，沒有序號。（ch8 p12、p95–97）",
+"",
+"In a connectionless protocol, each message is given a sequence number to ensure no message is missing and allow the receiving process to deal with duplicated segment."
 ]
 ]
 ],
@@ -1504,66 +1527,72 @@ const TF=[
 [
 "106"
 ],
-"If a subnet mask contains 24 ones, then at most 254 hosts exist in this subnet.",
+"If a subnet mask（子網路遮罩） contains 24 ones, then at most 254 hosts exist in this subnet（子網路）.",
 "",
 "O",
-"8 個 host bits：2⁸ − 2 = 254。（ch9 p6–8）",
-""
+"8 個 host（主機） bits：2⁸ − 2 = 254。（ch9 p6–8）",
+"",
+"If a subnet mask contains 24 ones, then at most 254 hosts exist in this subnet."
 ],
 [
 [
 "106",
 "110"
 ],
-"Both 10.1.1.1 and 192.168.1.1 are private IP addresses.",
+"Both 10.1.1.1 and 192.168.1.1 are private IP（網際網路協定） addresses.",
 "",
 "O",
 "私有：10.x、172.16–31.x、192.168.x。（ch9 p21）",
-""
+"",
+"Both 10.1.1.1 and 192.168.1.1 are private IP addresses."
 ],
 [
 [
 "106",
 "110"
 ],
-"NAT is non-transparent to internal and external hosts.",
+"NAT（網路位址轉換） is non-transparent（不透明） to internal and external hosts.",
 "",
 "X",
-"NAT is transparent：內外主機都不知道 NAT 在進行。（ch9 p19）<br>110 問法：NAT is transparent for the host? → O",
-""
+"NAT is transparent：內外主機都不知道 NAT 在進行。（ch9 p19）<br>110 問法：NAT is transparent for the host（主機）? → O",
+"",
+"NAT is non-transparent to internal and external hosts."
 ],
 [
 [
 "106",
 "110"
 ],
-"IPsec and VoIP protocols have problems with NAT because they must know the true IP address of the other party.",
+"IPsec（IP 安全協定） and VoIP（網路電話） protocols have problems with NAT（網路位址轉換） because they must know the true IP（網際網路協定） address of the other party.",
 "",
 "O",
 "PPT：使用 NAT 時 IPsec、VoIP 可能難以實作。嚴格說是 NAT 改寫位址／埠號會破壞部分 IPsec 模式與 VoIP 信令。（ch9 p22）",
-"課堂"
+"課堂",
+"IPsec and VoIP protocols have problems with NAT because they must know the true IP address of the other party."
 ],
 [
 [
 "106",
 "110"
 ],
-"DNS servers are not limited to providing IP addresses for host names.",
+"DNS（網域名稱系統） servers are not limited to providing IP（網際網路協定） addresses for host（主機） names.",
 "",
 "O",
-"DNS 是 Internet 的通用命名系統。（ch9 p29）",
-""
+"DNS 是 Internet（網際網路）的通用命名系統。（ch9 p29）",
+"",
+"DNS servers are not limited to providing IP addresses for host names."
 ],
 [
 [
 "106",
 "110"
 ],
-"Root DNS server is very important for Internet. There is only one root DNS server which is managed by ICANN.",
+"Root DNS server（根 DNS 伺服器） is very important for Internet（網際網路）. There is only one root DNS server which is managed by ICANN（網際網路名稱與號碼指配機構）.",
 "",
 "X",
-"課本：ICANN 管理 root，Thirteen root DNS servers 保存系統概要資訊（13 個邏輯名稱，每個由多處實體伺服器服務）。（ch9 p30）",
-""
+"課本：ICANN 管理 root，Thirteen root DNS（網域名稱系統） servers 保存系統概要資訊（13 個邏輯名稱，每個由多處實體伺服器服務）。（ch9 p30）",
+"",
+"Root DNS server is very important for Internet. There is only one root DNS server which is managed by ICANN."
 ],
 [
 [
@@ -1580,63 +1609,69 @@ const TF=[
 "106",
 "110"
 ],
-"IPsec provides a transparent protection to all content at the transport and application layers and to part of the IP packet header.",
+"IPsec（IP 安全協定） provides a transparent protection to all content at the transport and application layers and to part of the IP（網際網路協定） packet（封包） header（標頭）.",
 "",
 "O",
-"PPT 原文。實際涵蓋範圍依 ESP／AH 與模式而定。（ch9 p53）",
-"課堂"
+"PPT 原文。實際涵蓋範圍依 ESP（封裝安全酬載）／AH（認證標頭）與模式而定。（ch9 p53）",
+"課堂",
+"IPsec provides a transparent protection to all content at the transport and application layers and to part of the IP packet header."
 ],
 [
 [
 "106",
 "110"
 ],
-"SSL/TLS VPN provides host-to-host protection and can protect all applications between the hosts.",
+"SSL/TLS（安全通訊端層／傳輸層安全） VPN（虛擬私人網路） provides host-to-host（主機對主機） protection and can protect all applications between the hosts.",
 "110：SSL/TLS 可以保護所有 Application 的內容？",
 "X",
-"只保護 SSL/TLS-aware 應用（web、e-mail）；能保護所有應用的是 IPsec。（ch9 p63）",
-""
+"只保護 SSL/TLS-aware 應用（web、e-mail）；能保護所有應用的是 IPsec（IP 安全協定）。（ch9 p63）",
+"",
+"SSL/TLS VPN provides host-to-host protection and can protect all applications between the hosts."
 ],
 [
 [
 "106"
 ],
-"ICMP is a kind dynamic routing protocol by which routers constantly exchange routing table information with each other.",
+"ICMP（網際網路控制訊息協定） is a kind dynamic routing protocol（動態路由協定） by which routers constantly exchange routing table（路由表） information with each other.",
 "",
 "X",
-"ICMP 處理監督與錯誤訊息；交換路由資訊的是 OSPF、EIGRP、BGP。（ch9 p67、p73）",
-""
+"ICMP 處理監督與錯誤訊息；交換路由資訊的是 OSPF（開放最短路徑優先）、EIGRP（增強型內部閘道路由協定）、BGP（邊界閘道協定）。（ch9 p67、p73）",
+"",
+"ICMP is a kind dynamic routing protocol by which routers constantly exchange routing table information with each other."
 ],
 [
 [
 "106",
 "110"
 ],
-"'PING' is implemented by ICMP messages.",
+"'PING（連通測試）' is implemented by ICMP（網際網路控制訊息協定） messages.",
 "",
 "O",
-"ICMP echo request／reply。（ch9 p74）",
-""
+"ICMP echo request（回應請求）／reply。（ch9 p74）",
+"",
+"'PING' is implemented by ICMP messages."
 ],
 [
 [
 "106"
 ],
-"OSPF and BGP are examples of dynamic routing protocols and OSPF is used inside the border router.",
+"OSPF（開放最短路徑優先） and BGP（邊界閘道協定） are examples of dynamic routing protocols and OSPF is used inside the border router（邊界路由器）.",
 "",
 "O",
-"Border router 對內用 OSPF／EIGRP，對外用 BGP。（ch9 p70–72）",
-""
+"Border router 對內用 OSPF／EIGRP（增強型內部閘道路由協定），對外用 BGP。（ch9 p70–72）",
+"",
+"OSPF and BGP are examples of dynamic routing protocols and OSPF is used inside the border router."
 ],
 [
 [
 "期中 114"
 ],
-"In SNMP, agents are installed in the managed devices.",
+"In SNMP（簡易網路管理協定）, agents are installed in the managed devices.",
 "",
 "O",
-"Manager 在網管主機，agent 裝在每台 managed device 上，代表設備和 manager 溝通。（ch9 p40–42）",
-""
+"Manager（管理端）在網管主機，agent（代理程式）裝在每台 managed device（受管設備）上，代表設備和 manager 溝通。（ch9 p40–42）",
+"",
+"In SNMP, agents are installed in the managed devices."
 ]
 ]
 ],
@@ -1647,91 +1682,100 @@ const TF=[
 [
 "106"
 ],
-"Wi-Fi Direct is a technique for direct device-to-device transmissions.",
+"Wi-Fi Direct（Wi-Fi 直連） is a technique for direct device-to-device（裝置對裝置） transmissions.",
 "",
 "O",
-"兩台 802.11 設備不經 AP 直接傳輸。",
-""
+"兩台 802.11 設備不經 AP（無線基地台）直接傳輸。",
+"",
+"Wi-Fi Direct is a technique for direct device-to-device transmissions."
 ],
 [
 [
 "106"
 ],
-"ADSL is in-expensive for there is no need to run a new line to the subscriber.",
+"ADSL（非對稱數位用戶線路） is in-expensive for there is no need to run a new line to the subscriber.",
 "",
 "O",
 "ADSL 用既有電話線。",
-""
+"",
+"ADSL is in-expensive for there is no need to run a new line to the subscriber."
 ],
 [
 [
 "106"
 ],
-"X.25 and Frame relay are historical PSTN technologies.",
+"X.25 and Frame relay（訊框中繼） are historical PSTN（公用交換電話網路） technologies.",
 "",
 "X",
-"是 PSDN 技術，不是 PSTN。",
-""
+"是 PSDN（公用封包交換數據網路）技術，不是 PSTN。",
+"",
+"X.25 and Frame relay are historical PSTN technologies."
 ],
 [
 [
 "110"
 ],
-"Three carrier WAN components are ADSL, Carrier Ethernet and MPLS?",
+"Three carrier WAN（電信業者廣域網路） components are ADSL（非對稱數位用戶線路）, Carrier Ethernet（電信級乙太網路） and MPLS（多協定標籤交換）?",
 "",
 "X",
-"課本 Figure 10-3：三個組成是 customer premises（CPE）、access links、network core；WAN core 替代方案才是 leased line、Carrier Ethernet、MPLS。ADSL 都不在內。",
-"字面"
+"課本 Figure 10-3：三個組成是 customer premises（CPE）、access links（接取線路）、network core；WAN core（廣域網路骨幹）替代方案才是 leased line（專線）、Carrier Ethernet、MPLS。ADSL 都不在內。",
+"字面",
+"Three carrier WAN components are ADSL, Carrier Ethernet and MPLS?"
 ],
 [
 [
 "106"
 ],
-"Transient present and end user freedom are disadvantages of P2P applications.",
+"Transient present and end user freedom（使用者自由度） are disadvantages of P2P（點對點） applications.",
 "",
 "X",
-"Transient presence 是缺點，end user freedom 是優點。",
-""
+"Transient presence（短暫上線）是缺點，end user freedom 是優點。",
+"",
+"Transient present and end user freedom are disadvantages of P2P applications."
 ],
 [
 [
 "106"
 ],
-"Skype is not a P2P application because its login server is a central controlled server.",
+"Skype is not a P2P（點對點） application because its login server（登入伺服器） is a central controlled server（伺服器）.",
 "",
 "X",
 "只有登入集中，搜尋與通話都是 P2P（混合架構）。",
-""
+"",
+"Skype is not a P2P application because its login server is a central controlled server."
 ],
 [
 [
 "110"
 ],
-"super node 是唯一在 Twitter（可能誤記自 Skype）中的集中式節點？",
+"super node（超級節點）是唯一在 Twitter（可能誤記自 Skype）中的集中式節點？",
 "",
 "X",
-"即使是 Skype，唯一集中式元件也是 login server；super node 是一般用戶電腦。",
-"字面"
+"即使是 Skype，唯一集中式元件也是 login server（登入伺服器）；super node 是一般用戶電腦。",
+"字面",
+"super node 是唯一在 Twitter（可能誤記自 Skype）中的集中式節點？"
 ],
 [
 [
 "106"
 ],
-"SIP is a signaling protocol that not only establishes VoIP connection but also handles charges and bookkeeping etc.",
+"SIP（會話發起協定） is a signaling（信令） protocol that not only establishes VoIP（網路電話） connection but also handles charges and bookkeeping etc.",
 "",
 "O",
 "課本 ch11 定義 signaling 包含「set up circuits、tear down circuits、handle billing information」，SIP 是 VoIP 的 signaling 協定，依課本應答 O。標準文件的嚴格說法是計費由另外的 accounting 系統處理。",
-"課本"
+"課本",
+"SIP is a signaling protocol that not only establishes VoIP connection but also handles charges and bookkeeping etc."
 ],
 [
 [
 "110"
 ],
-"E-mail 裡寄信是用 SMTP，收信是用 POP3 或 IMAP？",
+"E-mail 裡寄信是用 SMTP（簡單郵件傳輸協定），收信是用 POP3（郵局協定第三版）或 IMAP（網際網路訊息存取協定）？",
 "",
 "O",
 "SMTP 傳送；POP3 下載、IMAP 在伺服器上存取同步。",
-""
+"",
+"E-mail 裡寄信是用 SMTP，收信是用 POP3 或 IMAP？"
 ]
 ]
 ]
@@ -1756,7 +1800,7 @@ setRecite(LS.get("recite",false));
 document.addEventListener("click",e=>{const a=e.target.closest(".ans");if(a&&document.body.classList.contains("recite")&&!a.classList.contains("shown")){a.classList.add("shown");e.preventDefault()}});
 
 const FLAG={"課堂":"依課堂口徑","字面":"依題目字面","條件":"有條件成立","課本":"依課本"};
-const ALL=[];TF.forEach(([g,arr])=>arr.forEach(x=>ALL.push({g,id:x[1].slice(0,60),yrs:x[0],q:x[1],alt:x[2],a:x[3],ex:x[4],fl:x[5]})));
+const ALL=[];TF.forEach(([g,arr])=>arr.forEach(x=>ALL.push({g,id:(x[6]||x[1]).slice(0,60),yrs:x[0],q:x[1],alt:x[2],a:x[3],ex:x[4],fl:x[5]})));
 const tfAns=LS.get("tf2",{});let tfFilter="all",tfShuffled=false;
 function renderTF(){
   let items=ALL.slice();
